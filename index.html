@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>千川投放经验笔记 · 直播盯盘精髓</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#ffffff; --text:#2c3e50; --muted:#7a8699;
+    --primary:#3370ff; --primary-soft:#eef3ff; --border:#e6e9f0;
+    --accent:#ff6b35; --accent-soft:#fff3ec; --green:#1a9e6c; --green-soft:#e8f7f0;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.85;font-size:16px}
+
+  /* 顶部 */
+  header{background:linear-gradient(135deg,#1c2b4a 0%,#274a8f 60%,#3370ff 100%);color:#fff;padding:48px 20px 40px;text-align:center}
+  header h1{font-size:30px;margin-bottom:10px;letter-spacing:1px}
+  header p{opacity:.85;max-width:640px;margin:0 auto;font-size:15px}
+  .badge{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:3px 14px;font-size:13px;margin-top:16px;margin-right:8px}
+
+  /* 布局 */
+  .wrap{max-width:1080px;margin:0 auto;padding:32px 20px 80px;display:flex;gap:28px;align-items:flex-start}
+  nav{position:sticky;top:20px;width:220px;flex-shrink:0;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 6px;display:none}
+  @media(min-width:900px){nav{display:block}}
+  nav a{display:block;padding:8px 16px;color:var(--muted);text-decoration:none;font-size:14px;border-radius:8px}
+  nav a:hover{background:var(--primary-soft);color:var(--primary)}
+  main{flex:1;min-width:0}
+
+  /* 卡片 */
+  section{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;margin-bottom:28px;scroll-margin-top:20px}
+  h2{font-size:22px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+  h2 .num{background:var(--primary);color:#fff;border-radius:8px;font-size:14px;padding:2px 10px}
+  .sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+  h3{font-size:17px;margin:24px 0 10px;color:var(--primary)}
+  p{margin-bottom:12px}
+  ul,ol{padding-left:22px;margin-bottom:12px}
+  li{margin-bottom:6px}
+
+  /* 大白话展开按钮 */
+  details.plain{margin:14px 0;border:1px dashed var(--accent);border-radius:10px;background:var(--accent-soft);overflow:hidden}
+  details.plain summary{cursor:pointer;list-style:none;padding:9px 14px;font-size:14px;font-weight:600;color:var(--accent);display:flex;align-items:center;gap:6px;user-select:none}
+  details.plain summary::-webkit-details-marker{display:none}
+  details.plain summary::before{content:"🌰";font-size:15px}
+  details.plain summary::after{content:"▸";margin-left:auto;transition:.2s}
+  details.plain[open] summary::after{transform:rotate(90deg)}
+  details.plain .body{padding:4px 16px 14px;font-size:14.5px;color:#5a4636;border-top:1px dashed #f3cdb6;background:#fffdf9}
+  details.plain .body p{margin-bottom:8px}
+
+  /* 引用块 */
+  blockquote{background:var(--primary-soft);border-left:4px solid var(--primary);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0;color:#33517e;font-size:15px}
+  blockquote.green{background:var(--green-soft);border-left-color:var(--green);color:#216048}
+
+  /* 表格 */
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+  th{background:#f0f3f8;text-align:left;padding:10px 12px;border-bottom:2px solid var(--border);white-space:nowrap}
+  td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+
+  /* 代码块 */
+  pre{background:#1c2b4a;color:#dbe6ff;border-radius:10px;padding:16px 18px;font-size:14px;line-height:1.8;overflow-x:auto;margin:14px 0}
+  code.inline{background:#eef1f6;border-radius:5px;padding:1px 7px;font-size:13.5px;color:#c0392b}
+
+  /* 提示条 */
+  .tip{display:flex;gap:10px;background:var(--green-soft);border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14.5px}
+  .tip .icon{font-size:18px}
+  .warn{display:flex;gap:10px;background:#fff6e5;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14.5px}
+  .warn .icon{font-size:18px}
+
+  /* 术语表 */
+  .term{border-bottom:1px solid var(--border);padding:14px 0}
+  .term:last-child{border-bottom:none}
+  .term .t{font-weight:700;color:var(--primary)}
+  .term .d{font-size:15px;margin-top:4px}
+
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+  .gotop{position:fixed;right:22px;bottom:26px;background:var(--primary);color:#fff;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:20px;box-shadow:0 4px 14px rgba(51,112,255,.4)}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>千川投放经验笔记</h1>
+  <p>从一段真实投手盯盘录音中提炼的抖音直播投放经验。看不懂的地方，点旁边的 🌰 大白话 按钮，展开通俗解释。</p>
+  <div>
+    <span class="badge">📖 经验积累</span>
+    <span class="badge">🎯 直播盯盘</span>
+    <span class="badge">🌰 带通俗版注解</span>
+  </div>
+</header>
+
+<div class="wrap">
+<nav>
+  <a href="#s1">① 专有名词</a>
+  <a href="#s2">② 千川工作原理</a>
+  <a href="#s3">③ 模型分层澄清</a>
+  <a href="#s4">④ 怎么用：直播 SOP</a>
+  <a href="#s5">⑤ 录音精髓：四条心法</a>
+  <a href="#s6">⑥ 一页总结</a>
+</nav>
+
+<main>
+
+<!-- ============ 1 名词 ============ -->
+<section id="s1">
+  <h2><span class="num">①</span>专有名词</h2>
+  <div class="sub">先把黑话翻译成人话，后面才看得懂。每个词都配了大白话。</div>
+
+  <div class="term"><div class="t">ROI（投产比）</div>
+    <div class="d">成交额 ÷ 广告花费。ROI 3.0 = 花 1 元广告费带回 3 元成交。扣掉退货、货成本、佣金后，低于某个值就是亏钱，这个值叫<b>盈亏线</b>。</div>
+    <details class="plain"><summary>点开看大白话</summary><div class="body">
+      <p>就是"1 块钱广告费能换回几块钱的订单"。你卖货有成本：进货、退货、给主播的提成，这些都得从订单里扣。所以 ROI 不是越高越赚，而是<b>低过某条线就亏</b>。比如算下来 ROI 低于 2.0 你就白干，那 2.0 就是你的生死线。</p>
+    </div></details>
+  </div>
+
+  <div class="term"><div class="t">GMV</div><div class="d">成交额，就是这场直播一共卖了多少钱。</div></div>
+
+  <div class="term"><div class="t">计划</div>
+    <div class="d">一条广告投放任务，包含：投给谁看（定向）、花多少钱（预算）、要什么结果（转化目标）、愿付多少成本（出价）。可以提前批量建好，直播时挑着开启。</div>
+    <details class="plain"><summary>点开看大白话</summary><div class="body">
+      <p>把"计划"理解成一张<b>点菜单</b>：我预算 500 块、想让人进直播间买衣服、每个人最多花我 30 块。每张单子就是一条计划。你可以提前写好一叠单子（因为审核要时间），开播时看哪张顺眼就递哪张出去。</p>
+    </div></details>
+  </div>
+
+  <div class="term"><div class="t">出价（Bid）</div>
+    <div class="d">你愿意为一次转化付的成本。出价高 → 竞争力强 → 消耗快、流量猛；出价低 → 钱花不出去。</div>
+  </div>
+
+  <div class="term"><div class="t">预算</div><div class="d">单条计划的消费上限，花完自动停。</div></div>
+
+  <div class="term"><div class="t">冷启动 / 学习期</div>
+    <div class="d">新计划的初始阶段，需要积累约 5~20 个转化。这期间系统在"摸索"，非常脆弱，频繁改动容易把计划弄废。</div>
+    <details class="plain"><summary>点开看大白话</summary><div class="body">
+      <p>就像新员工入职试用期：他还不知道该把活儿派给谁，正在摸索。这期间你天天改他的岗位职责，他就懵了，永远学不会。等他上手了（攒够 5~20 单），你就别折腾他了。</p>
+    </div></details>
+  </div>
+
+  <div class="term"><div class="t">流速</div><div class="d">广告消耗/进人速度的快慢。"掉流速"= 系统给你的流量在衰减，是危险信号。</div></div>
+
+  <div class="term"><div class="t">高开低走</div>
+    <div class="d">起量阶段出价先上浮 20~30% 抢流量，跑起来之后逐步降价压成本。</div>
+    <details class="plain"><summary>点开看大白话</summary><div class="body">
+      <p>就像新店开业先发大额优惠券把人引进门，人气起来了再慢慢缩小优惠。一上来就抠抠搜搜，店里永远没人；一直发大券，又亏死。</p>
+    </div></details>
+  </div>
+
+  <div class="term"><div class="t">目标 ROI"先高后放"</div>
+    <div class="d">目标 ROI 先设得比心理预期高（如能接受 3.0 就先设 3.5），养精准模型；跑稳后每次降 0.2~0.3 放量。</div>
+    <details class="plain"><summary>点开看大白话</summary><div class="body">
+      <p>先把门槛抬得很高 → 系统只敢把广告给"最可能买的人"→ 前期买到的都是精准客户，系统也学会了"原来你要这种人"。学会之后，把门槛一点点放低，系统就敢去多找一些"次一等但也会买"的人，量就放大了。<b>先挑客人，再放量。</b></p>
+    </div></details>
+  </div>
+
+  <div class="term"><div class="t">阶梯出价</div>
+    <div class="d">一组计划出价从低到高排开（如 1.88 / 2.88 / 5 / 7.2），谁跑谁留，不跑的先扛着。</div>
+  </div>
+
+  <div class="term"><div class="t">追投</div><div class="d">辅助计划，用来补流速、拉时长。</div></div>
+
+  <div class="term"><div class="t">撬量</div><div class="d">看到高投产的素材/计划，给它加预算放大，撬动更多流量。</div>
+    <details class="plain"><summary>点开看大白话</summary><div class="body">
+      <p>哪条视频带来的客人最能买，就往哪条视频砸钱。录音里投手看到一条素材"一分钱出单、投产 10.1"，说了句"你看我撬它"——就是给这条猛加预算。</p>
+    </div></details>
+  </div>
+
+  <div class="term"><div class="t">衰退</div><div class="d">计划跑量能力下滑：消耗变慢、ROI 走低。需要提价救、复制新计划，或直接淘汰。</div></div>
+
+  <div class="term"><div class="t">A3 人群（人群资产 / 5A 模型）</div>
+    <div class="d">千川把观众分层：A1 了解 → A2 吸引 → A3 种草 → A4 购买 → A5 复购。短视频引流进来的人哪怕不买，也沉淀为你的 A3 人群，下次投放系统会优先找"类似的人"。</div>
+    <details class="plain"><summary>点开看大白话</summary><div class="body">
+      <p>进过你直播间、看过你视频的人，都算"跟你打过照面"的人。系统会记住这批人长什么样（爱买什么、什么年纪、什么兴趣），下次投广告就照着这个画像去找相似的人。所以引流视频拉来的人<b>就算当场没买，也不亏</b>——他们成了系统学习的"样本"。</p>
+    </div></details>
+  </div>
+
+  <div class="term"><div class="t">有效看播率</div><div class="d">进直播间并有效停留的人数占比，反映直播间"接得住接不住人"。</div></div>
+
+  <div class="term"><div class="t">巨量千川</div>
+    <div class="d">抖音官方（字节跳动·巨量引擎旗下）电商投流平台，官网 qianchuan.jinritemai.com。抖店是"开店收银台"，千川是"官方付费引流的正门"。</div>
+  </div>
+
+  <div class="term"><div class="t">全域推广 / 标准推广</div>
+    <div class="d">前者设个整体目标 ROI、系统智能管整场直播（当前主推方向）；后者手动建计划，可控性强，考验投手。</div></div>
+
+  <div class="term"><div class="t">引流短视频 / 直播间直投</div>
+    <div class="d">前者用短视频素材把人引到直播间（进来的人都是你的 A3）；后者直接推直播画面，起量快，靠直播间承接。</div></div>
+</section>
+
+<!-- ============ 2 原理 ============ -->
+<section id="s2">
+  <h2><span class="num">②</span>千川工作原理</h2>
+  <div class="sub">千川一句话：你告诉系统"我要什么结果、愿付多少"，系统替你找人、出价、成交，并且越投越懂你。</div>
+
+  <h3>原理 1：竞价分配 —— 出价只占三分之一</h3>
+  <p>每次有人刷抖音，系统在所有广告里排队分配曝光，核心公式：</p>
+  <pre>ECPM = 出价 × 预估点击率 × 预估转化率</pre>
+  <ul>
+    <li><b>出价</b>：你愿意付多少（你控制的）</li>
+    <li><b>预估点击率</b>：素材好不好，人愿不愿意点（素材决定的）</li>
+    <li><b>预估转化率</b>：进来的人买不买（直播间人货场决定的）</li>
+  </ul>
+  <details class="plain"><summary>点开看大白话</summary><div class="body">
+    <p>系统每次分配流量，是把你和所有竞争对手摆一起"比综合实力"。你出价高只占一分，另外两分是：<b>你的视频吸引不吸引人点</b>、<b>你的直播间进来的人买不买</b>。所以"钱花不出去"不要只想着加价——很可能是视频太拉、或者直播间留不住人。出价只是急救旋钮，素材和承接才是真本事。</p>
+  </div></details>
+
+  <h3>原理 2：学习期 —— 系统在"猜"你要什么人</h3>
+  <p>新计划前 5~20 个转化是学习期，系统在试探"把广告推给谁反应最好"。这期间频繁改出价/预算 = 不断打乱它的猜测；前期买来的人质量差 = 系统误以为你就要这种人，<b>模型被教坏</b>。</p>
+  <blockquote>推论：所有"不要频繁动计划"的纪律，本质都是在保护系统的学习过程。</blockquote>
+  <details class="plain"><summary>点开看大白话</summary><div class="body">
+    <p>系统学你的人群，就像学徒学做菜。你今天说咸一点、明天说淡一点、后天又说换道菜——学徒直接懵了。前几单买来什么人，系统就以为你要什么人：前几单买的全是贪便宜的羊毛党，后面它就一直给你拉羊毛党。所以<b>起步阶段宁可慢，也要让系统学到"对的客人"</b>。</p>
+  </div></details>
+
+  <h3>原理 3：人群滚雪球 —— 投流是攒资产</h3>
+  <pre>投广告 → 观众进直播间 → 沉淀为 A3（种草）人群
+→ 下次投放系统优先找"类似的人"
+→ 人群池越大 → 模型越准 → 成本越低 → 量越大</pre>
+  <blockquote>推论：冷启动期亏钱，是在付"建模型的学费"。录音里"前面半个月只出两单，模型养成后两天出 8 单"就是这个过程。</blockquote>
+
+  <h3>原理 4：反馈延迟 —— 调整不会立刻生效</h3>
+  <p>每次调整出价/预算，系统需要 15~30 分钟才见效。调完就盯着盘面等，看到的还是旧结果；一波动就再调，等于连环误操作，自己把自己的计划搅黄。</p>
+  <blockquote>推论：纪律性不是性格问题，是技术要求。"忍"是投手的核心技能。</blockquote>
+  <details class="plain"><summary>点开看大白话</summary><div class="body">
+    <p>你拧了水龙头，水管里的水要过一会儿才到花洒。调价也一样：调完之后半小时内盘面上显示的还是"旧账"。很多新手就是调完一看没反应，马上又调——等于把龙头拧来拧去，最后水忽大忽小，全是自己作的。</p>
+  </div></details>
+</section>
+
+<!-- ============ 3 模型分层 ============ -->
+<section id="s3">
+  <h2><span class="num">③</span>模型分层澄清：不是每场直播都重建模型</h2>
+  <div class="sub">常见误解："用户模型是不是每次开播都要重新花半小时建立？"——不是。模型分三层。</div>
+
+  <pre>第 1 层：账户人群资产 —— 跨场累积，不清零，越投越厚
+第 2 层：计划模型   —— 学习期只过一次；衰退才换新计划（新计划重学）
+第 3 层：直播间实时表现 —— 每场从零"热身"约 30 分钟</pre>
+
+  <h3>第 1 层：账户模型（最持久）</h3>
+  <p>人群资产和历史转化数据<b>存在账户里，不是存在某一场直播里</b>。这场沉淀的 A3 人群、成交人群，下场开播时还在，系统继续沿用。老账户越投越顺、新账户冷启动难，差距就在账户模型的厚薄。</p>
+
+  <h3>第 2 层：计划模型（学习期只过一次）</h3>
+  <p>一条计划通过学习期后，模型就定格在这条计划上，下场接着用，不用重学。但计划会<b>衰退</b>——衰退不是"模型清零"，而是这条计划的人群被消耗得差不多、或竞争力下滑了。对策：复制提价开新计划（继承模型）或直接换新。新计划要重新过学习期，所以每场要备 30%~60% 的新计划提前跑。</p>
+
+  <h3>第 3 层：直播间实时表现（每场都要热身）</h3>
+  <p>每场开播，直播间的实时转化率、在线人数都是从零开始爬的——系统还不知道"这场直播表现如何"。前 20~30 分钟是热身：主播暖场、憋单、拉互动，就是在给系统喂"这场很能承接"的信号。</p>
+
+  <details class="plain"><summary>点开看大白话：那"前 30 分钟忍住不动"到底在等什么？</summary><div class="body">
+    <p>其实在同时等三件事落地：</p>
+    <p>1️⃣ <b>新计划过学习期</b>——只有新计划需要，老计划不用等这个；<br>
+    2️⃣ <b>直播间热身</b>——每场都要，约 20~30 分钟，等系统确认"这场直播能接住人"；<br>
+    3️⃣ <b>调整生效</b>——每次调价后要 15~30 分钟才反映到盘面。</p>
+    <p>所以开头那半小时是"热身"，不是"重建模型"。你的老本（账户人群、跑出来的计划）都还在。</p>
+  </div></details>
+
+  <blockquote class="green">账户的模型是攒出来的（一场场累积），计划的模型是学一次用到底（衰退才换），只有直播间的实时热度是每场重新爬的。断播、断投太久账户会"冷"，重新暖起来又要花时间——这也是录音里"你是不是应该天天来"的另一层含义。</blockquote>
+</section>
+
+<!-- ============ 4 SOP ============ -->
+<section id="s4">
+  <h2><span class="num">④</span>怎么用：一场直播的标准操作流程</h2>
+  <div class="sub">总原则：数据没坏不动，动了只小动（5%~10%），坏得厉害直接关。</div>
+
+  <h3>开播前（提前 30 分钟以上）</h3>
+  <ul>
+    <li>批量建好/审完计划，检查关联直播间正确</li>
+    <li>出价按"建议价上浮 20~30%"预设（高开低走）</li>
+    <li>预算设为预估消耗的 3~5 倍以上，别卡太死</li>
+    <li>保留 30%~60% 新计划作为衰退替补</li>
+    <li>开播前 5~10 分钟开启计划</li>
+  </ul>
+
+  <h3>开播后 0~30 分钟（起量期）：只观察，少动手</h3>
+  <p>新计划在过学习期，动它容易废。只做两件事：跑得动的让它跑；半小时零消耗的计划提价 5%~10% 或换新计划替补。</p>
+
+  <h3>直播中：每 15 分钟一轮盯盘，固定看 6 个点</h3>
+  <ol>
+    <li><b>主计划消耗</b> —— 花没花得动？</li>
+    <li><b>追投消耗</b> —— 精确到几块几毛的变化</li>
+    <li><b>短视频流量数值</b></li>
+    <li><b>素材消耗排位</b> —— 高投产素材"撬它"（加预算放大）</li>
+    <li><b>ROI</b> —— 只看趋势和排位，不纠结绝对值</li>
+    <li><b>在线人数稳不稳</b></li>
+  </ol>
+  <details class="plain"><summary>点开看大白话：为什么是这 6 个点？</summary><div class="body">
+    <p>新手盯盘只看一个 ROI 数字，等于开车只盯着时速表，不看油表和路况。这 6 个点合起来才是"整块仪表盘"：主计划和追投告诉你<b>钱花得顺不顺</b>，短视频流量和素材排位告诉你<b>哪条素材在立功</b>，ROI 和在线告诉你<b>整体健不健康</b>。录音里投手说："你空的时候观测的是单一的点，我观测的是好多多维的点。"</p>
+  </div></details>
+
+  <h3>按"消耗 × ROI"组合决策</h3>
+  <table>
+    <tr><th>数据表现</th><th>该做的事</th></tr>
+    <tr><td>消耗快 + ROI 达标</td><td>不动，或加预算放量</td></tr>
+    <tr><td>消耗快 + ROI 缓慢下滑、出价正常</td><td>压价 5% 左右减速（可同时放开预算对冲）</td></tr>
+    <tr><td>消耗快 + ROI 大幅崩、成本远超标</td><td>直接关停，不恋战</td></tr>
+    <tr><td>消耗慢 / 花不出去</td><td>提价 5%~10%，或复制提价新计划抢量</td></tr>
+    <tr><td>主计划出价过高导致掉流速</td><td><b>紧急干预</b>：立刻降出价抢救，不能等</td></tr>
+    <tr><td>忽快忽慢、投产不稳</td><td>不动，看整场 ROI 再定去留</td></tr>
+  </table>
+
+  <h3>操作纪律</h3>
+  <ul>
+    <li>单次调价 ≤ 10%，目标 ROI 每次降 0.2~0.3</li>
+    <li>调整间隔 ≥ 15 分钟，调完观察 20~30 分钟</li>
+    <li>设闹钟执行（录音示范：26 分调 → 闹钟 → 42 分再调）</li>
+    <li>没触发阈值就"扛住它"，不动</li>
+  </ul>
+  <details class="plain"><summary>点开看大白话：什么时候"忍"、什么时候"抢"？</summary><div class="body">
+    <p>90% 的情况是"忍"：数据没坏就不动，因为系统反馈有延迟，手痒只会帮倒忙。只有一种情况要<b>抢时间</b>：<b>掉流速</b>——主计划出价设太高导致卡住不消耗，系统正在降你的流量分配，这时每拖一分钟都在漏流量，要立刻降出价抢救。录音里投手对这两种情况分得清清楚楚："这条 2 块 8 毛 8 不跑，扛住它"是忍；"这种都要紧急干预"是抢。</p>
+  </div></details>
+
+  <h3>收尾与复盘</h3>
+  <ul>
+    <li>直播前半小时：可提前关掉跑不动的计划，减少无效消耗</li>
+    <li>下播后：复盘全场，不及格的计划剔除，接近及格的留着微调</li>
+    <li>每场开播前：衰退计划换新替补，维持计划池健康</li>
+  </ul>
+</section>
+
+<!-- ============ 5 精髓 ============ -->
+<section id="s5">
+  <h2><span class="num">⑤</span>录音精髓：四条心法</h2>
+  <div class="sub">一段真实投手盯盘录音的完整提炼。场景：老投手一边盯盘一边向学员讲解，计划早已提前建好，他开盘后做的全部事情就是：每 15 分钟看一轮多维数据 → 判断哪条计划需要小调 → 到点执行 → 其余时间扛住不动。</div>
+
+  <h3>心法一：他调的不是"数字"，是"模型"</h3>
+  <blockquote>录音原话："你空的时候观测的是单一的点，我观测的是好多多维的点。" "前期你在调整你的模型，有效看播从 30~40 调到 50~60 以上，整个盘面就成型了。" "那是因为跑出来的人群呀，以前就跑出来的人群呀。"</blockquote>
+  <p>新手盯盘看"现在 ROI 多少"，他盯的是<b>系统学到的人群对不对</b>。素材排位、有效看播率、追投消耗、短视频流量——这些多维的点都是模型健康度的仪表盘。</p>
+  <blockquote class="green">模型对了，数字自然对；模型歪了，怎么调数字都是救急。冷启动期亏、乱、飞单是正常的——那是在付建模型的学费。</blockquote>
+  <details class="plain"><summary>点开看大白话</summary><div class="body">
+    <p>新手和老手的区别：新手看到 ROI 掉了就慌着调价，像烧水时一看到气泡就关火；老手先看"这壶水整体烧到哪一步了"——人群学没学对、素材立没立功、直播间接不接得住。火候的事交给时间，方向的事才动手。方向对了，数字早晚自己好起来。</p>
+  </div></details>
+
+  <h3>心法二：只看"排位"，不看绝对值</h3>
+  <blockquote>录音原话："2.45 还是 3.45 对我没区别，我只看它的排位。" "你希望最终短视频打到第二……这个就叫短视频权重。"</blockquote>
+  <p>这是全场最值钱的一句话。绝对值每小时都在波动，各渠道/各素材在盘面里的<b>排名变化</b>才反映真实趋势——排位往上走 = 权重在涨 = 系统在给你加码。</p>
+  <details class="plain"><summary>点开看大白话</summary><div class="body">
+    <p>好比看孩子的成绩：单次考 85 还是 90 意义不大（卷子难度每次不同），但<b>班级排名从 15 名爬到第 5 名</b>，说明真的在进步。盘面数字就是"卷子分数"，排位就是"班级排名"。盯分数你会一惊一乍，盯排名你才知道孩子是进步还是退步。</p>
+  </div></details>
+
+  <h3>心法三：纪律性 —— 好盘子是"忍"出来的</h3>
+  <blockquote>录音原话："提醒我 42 分啊。"（26 分刚调过，间隔 15~16 分钟） "这条 2 块 8 毛 8 不跑，扛住它。" "这种都要紧急干预。"（针对掉流速）</blockquote>
+  <table>
+    <tr><th>情况</th><th>他的动作</th></tr>
+    <tr><td>数据没坏</td><td>扛住不动</td></tr>
+    <tr><td>到调整间隔</td><td>闹钟提醒才动手，幅度 5~10%</td></tr>
+    <tr><td>掉流速（危险信号）</td><td>紧急干预，立刻降出价</td></tr>
+    <tr><td>计划跑飞</td><td>直接关，不恋战</td></tr>
+  </table>
+  <p>新手最大的病是"手痒"：看不得波动，一波动就调，把学习期搅黄。他的"忍"不是懒——他知道系统的反馈有延迟，要给它生效的时间。</p>
+
+  <h3>心法四：提前布局对抗运气，盘中只做应对</h3>
+  <blockquote>录音原话："直投计划我前面全部都建好的……哪天跑得好，我这个真的没办法。" "继续阶梯出价，1.88、2.88 跑都可以，高出价强。"（对高投产素材）"你看我撬它啊。"</blockquote>
+  <p>他坦率承认运气存在（哪条计划跑量无法预测），所以用<b>概率对抗运气</b>：计划池提前铺满、阶梯出价排开、新计划随时替补。盘中不"创造"，只"筛选和应对"——好的撬它，差的关它，不动的等它。</p>
+  <details class="plain"><summary>点开看大白话</summary><div class="body">
+    <p>没有人能预测哪张彩票中奖，但彩票站老板可以把整个奖池都摆上。投手也一样：他不知道哪条计划今天跑量，所以提前铺 10~20 条、出价高高低低排一排，开奖的时候谁的号码亮了（跑起来了），就往谁身上加注。盘中临时建计划 = 开奖了才跑去买彩票，来不及的。</p>
+  </div></details>
+
+  <h3>补充：素材、投手、主播是一条链路</h3>
+  <p>录音里投手盯素材排位的同时，主播口播正按固定节奏走：先讲款号 → 上链接 → 报价格 → 强调保真。高投产素材（那条"一分钱出单、投产 10.1"的）被投手"撬它"加码；引流视频进来的人沉淀为 A3 人群，即使当场不买也有长期价值；直播间承接力强，同样的出价能拿到更便宜的流量。</p>
+</section>
+
+<!-- ============ 6 总结 ============ -->
+<section id="s6">
+  <h2><span class="num">⑥</span>一页总结</h2>
+<pre>千川的思路：你出目标，系统找人，越投越准。
+投手的思路：建好模型靠系统，护住模型靠自己。
+
+平台负责智能匹配，人只负责三件事：
+  ① 冷启动期喂好数据（高开、忍住不动）
+  ② 稳定期克制盯盘（多维观测、只看排位、15 分钟一轮、小步调整）
+  ③ 衰退期及时汰换（撬好的、关差的、换新的）
+
+四条心法：
+  ① 调的是模型，不是数字
+  ② 只看排位，不看绝对值
+  ③ 纪律是技术，不是性格 —— 该忍的扛住，该抢的（掉流速）紧急干预
+  ④ 布局对抗运气 —— 计划铺满、阶梯排开、盘中只应对不创造
+
+模型分层（不要误会每场重建）：
+  账户人群资产 → 跨场累积不清零
+  计划模型     → 学习期只过一次，衰退才换
+  直播间热度   → 每场热身 30 分钟，是"热身"不是"重建"
+
+一句话：
+  冷启动期亏钱是学费，模型养成后，盘面会自己说话。
+  盯盘没有一劳永逸——天天养，模型才天天值钱。</pre>
+</section>
+
+</main>
+</div>
+
+<footer>千川投放经验笔记 · 整理自 2026-12-01 盯盘录音与学习讨论 · 持续积累中</footer>
+<a class="gotop" href="#" title="回到顶部">↑</a>
+</body>
+</html>
