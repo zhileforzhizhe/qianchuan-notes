@@ -1180,7 +1180,7 @@ function demoStep(s){
   var el=s.focus?s.focus():null;
   if(el){focusOn(el,s.focusLabel);setTimeout(function(){ripple(el)},350)}
   setTimeout(function(){
-    if(s.demo)s.demo(s);
+    if(s.demo){s.demo(s);s._demoDone=true}
     if(!s.check)finishStep(s);
   },1000);
 }
@@ -1198,14 +1198,22 @@ function lessonTick(){
   repositionFocus();
   if(!TEACH)return;
   var s=lesson.steps[lesson.i];
-  if(!s||s._done){return}
+  if(!s||s._done)return;
   if(!s._on){
-    if(s.when()){s._on=true;stepCard(s);if(s.page)switchPage(s.page);if(s.focus)focusOn(s.focus(),s.focusLabel);
-      if(s.autodemo!==false&&s.demo){s._timer=setTimeout(function(){demoStep(s)},2400)}
+    if(s.when()){
+      s._on=true;s._onT=T;
+      stepCard(s);
+      if(s.page)switchPage(s.page);
+      if(s.focus)focusOn(s.focus(),s.focusLabel);
+      if(s.demo){s._timer=setTimeout(function(){demoStep(s)},2400)}
     }
     return;
   }
-  if(s.check&&s.check(s)){finishStep(s)}
+  // 已激活的步骤：完成判定 + 自动推进
+  if(s.check&&s.check(s)){finishStep(s);return}
+  if(s.check&&s._demoDone&&T-(s._onT||0)>=20){finishStep(s);return}   // 演示已做但迟迟未达成（比如弹窗被手滑关掉）→ 跳过
+  if(!s.check&&!s.demo&&T-(s._onT||0)>=12){finishStep(s);return}      // 认识类步骤：展示 12 分钟后自动进入下一步
+  if(!s.check&&s._demoDone){finishStep(s);return}                     // 演示完成即推进
 }
 /* 教学步骤按剧本生成 */
 function buildSteps(){
