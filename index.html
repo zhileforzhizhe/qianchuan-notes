@@ -129,6 +129,49 @@ details.plain .body p{margin:10px 0 0}
 details.plain[open] .body{animation:plainIn .3s cubic-bezier(.22,.61,.36,1)}
 @keyframes plainIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
 
+
+/* ===== 结构图 ===== */
+.diagram{margin:20px 0;padding:24px 18px 20px;border:1px solid var(--border);border-radius:6px;background:var(--panel);overflow-x:auto}
+.dg-stack{display:flex;flex-direction:column;align-items:center;min-width:fit-content;margin:0 auto}
+.dg-node{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px 18px;text-align:center;line-height:1.7}
+.dg-node .n{font-weight:700;font-size:14.5px}
+.dg-node .s{font-size:12px;color:var(--muted)}
+.dg-node.root{background:var(--ink);border-color:var(--ink);color:#f7f5f0}
+.dg-node.root .s{color:#cfc9bd}
+.dg-vline{width:2px;height:18px;background:var(--accent)}
+.dg-pair{display:flex;width:100%}
+.dg-col{flex:1;display:flex;flex-direction:column;align-items:center;position:relative;padding-top:18px}
+.dg-col:first-child::before{content:"";position:absolute;top:0;left:50%;right:6px;height:2px;background:var(--accent)}
+.dg-col:not(:first-child)::before{content:"";position:absolute;top:0;left:6px;right:50%;height:2px;background:var(--accent)}
+.dg-col:not(:first-child):not(:last-child)::before{left:6px;right:6px}
+.dg-col::after{content:"";position:absolute;top:0;left:50%;width:2px;height:18px;background:var(--accent);transform:translateX(-50%)}
+.dg-pair::before{content:"";position:absolute;top:-18px;left:50%;width:2px;height:18px;background:var(--accent);transform:translateX(-50%)}
+/* 公式图 */
+.dg-formula{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;min-width:fit-content;margin:0 auto}
+.dg-eq{font-family:var(--serif);font-weight:800;font-size:17px;letter-spacing:.04em}
+.dg-x{font-size:20px;color:var(--muted);font-weight:400;line-height:1}
+.dg-f{border:1px solid var(--border);border-radius:6px;padding:9px 16px;text-align:center;background:var(--bg);line-height:1.7}
+.dg-f .f{font-weight:700;font-size:14.5px}
+.dg-f .s{font-size:11.5px;color:var(--muted);letter-spacing:.06em}
+/* 链路图 */
+.dg-flow{display:flex;flex-wrap:wrap;gap:10px 8px;align-items:center;justify-content:center}
+.dg-fc{border:1px solid var(--border);border-radius:99px;padding:5px 15px;font-size:13.5px;background:var(--bg);line-height:1.7}
+.dg-fa{color:var(--accent);font-weight:700;font-size:15px}
+.dg-fc.end{background:var(--ink);color:#f7f5f0;border-color:var(--ink);font-weight:600}
+/* 分层图 */
+.dg-layers{display:flex;flex-direction:column;gap:10px}
+.dg-layer{display:flex;gap:14px;align-items:center;border-radius:6px;padding:13px 18px;border:1px solid var(--border)}
+.dg-layer .ln{font-family:var(--serif);font-weight:700;font-size:13px;letter-spacing:.1em;flex-shrink:0;border-radius:3px;padding:2px 10px}
+.dg-layer .lt{font-weight:700;font-size:15px;line-height:1.6}
+.dg-layer .ls{font-size:12.5px;opacity:.78;line-height:1.7}
+.dg-layer.l1{background:var(--ink);border-color:var(--ink);color:#f7f5f0}
+.dg-layer.l1 .ln{background:var(--accent);color:#f7f5f0}
+.dg-layer.l2{background:var(--accent-soft);border-color:#e3cdc4}
+.dg-layer.l2 .ln{background:var(--accent);color:#f7f5f0}
+.dg-layer.l3{background:var(--bg)}
+.dg-layer.l3 .ln{background:var(--code-bg);color:var(--text2)}
+.dg-cap{text-align:center;font-size:12px;color:var(--muted);margin-top:12px;letter-spacing:.1em}
+
 /* ===== 章底 ===== */
 .ch-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:34px;padding-top:20px;border-top:1px solid var(--border2);flex-wrap:wrap}
 .btn-done{cursor:pointer;font-size:13.5px;font-weight:600;border:1px solid var(--border);background:var(--panel);color:var(--text2);border-radius:3px;padding:9px 18px;font-family:inherit;transition:all .22s cubic-bezier(.4,0,.2,1)}
@@ -244,9 +287,14 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12.5px;pa
 
   <h3>问题 3：钱具体花在哪？——千川这个平台</h3>
   <p>花钱买流量不是私下找人，而是在抖音官方的平台上操作。这个平台叫<b>巨量千川</b>（后面简称"千川"）。它是抖音母公司字节跳动旗下的官方工具，跟卖货的"抖店"是一套体系：</p>
-  <pre>抖音（用户刷视频的地方）
-   └─ 抖店：你开店、上架商品、直播卖货（收银台）
-   └─ 巨量千川：你花钱买观众进直播间（广告部）</pre>
+  <div class="diagram"><div class="dg-stack">
+  <div class="dg-node root"><div class="n">抖音</div><div class="s">用户刷视频的地方</div></div>
+  <div class="dg-vline"></div>
+  <div class="dg-pair">
+    <div class="dg-col"><div class="dg-node"><div class="n">抖店</div><div class="s">你开店、上架商品、直播卖货<br>相当于「收银台」</div></div></div>
+    <div class="dg-col"><div class="dg-node"><div class="n">巨量千川</div><div class="s">你花钱买观众进直播间<br>相当于「广告部」</div></div></div>
+  </div>
+</div></div>
   <p>这份笔记讲的所有内容，都是"在千川上怎么花钱才不浪费"。整场直播的账用两个数衡量：<b>GMV</b>（一共卖了多少钱）和 <b>ROI</b>（花的广告费换回了多少营业额）。</p>
   <details class="plain" id="p0-roi"><summary><span class="tag">新手注解</span><span class="hint">ROI 举例算一遍</span><span class="chev"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
   <div class="body">
@@ -268,11 +316,16 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12.5px;pa
 
   <h3>先认识五件事物：账户、计划、素材、出价、预算</h3>
   <p>在千川上花钱，你操作的骨架就是这五样。先有个整体印象：</p>
-  <pre>你的账户（在千川注册的，钱充在这里面）
- └─ 计划（一条广告投放任务，比如"今晚投500元卖外套"）
-     ├─ 素材（用什么视频/画面去吸引人）
-     ├─ 出价（每来一个想要的结果，你肯付多少钱）
-     └─ 预算（这条任务最多花掉多少钱，花完自动停）</pre>
+  <div class="diagram"><div class="dg-stack">
+  <div class="dg-node root"><div class="n">你的账户</div><div class="s">在千川注册的，钱充在这里面</div></div>
+  <div class="dg-vline"></div>
+  <div class="dg-node"><div class="n">计划</div><div class="s">一条广告投放任务，比如"今晚投 500 元卖外套"</div></div>
+  <div class="dg-pair">
+    <div class="dg-col"><div class="dg-node"><div class="n">素材</div><div class="s">用什么视频/画面<br>去吸引人</div></div></div>
+    <div class="dg-col"><div class="dg-node"><div class="n">出价</div><div class="s">每来一个想要的结果<br>你肯付多少钱</div></div></div>
+    <div class="dg-col"><div class="dg-node"><div class="n">预算</div><div class="s">这条任务最多花掉多少<br>花完自动停</div></div></div>
+  </div>
+</div></div>
 
   <div class="term"><div class="t">账户</div>
     <div class="d">你在千川注册的投放账户。钱先充进账户，投放时从里面扣。账户是有"记忆"的——它记住了你历史上投给过哪些人、哪些人买了，这叫<b>账户模型</b>（第 3 章细讲）。</div>
@@ -396,9 +449,14 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12.5px;pa
 
   <h3>原理 1 · 每次曝光都是一场拍卖：出价只占三分之一</h3>
   <p>每秒钟都有无数人在刷抖音。每当一个用户刷到一个"广告位"，系统要把所有广告主拉出来排队，决定给谁展示。排序的核心公式：</p>
-  <pre>ECPM = 出价 × 预估点击率 × 预估转化率
-       ─────   ──────────   ──────────
-       你定的    素材决定的    直播间决定的</pre>
+  <div class="diagram"><div class="dg-formula">
+  <span class="dg-eq">ECPM&nbsp;=</span>
+  <div class="dg-f"><div class="f">出价</div><div class="s">你定的</div></div>
+  <span class="dg-x">×</span>
+  <div class="dg-f"><div class="f">预估点击率</div><div class="s">素材决定的</div></div>
+  <span class="dg-x">×</span>
+  <div class="dg-f"><div class="f">预估转化率</div><div class="s">直播间决定的</div></div>
+</div></div>
   <p>三个因子相乘，综合分最高的广告才能拿到这次展示。注意：<b>出价只是其中一项</b>。素材好看（预估点击率高）、直播间能卖货（预估转化率高），都能让你用更低的出价赢过出价高的对手。</p>
   <details class="plain" id="p2-ecpm"><summary><span class="tag">新手注解</span><span class="hint">这公式对我意味着什么？</span><span class="chev"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
   <div class="body"><p>意味着"钱花不出去"的时候，不要只想着加价。你花不出去，是因为综合分不够：可能是素材太差没人点（视频无聊），可能是直播间留不住人（进来就走，系统判定你"承接不住"）。加价是急救药，能顶一时；<b>把素材做好、把直播间做好，才是降本的正道</b>。这也解释了为什么投手和主播、拍视频的人是一条链路，不是各干各的。</p></div></details>
@@ -415,9 +473,16 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12.5px;pa
   <div class="body"><p>系统学你的人群，就像学徒学做菜。你今天说"咸一点"，明天说"淡一点"，后天又说"换道菜"——学徒直接懵了。而且<b>头几盘菜他做给谁吃，他就以为你店里招待的就是谁</b>：头几单全是羊毛党来薅羊毛，他以后就专门招揽羊毛党。所以起步宁可慢，也要让系统学到"对的客人"。</p></div></details>
 
   <h3>原理 3 · 人群滚雪球：投流是攒资产，不是一锤子买卖</h3>
-  <pre>投广告 → 人进直播间 → 沉淀为你的 A3 人群资产
-→ 下次投放，系统优先找"和这批人相似的人"
-→ 样本越多 → 模型越准 → 成本越低 → 量越大</pre>
+  <div class="diagram"><div class="dg-flow">
+  <span class="dg-fc">投广告</span><span class="dg-fa">→</span>
+  <span class="dg-fc">人进直播间</span><span class="dg-fa">→</span>
+  <span class="dg-fc">沉淀为你的 A3 人群资产</span><span class="dg-fa">→</span>
+  <span class="dg-fc">下次投放，系统优先找"相似的人"</span><span class="dg-fa">→</span>
+  <span class="dg-fc">样本越多</span><span class="dg-fa">→</span>
+  <span class="dg-fc">模型越准</span><span class="dg-fa">→</span>
+  <span class="dg-fc">成本越低</span><span class="dg-fa">→</span>
+  <span class="dg-fc end">量越大</span>
+</div></div>
   <blockquote><span class="src">推论</span>冷启动期亏钱，是在付"建模型的学费"。录音里那位投手：前面半个月只出 2 单，模型养成后两天出 8 单——学费交完了，雪球就开始滚了。</blockquote>
 
   <h3>原理 4 · 反馈延迟：你拧了龙头，水不会立刻出来</h3>
@@ -438,9 +503,11 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12.5px;pa
   <h2>模型的三层结构</h2>
   <p class="sub">一个最常见的误解："系统学到的用户模型，是不是每次开播都要重新花半小时建立？"<b>——不是。</b>模型分三层，寿命完全不同。搞混这三层，后面的操作全会做错。</p>
 
-  <pre>第 1 层  账户人群资产    → 跨场累积，不清零，越投越厚（最持久）
-第 2 层  计划模型        → 学习期只过一次，衰退才换新计划
-第 3 层  直播间实时表现   → 每场开播都要重新"热身"约 30 分钟（最短暂）</pre>
+  <div class="diagram"><div class="dg-layers">
+  <div class="dg-layer l1"><span class="ln">第 1 层</span><div><div class="lt">账户人群资产</div><div class="ls">跨场累积，不清零，越投越厚 —— 最持久，你的家底</div></div></div>
+  <div class="dg-layer l2"><span class="ln">第 2 层</span><div><div class="lt">计划模型</div><div class="ls">学习期只过一次，衰退才换新计划</div></div></div>
+  <div class="dg-layer l3"><span class="ln">第 3 层</span><div><div class="lt">直播间实时表现</div><div class="ls">每场开播都要重新"热身"约 30 分钟 —— 最短暂</div></div></div>
+</div><div class="dg-cap">从上到下：越往下越短暂</div></div>
 
   <h3>第 1 层 · 账户模型：你的家底，一直在</h3>
   <p>你的 A3 人群、历史成交数据，<b>存在账户里，不是存在某一场直播里</b>。今天沉淀的人群，明天开播时还在，系统继续沿用。老账户越投越顺、新账户冷启动难，差距就在这层家底的厚薄。</p>
