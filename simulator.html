@@ -237,6 +237,34 @@ canvas{width:100%;display:block}
 #coachDrawer .cd-head b{font-size:13.5px}
 #coachDrawer .cd-head .x{margin-left:auto;cursor:pointer;color:var(--muted);font-size:16px;padding:0 4px}
 #coachDrawer .cd-body{flex:1;overflow-y:auto;padding:10px 12px}
+/* ===== 手机计划卡片视图 ===== */
+#mobileCards{display:none}
+.mcard{background:var(--bg2,#fff);border:1px solid var(--border);border-radius:14px;padding:12px 13px;margin-bottom:10px;box-shadow:0 1px 4px rgba(15,23,42,.05)}
+.mcard.off{opacity:.55}
+.mcard.mc-warn{border-color:rgba(234,88,12,.45)}
+.mcard.mc-burst{border-color:rgba(14,159,110,.5)}
+.mc-top{display:flex;align-items:center;gap:8px}
+.mc-top .pid{font-size:10px;color:var(--muted);background:var(--bg);padding:1px 6px;border-radius:4px;border:1px solid var(--border)}
+.mc-name{font-weight:700;font-size:13.5px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mc-sub{color:var(--muted);font-size:11px;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 4px}
+.mc-kv{background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:6px 7px;text-align:center;min-width:0}
+.mc-kv .k{font-size:9.5px;color:var(--muted);white-space:nowrap}
+.mc-kv .v{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-kv.hl .v{font-size:16px}
+.mc-acts{display:flex;gap:7px;margin-top:9px}
+.mc-acts .act{flex:1;padding:7px 0;text-align:center;font-size:12px}
+.mc-sw{width:40px;height:23px;flex:none}
+
+/* ===== 手机「更多」菜单 ===== */
+.msheet{position:fixed;left:10px;right:10px;bottom:calc(58px + env(safe-area-inset-bottom));z-index:95;background:#fff;border:1px solid var(--border);border-radius:16px;padding:14px 6px 8px;display:none;flex-direction:column;gap:2px;box-shadow:0 -8px 40px rgba(15,23,42,.18)}
+#moreMask.show .msheet{display:flex}
+#moreMask{background:transparent;pointer-events:none}
+#moreMask.show{background:rgba(15,23,42,.35);pointer-events:auto}
+.msheet a{padding:10px 14px;border-radius:10px;color:var(--text);font-size:13.5px;cursor:pointer;font-weight:600}
+.msheet a:active{background:var(--bg)}
+.msheet a.on{color:var(--blue);background:var(--blue-bg,#eef4ff)}
+
 /* ===== 手机底部导航 ===== */
 .mnav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:85;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:4px 2px calc(4px + env(safe-area-inset-bottom));justify-content:space-around}
 .mnav a{flex:1;text-align:center;text-decoration:none;color:var(--muted);font-size:10.5px;padding:4px 0 2px;border-radius:8px}
@@ -247,7 +275,9 @@ canvas{width:100%;display:block}
 @media(max-width:760px){
   .top1{gap:8px;padding:0 10px}
   .top1 .brand em{display:none}
-  .acct{padding:3px 6px;font-size:11px}
+  .top1 .acct{display:none}
+  .top1 .topnav{display:none}
+  .top1 .help-link{display:none}
   .top1 .right{gap:8px}
   .bal{font-size:11px}
   .top2{height:auto;min-height:42px;flex-wrap:wrap;padding:6px 10px;gap:6px;top:44px}
@@ -268,7 +298,9 @@ canvas{width:100%;display:block}
   table.qc th{padding:7px 8px;font-size:10px}
   table.qc td{padding:7px 8px}
   .twrap{border-radius:10px}
-  .filter{gap:6px}
+  #planTableWrap{display:none}
+  #mobileCards{display:block}
+  .filter{gap:6px;flex-wrap:wrap}
   .fpill{padding:3px 10px;font-size:11px}
   .fsearch input{width:90px;font-size:11px}
   .scen-grid{grid-template-columns:1fr}
@@ -312,7 +344,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:13px}
   </nav>
   <div class="right">
     <span class="bal">推广钱包 <b id="balance">¥20,000.00</b></span>
-    <span class="help-link" onclick="switchTab('coach')">盯盘教练</span>
+    <span class="help-link" onclick="openCoachDrawer()">盯盘教练</span>
   </div>
 </header>
 
@@ -391,7 +423,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:13px}
         <div class="fsearch"><span style="color:var(--muted)">⌕</span><input id="fsearch" placeholder="搜索计划名称" oninput="render()"></div>
       </div>
 
-      <div class="twrap scrollx">
+      <div class="twrap scrollx" id="planTableWrap">
         <table class="qc">
           <thead><tr>
             <th>开关</th><th>计划ID / 名称</th><th>状态</th><th>投放目标</th><th>出价方式</th><th>出价</th><th>定向</th>
@@ -401,6 +433,9 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:13px}
         </table>
         <div class="pager"><span id="pgInfo">共 0 条计划</span><span>1 / 1 页</span></div>
       </div>
+
+      <!-- 手机卡片视图 -->
+      <div id="mobileCards"></div>
 
       <div class="events"><h4>系统事件流</h4><div id="evList"><div class="ev">等待开播……</div></div></div>
     </div>
@@ -488,8 +523,22 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:13px}
   <a data-page="plan" onclick="switchPage('plan')"><span class="mi"></span>计划</a>
   <a data-page="screen" onclick="switchPage('screen')"><span class="mi"></span>大屏</a>
   <a data-page="diag" onclick="switchPage('diag')"><span class="mi"></span>诊断</a>
-  <a onclick="openCoachDrawer()"><span class="mi" style="border-radius:50%"></span>教练</a>
+  <a onclick="toggleMore()"><span class="mi" style="border-radius:50%"></span>更多</a>
 </nav>
+
+<!-- 手机「更多」菜单 -->
+<div class="mask" id="moreMask" onclick="toggleMore(false)">
+  <div class="msheet">
+    <b style="font-size:13px">全部页面</b>
+    <a data-page="sv" onclick="toggleMore(false);switchPage('sv')">素材库 · 短视频计划</a>
+    <a data-page="opt" onclick="toggleMore(false);switchPage('opt')">优化建议归档</a>
+    <a data-page="crowd" onclick="toggleMore(false);switchPage('crowd')">人群资产 A1~A5</a>
+    <a data-page="finance" onclick="toggleMore(false);switchPage('finance')">财务流水</a>
+    <a onclick="toggleMore(false);openGuide()">页面导览</a>
+    <a onclick="toggleMore(false);openCoachDrawer()">盯盘教练</a>
+    <a onclick="location.href='index.html'">返回笔记首页</a>
+  </div>
+</div>
 
 <!-- 新建计划 -->
 <div class="mask" id="newMask">
@@ -970,6 +1019,48 @@ function statePill(p){
   return '<span class="pill run">稳定投放</span>';
 }
 function setFilter(f){FILTER=f;document.querySelectorAll('.fpill').forEach(function(p){p.classList.toggle('on',p.dataset.f===f)});render()}
+function IS_MOBILE(){return window.innerWidth<=760}
+/* 手机卡片视图：每条计划一张卡 */
+function renderMobile(q){
+  q=(q||($('fsearch').value||'')).trim();
+  var box=$('mobileCards');if(!box)return;
+  var html='',shown=0;
+  plans.forEach(function(p,i){
+    if(FILTER==='run'&&!(p.on&&!p.learning))return;
+    if(FILTER==='learn'&&!p.learning)return;
+    if(FILTER==='warn'&&!((p.on&&p.lowT>=5)||(p.on&&p.gmv>1&&p.gmv/p.spent<1.5)))return;
+    if(FILTER==='off'&&p.on)return;
+    if(q&&p.name.indexOf(q)<0)return;
+    shown++;
+    var roi=p.spent>1?p.gmv/p.spent:0;
+    var ctr=p.imps>100?(p.clicks/p.imps*100).toFixed(2)+'%':'—';
+    var cls='mcard'+(p.on?(p.lowT>=5?' mc-warn':p.burstT>0?' mc-burst':''):' off');
+    html+='<div class="'+cls+'" data-i="'+i+'">'
+      +'<div class="mc-top">'
+      +'<span class="sw mc-sw '+(p.on?'on':'')+'" data-b="sw" onclick="toggle('+i+')"></span>'
+      +'<span class="pid">'+p.id+'</span><span class="mc-name">'+p.name+'</span>'
+      +statePill(p)
+      +'</div>'
+      +'<div class="mc-sub">'+p.mat.name+' · '+DIRS[p.dir].n+' · '+(p.goal==='deal'?'直播间成交':'进入直播间')+' · '+(p.mode==='auto'?'放量':'控成本')+'</div>'
+      +'<div class="mc-grid">'
+      +'<div class="mc-kv"><div class="k">出价</div><div class="v">'+(p.mode==='auto'?'自动':'¥'+fmt2(p.bid))+'</div></div>'
+      +'<div class="mc-kv"><div class="k">预算/已耗</div><div class="v">'+fmt(p.budget)+'<small style="font-size:9px">/'+fmt(p.spent)+'</small></div></div>'
+      +'<div class="mc-kv"><div class="k">消耗</div><div class="v">¥'+fmt2(p.spent)+'</div></div>'
+      +'<div class="mc-kv"><div class="k">点击率</div><div class="v">'+ctr+'</div></div>'
+      +'<div class="mc-kv"><div class="k">进房</div><div class="v">'+fmt(p.enters)+'</div></div>'
+      +'<div class="mc-kv"><div class="k">成交/金额</div><div class="v">'+fmt(p.orders)+'<small style="font-size:9px">/¥'+fmt(p.gmv)+'</small></div></div>'
+      +'<div class="mc-kv hl"><div class="k">ROI（盈亏2.0）</div><div class="v" style="color:'+(roi>0?(roi>=BREAKEVEN?'var(--green)':'var(--red)'):'var(--muted)')+'">'+(roi>0?fmt2(roi):'—')+'</div></div>'
+      +'<div class="mc-kv"><div class="k">状态</div><div class="v" style="font-size:10.5px">'+(p.on?'投放中':'已停')+'</div></div>'
+      +'</div>'
+      +'<div class="mc-acts">'
+      +'<button class="act" data-b="bid" onclick="openBid('+i+')">调价</button>'
+      +'<button class="act" data-b="bud" onclick="openBud('+i+')">预算</button>'
+      +'<button class="act" data-b="dup" onclick="dupPlan('+i+')">复制</button>'
+      +'</div>'
+      +'</div>';
+  });
+  box.innerHTML=html||'<div style="text-align:center;color:var(--muted);padding:26px 12px;font-size:12.5px">没有符合条件的计划</div>';
+}
 function render(){
   var q=($('fsearch').value||'').trim();
   var tb=$('tbody');tb.innerHTML='';
@@ -985,6 +1076,7 @@ function render(){
     var ctr=p.imps>100?p.clicks/p.imps:0;
     var cpm=p.imps>100?p.spent/p.imps*1000:0;
     var tr=document.createElement('tr');
+    tr.setAttribute('data-i',i);
     if(!p.on)tr.className='off';
     else if(p.lowT>=5)tr.className='warnrow';
     else if(p.burstT>0)tr.className='burstrow';
@@ -1009,6 +1101,7 @@ function render(){
   });
   if(!shown)tb.innerHTML='<tr><td colspan="16" style="text-align:center;color:var(--muted);padding:26px">没有符合条件的计划</td></tr>';
   $('pgInfo').textContent='共 '+plans.length+' 条计划 · 显示 '+shown+' 条';
+  renderMobile(q);
   var roi=stats.spend>1?stats.gmv/stats.spend:0;
   $('sSpend').textContent='¥'+fmt(stats.spend);
   $('sGmv').textContent='¥'+fmt(stats.gmv);
@@ -1069,10 +1162,17 @@ function drawLine(cv,data,opt,keep){
 }
 function drawCharts(){
   if(!hist.length)return;
+  var dpr=window.devicePixelRatio||1;
+  [$('chart1'),$('chart2')].forEach(function(cv){ // 每次按当前宽度重建画布（适配旋转/换页）
+    var w=cv.clientWidth,h=cv.getAttribute('height')*1||150;
+    cv.width=Math.max(1,w*dpr);cv.height=h*dpr;cv.style.height=h+'px';
+    var c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);
+  });
   drawLine($('chart1'),hist.map(function(h){return h.spend}),{color:'#3370ff',fill:'rgba(51,112,255,.08)'});
   drawLine($('chart1'),hist.map(function(h){return h.gmv/Math.max(0.01,h.spend)}),{color:'#e8632c',max:6},true);
   drawLine($('chart2'),hist.map(function(h){return h.online}),{color:'#0e9f6e',fill:'rgba(14,159,110,.08)'});
 }
+window.addEventListener('resize',function(){if(hist.length)drawCharts();renderMobile()});
 
 /* ================= 剧本定义 ================= */
 var SCENARIOS=[
@@ -1097,6 +1197,11 @@ function pickTeach(b){TEACH=b;$('tm-teach').classList.toggle('sel',b);$('tm-free
 function toggleCoach(force){if(force===true)openCoachDrawer();else openCoachDrawer()}
 function openCoachDrawer(){$('coachDrawer').classList.add('open');unreadCoach=0;var fb=$('fabBadge');fb.style.display='none'}
 function closeCoachDrawer(){$('coachDrawer').classList.remove('open')}
+function toggleMore(force){
+  var m=$('moreMask');
+  var show=(force===undefined)?!m.classList.contains('show'):force;
+  m.classList.toggle('show',show);
+}
 
 /* ================= 页面切换 ================= */
 var PAGES={home:'首页 · 数据概览',plan:'推广 / 直播间计划 / 计划列表',screen:'数据中心 / 直播大屏',sv:'工具中心 / 短视频计划 · 素材库',diag:'优化中心 / 计划诊断',opt:'优化中心 / 建议归档',crowd:'人群资产 / A1~A5',finance:'财务管理 / 财务流水'};
@@ -1120,9 +1225,24 @@ function findWorstPlan(minSpend,notLearning){
   return cand[0];
 }
 function planIndex(p){return plans.indexOf(p)}
+function thEl(idx){ // 列头定位：手机端表格隐藏时改指第一张卡片的对应区块
+  var tbl=document.querySelector('#tab-plan table.qc');
+  if(tbl&&tbl.offsetParent!==null){var ths=tbl.querySelectorAll('th');return ths[idx]}
+  var card=document.querySelector('#mobileCards .mcard');
+  if(!card)return null;
+  var kvs=card.querySelectorAll('.mc-kv');
+  return idx===2?card.querySelector('.pill'):(idx===14?kvs[6]:kvs[0]);
+}
+function rowEl(p){
+  var i=planIndex(p);
+  var tr=document.querySelector('#tbody tr[data-i="'+i+'"]');
+  if(tr&&tr.style.display!=='none'&&$('planTableWrap').offsetParent!==null)return tr;
+  return document.querySelector('#mobileCards [data-i="'+i+'"]');
+}
 function rowBtn(p,btn){
-  var i=planIndex(p);var tr=$('tbody').children[i];if(!tr)return null;
-  var btns=tr.querySelectorAll('.act');
+  var el=rowEl(p);if(!el)return null;
+  if(el.classList.contains('mcard'))return el.querySelector('[data-b="'+btn+'"]');
+  var btns=el.querySelectorAll('.act');
   return btn==='bid'?btns[0]:btn==='bud'?btns[1]:btns[2];
 }
 
@@ -1226,19 +1346,19 @@ function buildSteps(){
     why:'盯盘的本质就是反复回答三个问题：量够不够（消耗）、赚不赚（ROI）、有没有异常（状态）。其他列都是为这三个问题服务的。',
     note:{q:'一条计划是什么？',a:'一条计划=一个"派活的指令"：系统按它的出价和素材，去帮你找人进直播间。通常一场直播同时跑 5~10 条，谁表现好就给谁资源。'}});
   S.push({when:function(){return T>=4},page:'plan',label:'认识「状态」列',focusLabel:'状态列：学习期/稳定/预警都在这',
-    focus:function(){var ths=document.querySelectorAll('#tab-plan table.qc th');return ths[2]},
+    focus:function(){return thEl(2)},
     tip:'「状态」列是巡检第一站：<b>学习期</b>=系统还在摸索（别动它）；<b>稳定投放</b>=正常跑量；<b>竞争力不足</b>=抢不到量的预警；<b>起量中</b>=消耗放大窗口。',
     why:'90%的问题会先在状态列冒头。养成习惯：每轮巡检先扫一遍状态列，再去逐条看数字。',
     note:{q:'学习期为什么别动？',a:'系统在"实习"：试投、看谁下单、校准人群。你这时候调价，等于实习生刚上手就被换岗，白学了。'}});
   S.push({when:function(){return T>=8},page:'plan',label:'认识「ROI」列',focusLabel:'ROI列：绿=赚钱，红=亏损',
-    focus:function(){var ths=document.querySelectorAll('#tab-plan table.qc th');return ths[14]},
+    focus:function(){return thEl(14)},
     tip:'ROI = 成交金额 ÷ 消耗，本店<b>盈亏线 2.00</b>：≥2 绿色赚钱，<2 红色亏损。客单价 ¥129，意味着单笔成交成本不能超过 ¥64。',
     why:'ROI 是投手的生命线。所有操作（调价/加预算/关停）最终都是为了把整场 ROI 守在盈亏线之上。',
     note:{q:'为什么盈亏线是2.0？',a:'卖 129 元的货，毛利大约 41 元（32%）。广告费花 64 元成交一单，毛利刚好覆盖——所以单均成本高于 64 元就是亏，换算成 ROI 就是低于 2.0。'}});
   // 剧本差异化步骤
   if(SCEN==='std'){
     S.push({when:function(){return T>=22},page:'plan',label:'热身结束，第一轮巡检',focusLabel:'扫一遍：有没有红色ROI？',
-      focus:function(){var ths=document.querySelectorAll('#tab-plan table.qc th');return ths[14]},
+      focus:function(){return thEl(14)},
       tip:'热身期结束。现在做第一轮巡检：从上往下扫 ROI 列——<b>绿色的放过，红色的记下来</b>。这一轮只记不动，15 分钟后再动手。',
       why:'巡检和操作要分开：先完整看清盘面再动手，避免"头痛医头"。而且距上次调整要留 15 分钟，正好用来巡检。',
       note:{q:'为什么只记不动？',a:'因为你刚看完整个盘面，信息还不完整。先记下来，看完所有计划再统一决定——先动哪条、动多少，这就是"排优先级"。'}});
@@ -1292,7 +1412,7 @@ function buildSteps(){
   }
   if(SCEN==='stall'){
     S.push({when:function(){return T>=76},page:'plan',label:'掉流速了！先识别',focusLabel:'这行：消耗停滞=掉流速',
-      focus:function(){var p=plans[0];var tr=$('tbody').children[planIndex(p)];return tr},
+      focus:function(){return rowEl(plans[0])},
       tip:'<b>主计划掉流速了</b>：消耗几乎停滞（ECPM 被同行压过，曝光抢不到）。识别特征：状态列出现预警、消耗不动、在线人数下滑。<b>5 分钟内要动手。</b>',
       why:'掉流速是竞价失败的物理结果：别人的综合分超过你，你的曝光份额被拿走。拖得越久，系统对你的计划评分越低，越难救回来。',
       note:{q:'和「计划衰退」的区别？',a:'衰退是慢性的（素材看腻了），掉流速是急性的（被抢了）。急症用猛药：马上降价抢回份额；慢性病才换素材、换计划。'}});
@@ -1311,7 +1431,7 @@ function buildSteps(){
       why:'降价后系统重新竞价、爬坡恢复需要时间。马上二次操作只会把节奏搅乱——一次到位，然后等。',
       note:{q:'抢救的标准动作是？',a:'① 识别（消耗停滞）→ ② 降价 5~8% → ③ 等 15 分钟 → ④ 恢复了就稳住，没恢复再降或复制提价。就这四步，别加戏。'}});
     S.push({when:function(){return T>=95},page:'plan',label:'验证：消耗回来了吗',focusLabel:'看这行的消耗是否恢复爬升',
-      focus:function(){var tr=$('tbody').children[0];return tr},
+      focus:function(){return rowEl(plans[0])},
       tip:'降价已过 15 分钟：看主计划消耗是否恢复爬升。恢复了——稳住别再动；还停滞——再降一档，或用「复制」提价 10% 跑一条新的。',
       why:'验证是抢救的收尾：确认有效就锁定动作，无效才升级手段。最忌讳的是"不知道有没有效就再动一次"。',
       note:{q:'救不回来怎么办？',a:'果断放弃。复制一条新计划（继承人群数据）提价跑，比在死计划上反复折腾划算。投手要拿得起放得下。'}});
@@ -1323,7 +1443,7 @@ function buildSteps(){
       why:'大盘价是所有广告主一起竞价的结果。别人战略性亏本抢量时，你跟价等于陪亏；正确姿势是收缩战线，让对手去买贵的流量。',
       note:{q:'什么是大盘价？',a:'今晚流量市场的"物价"。你的每条计划的 ECPM 都在和它比高低，它涨你不动，你就相对变弱。'}});
     S.push({when:function(){return T>=45},page:'plan',label:'关停拖后腿的计划',focusLabel:'点开关，关掉亏损计划',
-      focus:function(){var w=findWorstPlan(200,true);if(!w)return null;var tr=$('tbody').children[planIndex(w)];return tr?tr.querySelector('.sw'):null},
+      focus:function(){var w=findWorstPlan(200,true);if(!w)return null;var el=rowEl(w);return el?el.querySelector('.sw'):null},
       tip:function(){var w=findWorstPlan(200,true);return w?('「'+w.name+'」ROI '+fmt2(w.gmv/w.spent)+'，在恶性竞争里它是纯放血。点它的<b>开关</b>直接关停，把钱省下来。'):'当前没有要关的，跳过。'},
       demo:function(s){var w=findWorstPlan(200,true);if(w)toggle(planIndex(w))},
       check:function(){var w=findWorstPlan(200,true);return !w||!w.on},
@@ -1338,7 +1458,7 @@ function buildSteps(){
   }
   if(SCEN==='dark'){
     S.push({when:function(){return T>=52},page:'plan',label:'黑马出现了！',focusLabel:'这条计划数据异常走强',
-      focus:function(){var tr=$('tbody').children[planIndex(plans[4])];return tr},
+      focus:function(){return rowEl(plans[4])},
       tip:'「引流·新款大衣」用的素材 E 数据<b>异常走强</b>——点击率持续爬升，这就是"素材黑马"：系统突然发现这素材特别吸引会买的人。',
       why:'黑马素材是投放里最值钱的意外：同样的出价能抢到更多曝光（点击率高= ECPM 高）。窗口期往往只有 20~40 分钟，识别要快。',
       note:{q:'黑马是怎么产生的？',a:'某种素材风格恰好戳中了当下人群的审美/需求，点击率和转化率同时走高。没人能预测，只能靠盯盘第一时间发现。'}});
@@ -1363,7 +1483,7 @@ function buildSteps(){
       why:'流量收紧时，曝光份额向出价最高的头部集中。中小计划会陆续断供。此时拼的不是抢量，是及时收缩、把弹药集中到还打得动的计划上。',
       note:{q:'收紧行情什么感觉？',a:'昨晚 100 元能买 3000 曝光，今晚只买得到 1800，而且越晚越贵。所有投手都在抢变少的一锅饭。'}});
     S.push({when:function(){return T>=130},page:'plan',label:'关停跑不动的计划',focusLabel:'关掉竞争力不足的计划',
-      focus:function(){var lows=plans.filter(function(p){return p.on&&p.lowT>=5});if(!lows.length)return null;var tr=$('tbody').children[planIndex(lows[0])];return tr?tr.querySelector('.sw'):null},
+      focus:function(){var lows=plans.filter(function(p){return p.on&&p.lowT>=5});if(!lows.length)return null;var el=rowEl(lows[0]);return el?el.querySelector('.sw'):null},
       tip:'找出状态「竞争力不足」的计划，<b>点开关关掉</b>：它们在收紧行情里抢不到量，还占着系统的探索资源。',
       demo:function(s){var lows=plans.filter(function(p){return p.on&&p.lowT>=5});if(lows.length)toggle(planIndex(lows[0]))},
       check:function(){return !plans.some(function(p){return p.on&&p.lowT>=5})},
@@ -1383,7 +1503,7 @@ function buildSteps(){
       why:'钱不够时最忌"雨露均沾"：每条都给一点，每条都过不了学习期。正确做法是快速淘汰赛——用小钱测出最能打的，然后集中弹药。',
       note:{q:'学习期要花多少钱？',a:'一条计划过学习期通常要消耗预算的 20%~30%。钱少时同时养 5 条在学习期，光学费就交不起。'}});
     S.push({when:function(){return T>=40},page:'plan',label:'第一轮淘汰：关亏损计划',focusLabel:'关掉 ROI 最低的计划',
-      focus:function(){var w=findWorstPlan(120,true);if(!w)return null;var tr=$('tbody').children[planIndex(w)];return tr?tr.querySelector('.sw'):null},
+      focus:function(){var w=findWorstPlan(120,true);if(!w)return null;var el=rowEl(w);return el?el.querySelector('.sw'):null},
       tip:function(){var w=findWorstPlan(120,true);return w?('40 分钟数据出来了：「'+w.name+'」ROI '+fmt2(w.gmv/w.spent)+' 垫底。<b>点开关关掉它</b>，它每多跑一分钟都在偷别人的弹药。'):'暂无明显亏损计划。'},
       demo:function(s){var w=findWorstPlan(120,true);if(w)toggle(planIndex(w))},
       check:function(){var w=findWorstPlan(120,true);return !w||!w.on},
