@@ -3,531 +3,613 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>千川投放经验笔记 · 直播盯盘精髓</title>
+<title>千川投放经验笔记 · 零基础入门</title>
 <style>
-  :root{
-    --bg:#f5f7fb; --bg2:#eef1f8; --card:#ffffff;
-    --text:#1f2b3d; --text2:#44526b; --muted:#8492a8;
-    --primary:#3b6cff; --primary2:#2f55d4; --primary-soft:#eaf0ff;
-    --accent:#e8632c; --accent-soft:#fdf0e7; --accent-text:#9c4416;
-    --green:#0e9f6e; --green-soft:#e6f7f0;
-    --border:#e3e8f2; --shadow:0 1px 2px rgba(23,43,99,.05),0 8px 28px rgba(23,43,99,.07);
-    --radius:16px;
-    --sidebar-w:248px;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#0d1220; --bg2:#111a2e; --card:#161f33;
-      --text:#e5eaf4; --text2:#c0c9da; --muted:#7e8aa5;
-      --primary:#6b93ff; --primary2:#527fff; --primary-soft:#1a2542;
-      --accent:#f0824f; --accent-soft:#2c1d12; --accent-text:#f2a37a;
-      --green:#34c48e; --green-soft:#0f2a20;
-      --border:#243049; --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
-    }
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;scroll-padding-top:24px}
-  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.9;font-size:16.5px;-webkit-font-smoothing:antialiased}
+:root{
+  --bg:#ffffff; --side:#fafafa; --text:#18181b; --text2:#3f3f46; --muted:#71717a;
+  --accent:#4f46e5; --accent-bg:#eef2ff; --accent-line:#c7d2fe;
+  --orange:#c2410c; --orange-bg:#fff7ed; --orange-line:#fed7aa;
+  --green:#047857; --green-bg:#ecfdf5;
+  --border:#e4e4e7; --border2:#f4f4f5;
+  --code-bg:#f4f4f5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Source Han Sans SC","Microsoft YaHei",Segoe UI,sans-serif;background:var(--bg);color:var(--text);line-height:2;font-size:16px;-webkit-font-smoothing:antialiased}
 
-  /* ---------- 顶部进度条 ---------- */
-  #bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--primary),#7ab8ff);z-index:99;transition:width .15s linear;border-radius:0 3px 3px 0}
+/* ===== 顶部栏 ===== */
+.topbar{position:fixed;top:0;left:0;right:0;height:56px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);z-index:60;display:flex;align-items:center;gap:14px;padding:0 18px}
+.topbar .logo{font-weight:700;font-size:15px;color:var(--text);white-space:nowrap}
+.topbar .logo span{color:var(--accent)}
+.topbar .spacer{flex:1}
+.reading-pct{font-size:13px;color:var(--muted);white-space:nowrap}
+.reading-pct b{color:var(--accent);font-size:14px}
+.menu-btn{display:none;width:38px;height:38px;border:1px solid var(--border);background:#fff;border-radius:8px;cursor:pointer;align-items:center;justify-content:center;flex-shrink:0}
+.menu-btn svg{display:block}
+#bar{position:fixed;top:56px;left:0;height:2.5px;width:0;background:var(--accent);z-index:61;transition:width .12s linear}
 
-  /* ---------- Hero ---------- */
-  header{background:
-    radial-gradient(900px 380px at 85% -10%,rgba(59,108,255,.28),transparent 60%),
-    radial-gradient(700px 300px at 0% 110%,rgba(122,184,255,.16),transparent 60%),
-    linear-gradient(160deg,#101a33 0%,#16264d 55%,#1b3573 100%);
-    color:#fff;padding:64px 24px 56px;text-align:center;position:relative;overflow:hidden}
-  @media (prefers-color-scheme: dark){
-    header{background:
-      radial-gradient(900px 380px at 85% -10%,rgba(107,147,255,.25),transparent 60%),
-      radial-gradient(700px 300px at 0% 110%,rgba(122,184,255,.1),transparent 60%),
-      linear-gradient(160deg,#0a1020 0%,#101c3a 60%,#14275c 100%)}
-  }
-  header h1{font-size:clamp(24px,4vw,34px);font-weight:800;letter-spacing:2px;margin-bottom:14px}
-  header .desc{max-width:600px;margin:0 auto 22px;font-size:15.5px;opacity:.82;line-height:1.9}
-  .stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-  .stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px);border-radius:12px;padding:8px 18px;font-size:13.5px}
-  .stat b{font-size:15px;margin-right:2px}
-  #heroResume{margin-top:22px;display:none}
-  #heroResume button{cursor:pointer;font:inherit;font-size:14.5px;background:#fff;color:#16264d;border:none;border-radius:12px;padding:11px 26px;font-weight:700;box-shadow:0 6px 22px rgba(0,0,0,.28);transition:transform .15s}
-  #heroResume button:hover{transform:translateY(-2px)}
+/* ===== 布局 ===== */
+.shell{display:flex;max-width:1200px;margin:0 auto;padding-top:56px}
+.sidebar{width:262px;flex-shrink:0;position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto;border-right:1px solid var(--border2);padding:28px 18px 40px;scrollbar-width:thin;background:var(--side)}
+.content{flex:1;min-width:0;padding:44px clamp(20px,5vw,64px) 120px;max-width:800px}
 
-  /* ---------- 布局 ---------- */
-  .wrap{max-width:1160px;margin:0 auto;padding:36px 20px 90px;display:flex;gap:30px;align-items:flex-start}
-  aside{position:sticky;top:16px;width:var(--sidebar-w);flex-shrink:0;max-height:calc(100vh - 32px);overflow-y:auto;scrollbar-width:thin}
-  aside .panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
-  aside .panel + .panel{margin-top:14px}
-  .toc-title{font-size:12.5px;letter-spacing:2px;color:var(--muted);font-weight:700;padding:4px 10px 10px}
-  .toc a{display:flex;align-items:center;gap:10px;padding:9px 10px;color:var(--text2);text-decoration:none;font-size:14px;border-radius:10px;transition:background .15s;position:relative}
-  .toc a:hover{background:var(--bg2)}
-  .toc a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
-  .toc .dot{width:9px;height:9px;border-radius:50%;border:2px solid var(--muted);flex-shrink:0;transition:.2s}
-  .toc a.read .dot{background:var(--green);border-color:var(--green)}
-  .toc a.active.read .dot{background:var(--primary);border-color:var(--primary)}
-  .prog-row{display:flex;justify-content:space-between;align-items:baseline;padding:2px 10px 8px;font-size:13px;color:var(--muted)}
-  .prog-row b{color:var(--primary);font-size:16px}
-  .prog-track{height:7px;background:var(--bg2);border-radius:99px;margin:0 10px 6px;overflow:hidden}
-  .prog-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--primary),#7ab8ff);transition:width .4s ease}
-  .side-note{font-size:12.5px;color:var(--muted);padding:4px 10px 2px;line-height:1.8}
-  @media(max-width:920px){aside{display:none}}
+/* ===== 侧栏 ===== */
+.side-block{margin-bottom:26px}
+.side-title{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:10px;padding-left:10px}
+.toc a{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:7px;color:var(--text2);text-decoration:none;font-size:13.5px;line-height:1.5;transition:background .12s}
+.toc a:hover{background:#f0f0f2}
+.toc a.active{background:var(--accent-bg);color:var(--accent);font-weight:600}
+.toc .dot{width:7px;height:7px;border-radius:50%;border:1.6px solid #d4d4d8;flex-shrink:0}
+.toc a.read .dot{background:var(--green);border-color:var(--green)}
+.prog-track{height:6px;background:#e9e9ec;border-radius:99px;margin:6px 10px 4px;overflow:hidden}
+.prog-fill{height:100%;width:0;border-radius:99px;background:var(--accent);transition:width .35s}
+.side-tip{font-size:12px;color:var(--muted);padding:0 10px;line-height:1.8}
 
-  main{flex:1;min-width:0}
+/* 移动端抽屉 */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:70}
+.drawer-open .overlay{display:block}
+@media(max-width:960px){
+  .menu-btn{display:flex}
+  .sidebar{position:fixed;left:0;top:56px;bottom:0;z-index:80;transform:translateX(-105%);transition:transform .22s ease;box-shadow:0 0 40px rgba(0,0,0,.12);width:280px;background:#fff}
+  .drawer-open .sidebar{transform:translateX(0)}
+  .content{padding:32px 22px 100px}
+}
 
-  /* ---------- 章节卡片 ---------- */
-  section.chapter{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:34px 36px;margin-bottom:26px;scroll-margin-top:16px;position:relative}
-  @media(max-width:640px){section.chapter{padding:26px 20px}}
-  .ch-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
-  .ch-num{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;flex-shrink:0;box-shadow:0 4px 14px rgba(59,108,255,.35)}
-  h2{font-size:21px;font-weight:800}
-  .sub{color:var(--muted);font-size:14px;margin:2px 0 22px 56px}
-  @media(max-width:640px){.sub{margin-left:0}}
-  h3{font-size:16.5px;margin:26px 0 10px;color:var(--primary);font-weight:800;display:flex;align-items:center;gap:8px}
-  h3::before{content:"";width:4px;height:15px;border-radius:3px;background:var(--primary);display:inline-block}
-  p{margin-bottom:12px;color:var(--text2)}
-  ul,ol{padding-left:24px;margin-bottom:14px;color:var(--text2)}
-  li{margin-bottom:7px}
-  li::marker{color:var(--primary);font-weight:700}
-  strong,b{color:var(--text)}
-  code{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:1px 8px;font-size:13.5px;color:var(--accent-text);font-family:ui-monospace,Menlo,Consolas,monospace}
-  pre{background:#0f1830;color:#d9e4ff;border-radius:14px;padding:18px 22px;font-size:13.8px;line-height:1.95;overflow-x:auto;margin:16px 0;border:1px solid #26355c}
-  pre b{color:#8fb3ff}
+/* ===== 内容排版（文档站风格）===== */
+.kicker{font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.08em;margin-bottom:6px}
+h1{font-size:30px;line-height:1.35;font-weight:800;letter-spacing:-.01em;margin-bottom:14px}
+.lead{font-size:16.5px;color:var(--muted);margin-bottom:34px;max-width:640px}
+hr.sep{border:none;border-top:1px solid var(--border2);margin:52px 0 0}
+article{padding-top:34px;border-top:1px solid var(--border2);margin-top:52px}
+article:first-of-type{border-top:none;margin-top:0;padding-top:0}
+.ch-tag{display:inline-flex;align-items:center;gap:8px;margin-bottom:10px}
+.ch-tag .no{background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;border-radius:6px;padding:2px 9px;letter-spacing:.05em}
+.ch-tag .path{font-size:12.5px;color:var(--muted)}
+h2{font-size:23px;font-weight:750;letter-spacing:-.01em;margin-bottom:8px;line-height:1.4}
+h2 + .sub, .sub{color:var(--muted);font-size:14.5px;margin-bottom:22px}
+h3{font-size:17px;font-weight:700;margin:30px 0 10px}
+h4{font-size:15.5px;font-weight:700;margin:20px 0 8px;color:var(--text)}
+p{margin-bottom:13px;color:var(--text2)}
+p b,strong{color:var(--text);font-weight:650}
+ul,ol{padding-left:24px;margin-bottom:14px;color:var(--text2)}
+li{margin-bottom:6px}
+li::marker{color:var(--accent);font-weight:700}
+code{background:var(--code-bg);border:1px solid var(--border);border-radius:5px;padding:1px 7px;font-size:.85em;color:var(--orange);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:#18181b;color:#e4e4e7;border-radius:12px;padding:18px 22px;font-size:13.5px;line-height:2;overflow-x:auto;margin:16px 0}
+pre b{color:#a5b4fc;font-weight:600}
 
-  blockquote{background:var(--primary-soft);border:none;border-left:4px solid var(--primary);border-radius:0 12px 12px 0;padding:14px 18px;margin:16px 0;color:var(--text2);font-size:15px}
-  blockquote.green{background:var(--green-soft);border-left-color:var(--green)}
+blockquote{border-left:3px solid var(--accent-line);background:var(--accent-bg);border-radius:0 10px 10px 0;padding:12px 18px;margin:16px 0;font-size:15px;color:var(--text2)}
+blockquote.g{border-left-color:#a7f3d0;background:var(--green-bg)}
+blockquote .src{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px;letter-spacing:.05em}
 
-  table{width:100%;border-collapse:separate;border-spacing:0;margin:16px 0;font-size:14.5px;border:1px solid var(--border);border-radius:12px;overflow:hidden}
-  th{background:var(--bg2);text-align:left;padding:11px 14px;border-bottom:1px solid var(--border);white-space:nowrap;font-size:13.5px}
-  td{padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text2)}
-  tr:last-child td{border-bottom:none}
-  tr:nth-child(even) td{background:color-mix(in srgb,var(--bg2) 40%,transparent)}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+th{background:var(--side);text-align:left;padding:9px 14px;border-bottom:1px solid var(--border);font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+td{padding:10px 14px;border-bottom:1px solid var(--border2);color:var(--text2);vertical-align:top}
+tr:last-child td{border-bottom:none}
 
-  /* ---------- 大白话展开 ---------- */
-  details.plain{margin:16px 0;border:1px solid color-mix(in srgb,var(--accent) 38%,var(--border));border-radius:13px;background:var(--accent-soft);overflow:hidden;transition:box-shadow .2s}
-  details.plain[open]{box-shadow:0 6px 20px rgba(232,99,44,.12)}
-  details.plain summary{cursor:pointer;list-style:none;padding:11px 16px;font-size:14.5px;font-weight:700;color:var(--accent-text);display:flex;align-items:center;gap:9px;user-select:none}
-  details.plain summary::-webkit-details-marker{display:none}
-  .badge-icon{background:var(--accent);color:#fff;border-radius:7px;padding:2px 9px;font-size:12.5px;letter-spacing:1px;font-weight:800;flex-shrink:0}
-  .chev{margin-left:auto;transition:transform .25s;flex-shrink:0}
-  details.plain[open] .chev{transform:rotate(90deg)}
-  .chev svg{display:block}
-  details.plain .body{padding:2px 18px 16px;font-size:15px;color:var(--text2);border-top:1px dashed color-mix(in srgb,var(--accent) 30%,transparent);background:var(--card)}
-  details.plain .body p{margin:10px 0 2px}
+/* ===== 大白话（新手注解）===== */
+details.plain{margin:15px 0;border:1px solid var(--orange-line);border-radius:10px;background:var(--orange-bg);overflow:hidden}
+details.plain summary{cursor:pointer;list-style:none;padding:10px 16px;font-size:14px;font-weight:650;color:var(--orange);display:flex;align-items:center;gap:9px;user-select:none}
+details.plain summary::-webkit-details-marker{display:none}
+details.plain .tag{background:var(--orange);color:#fff;border-radius:5px;padding:1px 8px;font-size:12px;letter-spacing:.1em;font-weight:700;flex-shrink:0}
+details.plain .hint{font-weight:400;color:#9a3412}
+details.plain .chev{margin-left:auto;flex-shrink:0;transition:transform .2s}
+details.plain[open] .chev{transform:rotate(90deg)}
+details.plain .body{padding:2px 18px 14px;background:#fff;border-top:1px dashed var(--orange-line);font-size:15px;color:var(--text2)}
+details.plain .body p{margin:10px 0 0}
 
-  /* ---------- 术语卡 ---------- */
-  .term{border-bottom:1px solid var(--border);padding:16px 0}
-  .term:last-of-type{border-bottom:none}
-  .term .t{font-weight:800;color:var(--primary);font-size:16px}
-  .term .d{font-size:15px;margin-top:5px;color:var(--text2)}
-  .term details.plain{margin:10px 0 2px}
+/* 术语卡 */
+.term{padding:15px 0;border-bottom:1px solid var(--border2)}
+.term:last-of-type{border-bottom:none}
+.term .t{font-weight:700;font-size:15.5px;display:inline}
+.term .d{color:var(--text2);font-size:15px;margin-top:4px}
+.term details.plain{margin:10px 0 0}
 
-  /* ---------- 章节底部：已读 + 下一章 ---------- */
-  .ch-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:30px;padding-top:18px;border-top:1px solid var(--border);flex-wrap:wrap}
-  .btn-done{cursor:pointer;font:inherit;font-size:14.5px;font-weight:700;border:1.5px solid var(--border);background:var(--card);color:var(--text2);border-radius:11px;padding:10px 20px;transition:.2s;display:flex;align-items:center;gap:8px}
-  .btn-done:hover{border-color:var(--green);color:var(--green)}
-  .btn-done.on{background:var(--green-soft);border-color:var(--green);color:var(--green)}
-  .btn-next{cursor:pointer;font:inherit;text-decoration:none;font-size:14.5px;font-weight:700;background:var(--primary);color:#fff;border:none;border-radius:11px;padding:10px 22px;transition:.2s;display:flex;align-items:center;gap:7px}
-  .btn-next:hover{background:var(--primary2);transform:translateY(-1px)}
-  .btn-next.hidden{visibility:hidden}
-  @media(max-width:520px){.ch-foot{justify-content:center}}
+/* 章底操作 */
+.ch-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:30px;padding-top:20px;border-top:1px solid var(--border2);flex-wrap:wrap}
+.btn-done{cursor:pointer;font-size:13.5px;font-weight:600;border:1px solid var(--border);background:#fff;color:var(--text2);border-radius:8px;padding:9px 18px;transition:.15s;font-family:inherit}
+.btn-done:hover{border-color:var(--green);color:var(--green)}
+.btn-done.on{background:var(--green-bg);border-color:#a7f3d0;color:var(--green)}
+.btn-next{text-decoration:none;font-size:13.5px;font-weight:600;background:var(--accent);color:#fff;border-radius:8px;padding:10px 20px;transition:.15s;font-family:inherit;border:none}
+.btn-next:hover{background:#4338ca}
 
-  .tip{display:flex;gap:12px;background:var(--green-soft);border-radius:13px;padding:14px 18px;margin:16px 0;font-size:15px;color:var(--text2)}
-  .tip .bar{width:4px;border-radius:3px;background:var(--green);flex-shrink:0}
-  .tip .bar.orange{background:var(--accent)}
+footer{border-top:1px solid var(--border2);color:var(--muted);font-size:12.5px;padding:28px 20px 40px;text-align:center}
 
-  /* ---------- Footer / resume ---------- */
-  footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 20px 60px}
-  #resume{position:fixed;left:20px;bottom:20px;z-index:98;display:none;align-items:center;gap:14px;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow);border-radius:14px;padding:12px 18px;font-size:14px;color:var(--text2);max-width:calc(100vw - 40px)}
-  #resume.show{display:flex}
-  #resume button{cursor:pointer;font:inherit;font-size:13.5px;font-weight:700;border:none;border-radius:9px;padding:8px 16px}
-  #resume .go{background:var(--primary);color:#fff}
-  #resume .no{background:var(--bg2);color:var(--muted)}
+/* 恢复阅读 */
+#resume{position:fixed;left:16px;bottom:16px;z-index:65;display:none;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);box-shadow:0 8px 30px rgba(0,0,0,.14);border-radius:12px;padding:10px 12px 10px 18px;font-size:13.5px;color:var(--text2)}
+#resume.show{display:flex}
+#resume button{cursor:pointer;font-size:13px;font-weight:600;border:none;border-radius:7px;padding:8px 14px;font-family:inherit}
+#resume .go{background:var(--accent);color:#fff}
+#resume .no{background:var(--code-bg);color:var(--muted)}
 </style>
 </head>
 <body>
 
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="打开目录">
+    <svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 4h14M2 9h14M2 14h14" stroke="#18181b" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <div class="logo">千川投放经验笔记<span> · 零基础版</span></div>
+  <div class="spacer"></div>
+  <div class="reading-pct">已读 <b id="progText">0%</b></div>
+</header>
 <div id="bar"></div>
 
-<header>
-  <h1>千川投放经验笔记</h1>
-  <p class="desc">从一段真实投手盯盘录音中提炼的抖音直播投放经验。按顺序读，每一章都建立在前一章之上；看不懂的地方，展开「大白话」即可就地查看通俗解释。</p>
-  <div class="stats">
-    <span class="stat"><b>6</b> 个章节 · 循序渐进</span>
-    <span class="stat"><b id="statPlain">10+</b> 处大白话注解</span>
-    <span class="stat">阅读进度自动记忆</span>
-  </div>
-  <div id="heroResume"><button id="heroResumeBtn">继续上次阅读</button></div>
-</header>
+<div class="shell">
 
-<div class="wrap">
-
-<!-- ================= 左侧索引 ================= -->
-<aside>
-  <div class="panel">
-    <div class="toc-title">阅读进度</div>
-    <div class="prog-row"><span>已完成</span><b id="progText">0%</b></div>
-    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+<!-- ============ 左侧目录（全端常驻，手机为抽屉） ============ -->
+<aside class="sidebar" id="sidebar">
+  <div class="side-block">
+    <div class="side-title">目录</div>
     <nav class="toc" id="toc">
-      <a href="#ch1" data-ch="ch1"><span class="dot"></span>一 · 先弄懂名词</a>
-      <a href="#ch2" data-ch="ch2"><span class="dot"></span>二 · 千川怎么运转</a>
-      <a href="#ch3" data-ch="ch3"><span class="dot"></span>三 · 模型三层结构</a>
-      <a href="#ch4" data-ch="ch4"><span class="dot"></span>四 · 一场直播怎么投</a>
-      <a href="#ch5" data-ch="ch5"><span class="dot"></span>五 · 高手心法</a>
-      <a href="#ch6" data-ch="ch6"><span class="dot"></span>六 · 一页总结</a>
+      <a href="#ch0" data-ch="ch0"><span class="dot"></span>零基础前导：这是什么</a>
+      <a href="#ch1" data-ch="ch1"><span class="dot"></span>一、基础名词，全部翻译</a>
+      <a href="#ch2" data-ch="ch2"><span class="dot"></span>二、千川是怎么运转的</a>
+      <a href="#ch3" data-ch="ch3"><span class="dot"></span>三、模型的三层结构</a>
+      <a href="#ch4" data-ch="ch4"><span class="dot"></span>四、一场直播怎么投</a>
+      <a href="#ch5" data-ch="ch5"><span class="dot"></span>五、高手心法</a>
+      <a href="#ch6" data-ch="ch6"><span class="dot"></span>六、一页总结</a>
     </nav>
   </div>
-  <div class="panel"><div class="side-note">圆点变绿表示该章已读。关闭页面后再回来，会从上次的位置继续。</div></div>
+  <div class="side-block">
+    <div class="side-title">进度</div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="side-tip">点每章末尾的按钮标记已读；读到一半关掉也没关系，下次打开会从原位置继续。</div>
+  </div>
 </aside>
 
-<main>
+<!-- ============ 正文 ============ -->
+<div class="content">
 
-<!-- ================= 第一章 名词 ================= -->
-<section class="chapter" id="ch1">
-  <div class="ch-head"><div class="ch-num">1</div><h2>先弄懂名词</h2></div>
-  <p class="sub">把"黑话"翻译成人话，后面才看得懂。每个难词都配了大白话。</p>
+<div class="kicker">从零开始 · 循序渐进 · 遇到看不懂的点开「新手注解」</div>
+<h1>千川投放经验笔记</h1>
+<p class="lead">这份笔记写给<b>完全没接触过抖音直播带货</b>的人。不需要任何基础，从头读一遍，就能明白：直播间的人是怎么来的、为什么有人要花钱买观众、后台那些操作到底在干什么。内容整理自一段真实投手的盯盘录音和后续的学习讨论。</p>
 
-  <p><b>巨量千川</b>：抖音官方（字节跳动·巨量引擎旗下）的电商投流平台，官网 <code>qianchuan.jinritemai.com</code>。抖店是"开店收银台"，千川是"官方付费引流的正门"。</p>
+<!-- ========== 第 0 章 ========== -->
+<article id="ch0">
+  <div class="ch-tag"><span class="no">第 0 章</span><span class="path">前导 · 3 分钟</span></div>
+  <h2>这是什么？先把三个问题搞清楚</h2>
+  <p class="sub">在碰任何术语之前，先回答三个最基本的问题：什么东西在卖？人从哪来？钱花在哪？</p>
 
-  <p>直播间的观众 = <b>自然流量</b>（抖音免费推荐的）+ <b>付费流量</b>（花钱买的）。千川就是"花钱买观众"的后台。整场的成绩用两个数衡量：</p>
+  <h3>问题 1：抖音直播带货是什么？</h3>
+  <p>你可能在抖音里刷到过：有人开着摄像头，在直播间里拿着衣服、化妆品，一边讲解一边说"想买的点下方小黄车"。这就是<b>直播带货</b>。主播背后通常有一个团队：有人负责选货、有人负责拍视频、有人负责让更多人看到这场直播。</p>
+  <p>卖出多少货，取决于<b>有多少人进直播间</b>，以及进来的这些人<b>买不买</b>。就这么简单的一件事。</p>
 
-  <div class="term"><div class="t">ROI（投产比）</div>
-    <div class="d">成交额 ÷ 广告花费。ROI 3.0 = 花 1 元广告费带回 3 元成交。扣掉退货、货成本、主播佣金后，低于某个值就是亏钱，这个值叫<b>盈亏线</b>。</div>
-    <details class="plain" id="p-roi"><summary><span class="badge-icon">大白话</span>点开看通俗解释<span class="chev"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
-    <div class="body"><p>就是"1 块钱广告费能换回几块钱的订单"。你卖货有成本：进货、退货、给主播的提成，这些都得从订单里扣。所以 ROI 不是越高越赚，而是<b>低过某条线就亏</b>。比如算下来 ROI 低于 2.0 你就白干，那 2.0 就是你的生死线——这是后面所有操作的前提。</p></div></details>
+  <h3>问题 2：直播间的人是从哪来的？</h3>
+  <p>两个来源：</p>
+  <ul>
+    <li><b>自然流量</b>：抖音平台免费把你的直播间推荐给路人。这是"白送"的，但量不可控、时多时少。</li>
+    <li><b>付费流量</b>：你自己掏钱，让平台把你的直播间精准地推给可能想买的人。这就是所谓的<b>投流</b>（投放流量），也叫<b>买量</b>。</li>
+  </ul>
+  <details class="plain" id="p0-flow"><summary><span class="tag">新手注解</span><span class="hint">"流量"到底是什么？</span><span class="chev"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="body"><p>"流量"就是"人流量"的简称，指<b>有多少人看你的东西</b>。一条街的店铺讲人流量，抖音的直播间讲流量，一个意思：门口路过的人越多，进店的可能越多。所谓"买流量"，就是花钱让平台把你的直播间"搬"到更多人眼前。</p></div></details>
+
+  <h3>问题 3：钱具体花在哪？——千川这个平台</h3>
+  <p>花钱买流量不是私下找人，而是在抖音官方的平台上操作。这个平台叫<b>巨量千川</b>（后面简称"千川"）。它是抖音母公司字节跳动旗下的官方工具，跟卖货的"抖店"是一套体系：</p>
+  <pre>抖音（用户刷视频的地方）
+   └─ 抖店：你开店、上架商品、直播卖货（收银台）
+   └─ 巨量千川：你花钱买观众进直播间（广告部）</pre>
+  <p>这份笔记讲的所有内容，都是"在千川上怎么花钱才不浪费"。整场直播的账用两个数衡量：<b>GMV</b>（一共卖了多少钱）和 <b>ROI</b>（花的广告费换回了多少营业额）。</p>
+  <details class="plain" id="p0-roi"><summary><span class="tag">新手注解</span><span class="hint">ROI 举例算一遍</span><span class="chev"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="body">
+  <p>你今天在千川充值花了 <b>1000 元</b>广告费，这场直播一共卖了 <b>3000 元</b>的货，那么 ROI = 3000 ÷ 1000 = <b>3.0</b>。</p>
+  <p>但注意：3000 元是"营业额"，不是"利润"。货有成本、有退货、主播要分成。假设这些全扣完后，3000 元营业额里你真正留下 2200 元，那你实际赚 1200，还行。但如果 ROI 只有 1.5（卖 1500），扣完成本可能就白干甚至亏钱。<b>这个"低于它就亏钱"的分界线，叫盈亏线。</b>算清楚自己的盈亏线，是一切操作的前提。</p>
+  </div></details>
+
+  <div class="ch-foot">
+    <button class="btn-done" data-ch="ch0">标记本章已读</button>
+    <a class="btn-next" href="#ch1">下一章：基础名词</a>
+  </div>
+</article>
+
+<!-- ========== 第 1 章 ========== -->
+<article id="ch1">
+  <div class="ch-tag"><span class="no">第 1 章</span><span class="path">基础 · 15 分钟</span></div>
+  <h2>基础名词，全部翻译成人话</h2>
+  <p class="sub">后面的章节会反复用到这些词。每个词都有解释，拗口的还配了「新手注解」——点开就能看懂。</p>
+
+  <h3>先认识五件事物：账户、计划、素材、出价、预算</h3>
+  <p>在千川上花钱，你操作的骨架就是这五样。先有个整体印象：</p>
+  <pre>你的账户（在千川注册的，钱充在这里面）
+ └─ 计划（一条广告投放任务，比如"今晚投500元卖外套"）
+     ├─ 素材（用什么视频/画面去吸引人）
+     ├─ 出价（每来一个想要的结果，你肯付多少钱）
+     └─ 预算（这条任务最多花掉多少钱，花完自动停）</pre>
+
+  <div class="term"><div class="t">账户</div>
+    <div class="d">你在千川注册的投放账户。钱先充进账户，投放时从里面扣。账户是有"记忆"的——它记住了你历史上投给过哪些人、哪些人买了，这叫<b>账户模型</b>（第 3 章细讲）。</div>
   </div>
 
-  <div class="term"><div class="t">GMV</div><div class="d">成交额，这场直播一共卖了多少钱。</div></div>
-
   <div class="term"><div class="t">计划</div>
-    <div class="d">一条广告投放任务，包含：投给谁看（定向）、花多少钱（预算）、要什么结果（转化目标）、愿付多少成本（出价）。可以提前批量建好，直播时挑着开启。</div>
-    <details class="plain" id="p-plan"><summary><span class="badge-icon">大白话</span>点开看通俗解释<span class="chev"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
-    <div class="body"><p>把"计划"理解成一张<b>点菜单</b>：我预算 500 块、想让人进直播间买衣服、每个人最多花我 30 块。每张单子就是一条计划。你可以提前写好一叠单子（因为审核要时间），开播时看哪张合适就递哪张出去。</p></div></details>
+    <div class="d">一条广告投放任务。一条计划 = 一份完整的"投放方案"：投给谁看（定向）、拿什么内容去吸引人（素材）、要什么结果（转化目标）、每个结果肯付多少钱（出价）、总共最多花多少（预算）。直播前可以提前建好一批计划存着，开播时挑着开启。</div>
+    <details class="plain" id="p1-plan"><summary><span class="tag">新手注解</span><span class="hint">把计划想象成"点菜单"</span><span class="chev"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+    <div class="body"><p>一条计划就像你写给平台的一张<b>点菜单</b>："我预算 500 块；想让人进我直播间买外套；想要的是'下单'这个结果；每成交一单我最多付你 30 块；用我拍的那条试穿视频去吸引人。"每张单子就是一条计划。你可以提前写好一叠单子（因为平台要审核，需要时间），开播时看情况递出去。</p></div></details>
+  </div>
+
+  <div class="term"><div class="t">素材</div>
+    <div class="d">用来吸引人的内容，通常是短视频，也可以直接用直播画面。素材是投放里最影响效果的东西之一：同一条计划，换个素材，效果可能天差地别。</div>
+  </div>
+
+  <div class="term"><div class="t">定向</div>
+    <div class="d">限定"只投给哪类人"：比如只给 25-40 岁、对服装感兴趣的女性看。现在千川越来越智能，很多投放不手动圈人，交给系统自己找人。</div>
+  </div>
+
+  <div class="term"><div class="t">转化目标</div>
+    <div class="d">你想要的"结果"是什么。常见的有：进入直播间、点击商品、下单、成交。目标越浅（比如只是"进入直播间"）越容易花掉钱；目标越深（"成交"）系统找的人越精准，但起步更慢。</div>
+    <details class="plain" id="p1-goal"><summary><span class="tag">新手注解</span><span class="hint">为什么不同目标差别这么大？</span><span class="chev"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+    <div class="body"><p>平台是按"你指定的结果"去找人的。你指定"进入直播间"，它就找<b>爱点进直播间瞎逛的人</b>——这种人很多，钱花得飞快，但都是来看热闹的。你指定"成交"，它就只找<b>真会掏钱买的人</b>——这种人少，钱花得慢，但进来一个顶十个。新手常见错误：以为"先投便宜的进入直播间，人多了总会有人买"。结果拉来一堆看热闹的，一个不买，钱全打水漂。</p></div></details>
   </div>
 
   <div class="term"><div class="t">出价（Bid）</div>
-    <div class="d">你愿意为一次转化付的成本。出价高，竞争力强、消耗快、流量猛；出价低，钱花不出去。</div></div>
-
-  <div class="term"><div class="t">预算</div><div class="d">单条计划的消费上限，花完自动停。</div></div>
-
-  <div class="term"><div class="t">冷启动 / 学习期</div>
-    <div class="d">新计划的初始阶段，需要积累约 5~20 个转化。这期间系统在"摸索"，非常脆弱，频繁改动容易把计划弄废。</div>
-    <details class="plain" id="p-learn"><summary><span class="badge-icon">大白话</span>点开看通俗解释<span class="chev"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
-    <div class="body"><p>就像新员工入职试用期：他还不知道活该怎么干，正在摸索。这期间你天天改他的岗位职责，他就懵了，永远学不会。等他上手了（攒够 5~20 单），就别再折腾他。</p></div></details>
+    <div class="d">你愿意为"一个结果"付的价钱。比如按成交出价 30 元 = 每成交一单，你最多付平台 30 元广告费。出价越高，系统越愿意把流量给你（因为你能出的钱多），钱花得越快；出价太低，可能根本花不出去。</div>
   </div>
 
-  <div class="term"><div class="t">流速</div><div class="d">广告消耗/进人速度的快慢。"掉流速"= 系统给你的流量在衰减，是危险信号。</div></div>
+  <div class="term"><div class="t">预算</div>
+    <div class="d">单条计划的消费上限，花完自动停，防止失控。给预算的原则：别小气到限制系统发挥（一般至少给预估消耗的 3~5 倍），也别大到一旦跑偏刹不住。</div>
+  </div>
+
+  <div class="term"><div class="t">消耗</div>
+    <div class="d">广告费已经花掉的部分。"消耗快"就是钱花得快。"零消耗"就是一分钱没花出去——通常是出价太低没竞争力，或者计划有问题。</div>
+  </div>
+
+  <h3>接下来是五个"状态词"</h3>
+
+  <div class="term"><div class="t">冷启动 / 学习期</div>
+    <div class="d">每条新计划都要经历的成长期。系统需要先观察大约 5~20 个转化（比如 5~20 单成交），才能摸清"这条计划该投给谁"。这个阶段系统在摸索，非常脆弱：频繁改出价、改预算，会不断打乱它的摸索，很容易把计划搞废。业内把"熬过这个阶段"叫<b>过学习期</b>。</div>
+    <details class="plain" id="p1-learn"><summary><span class="tag">新手注解</span><span class="hint">像新员工的试用期</span><span class="chev"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+    <div class="body"><p>新员工入职头一个月，正在摸索"这活儿怎么干"。这期间你天天改他的岗位职责、天天换他的考核标准，他就彻底懵了，永远学不会。等他摸出门道（= 计划过了学习期），你就可以放手让他干，偶尔指点一下就行。<b>"新计划前 30 分钟别乱动"这条铁律，保护的就是这个摸索过程。</b></p></div></details>
+  </div>
+
+  <div class="term"><div class="t">流速</div>
+    <div class="d">广告费消耗的快慢，也代指进人的速度。开得太猛叫"流速快"，卡住不动叫"没流速"。有个特别危险的词叫<b>掉流速</b>：系统正在削减分给你的流量，一旦发生必须马上处理（第 4 章细讲）。</div>
+  </div>
+
+  <div class="term"><div class="t">起量 / 放量</div>
+    <div class="d">"起量"= 广告从花不动变成花得动了；"放量"= 在已经跑通的基础上，把量级放大（加预算、降 ROI 目标）。</div>
+  </div>
+
+  <div class="term"><div class="t">衰退</div>
+    <div class="d">一条老计划慢慢不行了：消耗越来越慢、ROI 越来越低。这不是故障，是计划的正常生命周期——它找到的人群被"消耗"得差不多了。对策：复制一条提价的新计划继承它的经验，或者直接淘汰换新。</div>
+  </div>
+
+  <div class="term"><div class="t">过冷启动 / 跑飞</div>
+    <div class="d">"跑飞"指计划失去控制地烧钱但效果很差，需要果断关停。</div>
+  </div>
+
+  <h3>然后是五个"打法词"</h3>
 
   <div class="term"><div class="t">高开低走</div>
-    <div class="d">起量阶段出价先上浮 20~30% 抢流量，跑起来之后逐步降价压成本。</div>
-    <details class="plain" id="p-high"><summary><span class="badge-icon">大白话</span>点开看通俗解释<span class="chev"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
-    <div class="body"><p>就像新店开业先发大额优惠券把人引进门，人气起来再慢慢缩小优惠。一上来就抠抠搜搜，店里永远没人；一直发大券，又亏死。</p></div></details>
+    <div class="d">刚起跑时出价先上浮 20%~30%（比正常值高），抢流量、快速积累数据；跑起来之后逐步把出价降下来压成本。</div>
+    <details class="plain" id="p1-high"><summary><span class="tag">新手注解</span><span class="hint">像新店开业发优惠券</span><span class="chev"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+    <div class="body"><p>新店开业先发大额优惠券把人引进门，等人气起来、口碑攒住了，再慢慢缩小优惠力度。一上来就抠抠搜搜，店里永远没人；一直发大券，又会亏死。<b>先舍得，再收紧。</b></p></div></details>
   </div>
 
   <div class="term"><div class="t">目标 ROI"先高后放"</div>
-    <div class="d">目标 ROI 先设得比心理预期高（能接受 3.0 就先设 3.5），养精准模型；跑稳后每次降 0.2~0.3 放量。</div>
-    <details class="plain" id="p-goalroi"><summary><span class="badge-icon">大白话</span>点开看通俗解释<span class="chev"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
-    <div class="body"><p>先把门槛抬得很高，系统就只敢把广告给"最可能买的人"，前期买到的全是精准客户，系统也学会了"原来你要这种人"。学会之后，把门槛一点点放低，系统就敢去多找一些"次一等但也会买"的人，量就放大了。<b>先挑客人，再放量。</b></p></div></details>
+    <div class="d">不用按单付钱，而是直接给系统下"投产比指标"：比如"我要求 ROI 3.0"。刚开始把目标设得比心理预期高（能接受 3.0 就设 3.5），等模型跑稳了再每次降 0.2~0.3 逐步放量。</div>
+    <details class="plain" id="p1-goalroi"><summary><span class="tag">新手注解</span><span class="hint">为什么先设高、再放低？</span><span class="chev"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+    <div class="body"><p>你给系统定的 ROI 目标越高，系统出手越"抠"——它只敢把你的广告推给<b>最可能大额购买的人</b>，流量少而精。目标低，它就敢放量，什么人都推给你，消耗快但 ROI 被稀释。<br><br>所以打法是：前期把门槛抬到 3.5，让系统只买"最准的客人"，顺便把"你要什么人"学得清清楚楚；等它学会了，再把门槛降到 3.0，它就敢去买"次一等但也会买"的人，量放大了，实际 ROI 往往还能守在 3.3。<b>先挑客人，再放量；先用质量养模型，再用模型换规模。</b></p></div></details>
   </div>
 
-  <div class="term"><div class="t">阶梯出价</div><div class="d">一组计划出价从低到高排开（如 1.88 / 2.88 / 5 / 7.2），谁跑谁留，不跑的先扛着。</div></div>
+  <div class="term"><div class="t">阶梯出价</div>
+    <div class="d">同时开一组计划，出价从低到高排开（比如 1.88 / 2.88 / 5 / 7.2）。谁跑起来了谁留下，没跑的先"扛着"观察，跑飞的高价计划果断关。用一组不同价位的计划去试探市场今天吃哪一套。</div>
+  </div>
 
-  <div class="term"><div class="t">追投</div><div class="d">辅助计划，用来补流速、拉时长。</div></div>
+  <div class="term"><div class="t">追投</div>
+    <div class="d">辅助性质的计划，直播中途开，用来补充流速、拉长在线时间。主计划扛大旗，追投打配合。</div>
+  </div>
 
   <div class="term"><div class="t">撬量</div>
-    <div class="d">看到高投产的素材/计划，给它加预算放大，撬动更多流量。</div>
-    <details class="plain" id="p-qiao"><summary><span class="badge-icon">大白话</span>点开看通俗解释<span class="chev"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
-    <div class="body"><p>哪条视频带来的客人最能买，就往哪条视频砸钱。录音里投手看到一条素材"一分钱出单、投产 10.1"，说了句"你看我撬它"——就是给这条猛加预算。</p></div></details>
+    <div class="d">发现某条素材/计划效果特别好，立刻给它加预算，把好效果放大，"撬"来更多流量。</div>
+    <details class="plain" id="p1-qiao"><summary><span class="tag">新手注解</span><span class="hint">录音里的原话场景</span><span class="chev"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+    <div class="body"><p>投手看到一条素材"一分钱就带来一个成交、投产比 10.1"，说了句"你看我撬它啊"——意思是马上给这条猛加预算。哪条视频带来的客人最能买，就往哪条视频砸钱，就这么直白。</p></div></details>
   </div>
 
-  <div class="term"><div class="t">衰退</div><div class="d">计划跑量能力下滑：消耗变慢、ROI 走低。需要提价救、复制新计划，或直接淘汰。</div></div>
+  <h3>最后是一组"人群和产品"词</h3>
 
   <div class="term"><div class="t">A3 人群（人群资产 / 5A 模型）</div>
-    <div class="d">千川把观众分层：A1 了解、A2 吸引、A3 种草、A4 购买、A5 复购。短视频引流进来的人哪怕不买，也沉淀为你的 A3 人群，下次投放系统会优先找"类似的人"。</div>
-    <details class="plain" id="p-a3"><summary><span class="badge-icon">大白话</span>点开看通俗解释<span class="chev"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
-    <div class="body"><p>进过你直播间、看过你视频的人，都算"跟你打过照面"的人。系统会记住这批人长什么样（爱买什么、什么年纪、什么兴趣），下次投广告就照着这个画像找相似的人。所以引流视频拉来的人<b>就算当场没买也不亏</b>——他们成了系统学习的"样本"。</p></div></details>
+    <div class="d">千川把"和你发生过关系的人"分成五层：A1 听说过你、A2 对你有点兴趣、A3 被"种草"了（想买但还没买）、A4 买过、A5 买过多次。这些人是你的<b>人群资产</b>，存在账户里，越积越多。短视频引流拉进直播间的人，哪怕当场没买，也变成了你的 A3。</div>
+    <details class="plain" id="p1-a3"><summary><span class="tag">新手注解</span><span class="hint">人群资产 = 系统的"客户画像样本库"</span><span class="chev"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+    <div class="body"><p>进过你直播间、看过你视频的人，系统都会记下他们的画像：多大年纪、爱买什么、消费水平如何。下次投广告，系统就照着这批样本去找<b>相似的人</b>。样本越多、越准，它找的人就越准。所以引流拉来的人<b>当场没买也不亏</b>——他们成了系统的"教材"。这也是为什么投流像滚雪球：越投样本越多，越投越便宜。</p></div></details>
   </div>
 
-  <div class="term"><div class="t">有效看播率</div><div class="d">进直播间并有效停留的人数占比，反映直播间"接得住接不住人"。</div></div>
+  <div class="term"><div class="t">有效看播率</div>
+    <div class="d">进直播间的人里，"真停下来看了"的占比。它衡量直播间<b>接不接得住人</b>：花了钱把人拉进来，主播三句话把人讲跑了，钱就白花。</div>
+  </div>
 
-  <div class="term"><div class="t">全域推广 / 标准推广</div><div class="d">前者设个整体目标 ROI、系统智能管整场直播（当前主推方向）；后者手动建计划，可控性强，考验投手。</div></div>
+  <div class="term"><div class="t">标准推广 / 全域推广</div>
+    <div class="d">千川的两种主要用法。"标准推广"：手动建一条条计划，自己定出价、预算、定向，控制感强，考验操作水平。"全域推广"：只给系统设一个整场目标（比如整场 ROI 3.0），剩下交给它智能托管，是官方现在主推的方向。这份笔记里的盯盘方法，在两种模式下思路通用。</div>
+  </div>
 
-  <div class="term"><div class="t">引流短视频 / 直播间直投</div><div class="d">前者用短视频素材把人引到直播间（进来的人都是你的 A3）；后者直接推直播画面，起量快，靠直播间承接。</div></div>
+  <div class="term"><div class="t">引流短视频 / 直播间直投</div>
+    <div class="d">两种素材打法。前者：把拍好的短视频当广告投出去，刷到视频的人被吸引进直播间（进来的人沉淀为 A3）。后者：直接把直播画面当广告推，刷到的人直接看到直播。前者转化路径长一点但更精准，后者起量快但全靠直播间现场承接。</div>
+  </div>
 
   <div class="ch-foot">
     <button class="btn-done" data-ch="ch1">标记本章已读</button>
     <a class="btn-next" href="#ch2">下一章：千川怎么运转</a>
   </div>
-</section>
+</article>
 
-<!-- ================= 第二章 原理 ================= -->
-<section class="chapter" id="ch2">
-  <div class="ch-head"><div class="ch-num">2</div><h2>千川怎么运转</h2></div>
-  <p class="sub">一句话：你告诉系统"我要什么结果、愿付多少"，系统替你找人、出价、成交，并且越投越懂你。</p>
+<!-- ========== 第 2 章 ========== -->
+<article id="ch2">
+  <div class="ch-tag"><span class="no">第 2 章</span><span class="path">原理 · 15 分钟</span></div>
+  <h2>千川是怎么运转的</h2>
+  <p class="sub">一句话概括：你告诉系统"我要什么结果、愿意付多少钱"，系统替你在几亿用户里找人、出价、成交，而且<b>越投越懂你</b>。本章讲清楚"越投越懂你"是怎么发生的——理解了这个，后面所有操作纪律你都能自己推出来。</p>
 
-  <h3>原理 1 · 竞价分配：出价只占三分之一</h3>
-  <p>每次有人刷抖音，系统在所有广告里排队分配曝光，核心公式：</p>
+  <h3>原理 1 · 每次曝光都是一场拍卖：出价只占三分之一</h3>
+  <p>每秒钟都有无数人在刷抖音。每当一个用户刷到一个"广告位"，系统要把所有广告主拉出来排队，决定给谁展示。排序的核心公式：</p>
   <pre>ECPM = 出价 × 预估点击率 × 预估转化率
-      ─────   ─────────   ─────────
-      你控制的  素材决定的   直播间决定的</pre>
-  <details class="plain" id="p-ecpm"><summary><span class="badge-icon">大白话</span>点开看通俗解释<span class="chev"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
-  <div class="body"><p>系统每次分配流量，是把你和所有对手摆一起"比综合实力"。你出价高只占一分，另外两分是：<b>你的视频吸引不吸引人点</b>、<b>你的直播间进来的人买不买</b>。所以"钱花不出去"不要只想着加价——很可能是视频太拉，或者直播间留不住人。出价只是急救旋钮，素材和承接才是真本事。</p></div></details>
+       ─────   ──────────   ──────────
+       你定的    素材决定的    直播间决定的</pre>
+  <p>三个因子相乘，综合分最高的广告才能拿到这次展示。注意：<b>出价只是其中一项</b>。素材好看（预估点击率高）、直播间能卖货（预估转化率高），都能让你用更低的出价赢过出价高的对手。</p>
+  <details class="plain" id="p2-ecpm"><summary><span class="tag">新手注解</span><span class="hint">这公式对我意味着什么？</span><span class="chev"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="body"><p>意味着"钱花不出去"的时候，不要只想着加价。你花不出去，是因为综合分不够：可能是素材太差没人点（视频无聊），可能是直播间留不住人（进来就走，系统判定你"承接不住"）。加价是急救药，能顶一时；<b>把素材做好、把直播间做好，才是降本的正道</b>。这也解释了为什么投手和主播、拍视频的人是一条链路，不是各干各的。</p></div></details>
 
   <h3>原理 2 · 学习期：系统在"猜"你要什么人</h3>
-  <p>新计划前 5~20 个转化是学习期，系统在试探"把广告推给谁反应最好"。这期间频繁改出价/预算，等于不断打乱它的猜测；前期买来的人质量差，系统会误以为你就要这种人，<b>模型被教坏</b>。</p>
-  <blockquote>推论：所有"不要频繁动计划"的纪律，本质都是在保护系统的学习过程。</blockquote>
-  <details class="plain" id="p-learn2"><summary><span class="badge-icon">大白话</span>点开看通俗解释<span class="chev"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
-  <div class="body"><p>系统学你的人群，就像学徒学做菜。你今天说咸一点、明天说淡一点、后天又说换道菜——学徒直接懵了。前几单买来什么人，系统就以为你要什么人：前几单买的全是贪便宜的羊毛党，后面它就一直给你拉羊毛党。所以<b>起步阶段宁可慢，也要让系统学到"对的客人"</b>。</p></div></details>
+  <p>新计划刚开跑时，系统并不知道你的东西该卖给谁，它在试探：先推给一批人看看反应，有转化就记下"这类人有效"，再扩大。攒到大约 5~20 个转化，它才算摸到门道——这就是学习期。</p>
+  <p>学习期有两个致命坑：</p>
+  <ul>
+    <li><b>频繁改动</b>：你每改一次出价/预算，系统之前的探索就作废一部分，等于让它不停从头猜。</li>
+    <li><b>喂了坏数据</b>：起步阶段如果买来的全是凑热闹的人，系统会以为"他要的就是这种人"，之后一直给你拉这种人——模型被教坏了。</li>
+  </ul>
+  <blockquote><span class="src">推论</span>所有"不要频繁动计划""起步要买准的人"的纪律，本质都是在保护系统的学习过程。</blockquote>
+  <details class="plain" id="p2-learn"><summary><span class="tag">新手注解</span><span class="hint">像学徒学做菜</span><span class="chev"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="body"><p>系统学你的人群，就像学徒学做菜。你今天说"咸一点"，明天说"淡一点"，后天又说"换道菜"——学徒直接懵了。而且<b>头几盘菜他做给谁吃，他就以为你店里招待的就是谁</b>：头几单全是羊毛党来薅羊毛，他以后就专门招揽羊毛党。所以起步宁可慢，也要让系统学到"对的客人"。</p></div></details>
 
-  <h3>原理 3 · 人群滚雪球：投流是攒资产</h3>
-  <pre>投广告 → 观众进直播间 → 沉淀为 A3（种草）人群
-→ 下次投放系统优先找"类似的人"
-→ 人群池越大 → 模型越准 → 成本越低 → 量越大</pre>
-  <blockquote>推论：冷启动期亏钱，是在付"建模型的学费"。录音里"前面半个月只出两单，模型养成后两天出 8 单"就是这个过程。</blockquote>
+  <h3>原理 3 · 人群滚雪球：投流是攒资产，不是一锤子买卖</h3>
+  <pre>投广告 → 人进直播间 → 沉淀为你的 A3 人群资产
+→ 下次投放，系统优先找"和这批人相似的人"
+→ 样本越多 → 模型越准 → 成本越低 → 量越大</pre>
+  <blockquote><span class="src">推论</span>冷启动期亏钱，是在付"建模型的学费"。录音里那位投手：前面半个月只出 2 单，模型养成后两天出 8 单——学费交完了，雪球就开始滚了。</blockquote>
 
-  <h3>原理 4 · 反馈延迟：调整不会立刻生效</h3>
-  <p>每次调整出价/预算，系统需要 15~30 分钟才见效。调完就盯着盘面等，看到的还是旧结果；一波动就再调，等于连环误操作，自己把自己的计划搅黄。</p>
-  <blockquote>推论：纪律性不是性格问题，是技术要求。"忍"是投手的核心技能。</blockquote>
-  <details class="plain" id="p-delay"><summary><span class="badge-icon">大白话</span>点开看通俗解释<span class="chev"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
-  <div class="body"><p>你拧了水龙头，水管里的水要过一会儿才到花洒。调价也一样：调完之后半小时内，盘面上显示的还是"旧账"。很多新手调完一看没反应，马上又调——等于把龙头拧来拧去，最后水忽大忽小，全是自己作的。</p></div></details>
+  <h3>原理 4 · 反馈延迟：你拧了龙头，水不会立刻出来</h3>
+  <p>每次调整出价/预算，系统需要 15~30 分钟才能重新探索、重新分配。也就是说：<b>调完之后半小时内，你在后台看到的还是"旧账"</b>。新手最常见的灾难是：调了价 → 盯着看 → 没反应 → 又调 → 又没反应 → 再调——三连调把一条本来没问题的计划亲手搅黄。</p>
+  <blockquote><span class="src">推论</span>纪律性不是性格问题，是技术要求。"忍"是投手的核心技能。</blockquote>
+  <details class="plain" id="p2-delay"><summary><span class="tag">新手注解</span><span class="hint">水管原理</span><span class="chev"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="body"><p>拧了水龙头，水管里的水要过一会儿才到花洒——这是水管的物理延迟，不是龙头坏了。调价也一样。老投手的做法是：调完就去看别的、跟人说句话，定好闹钟 15 分钟后再回来看一眼。<b>给系统生效的时间，也给自己管住手的时间。</b></p></div></details>
 
   <div class="ch-foot">
     <button class="btn-done" data-ch="ch2">标记本章已读</button>
-    <a class="btn-next" href="#ch3">下一章：模型三层结构</a>
+    <a class="btn-next" href="#ch3">下一章：模型的三层结构</a>
   </div>
-</section>
+</article>
 
-<!-- ================= 第三章 模型分层 ================= -->
-<section class="chapter" id="ch3">
-  <div class="ch-head"><div class="ch-num">3</div><h2>模型三层结构</h2></div>
-  <p class="sub">先澄清一个常见误解："用户模型是不是每次开播都要重新花半小时建立？"——不是。模型分三层，持久性完全不同。</p>
+<!-- ========== 第 3 章 ========== -->
+<article id="ch3">
+  <div class="ch-tag"><span class="no">第 3 章</span><span class="path">关键澄清 · 10 分钟</span></div>
+  <h2>模型的三层结构</h2>
+  <p class="sub">一个最常见的误解："系统学到的用户模型，是不是每次开播都要重新花半小时建立？"<b>——不是。</b>模型分三层，寿命完全不同。搞混这三层，后面的操作全会做错。</p>
 
-  <pre>第 1 层  账户人群资产 —— 跨场累积，不清零，越投越厚
-第 2 层  计划模型     —— 学习期只过一次；衰退才换新计划（新计划重学）
-第 3 层  直播间实时表现 —— 每场从零"热身"约 30 分钟</pre>
+  <pre>第 1 层  账户人群资产    → 跨场累积，不清零，越投越厚（最持久）
+第 2 层  计划模型        → 学习期只过一次，衰退才换新计划
+第 3 层  直播间实时表现   → 每场开播都要重新"热身"约 30 分钟（最短暂）</pre>
 
-  <h3>第 1 层 · 账户模型（最持久）</h3>
-  <p>人群资产和历史转化数据<b>存在账户里，不是存在某一场直播里</b>。这场沉淀的 A3 人群、成交人群，下场开播时还在，系统继续沿用。老账户越投越顺、新账户冷启动难，差距就在账户模型的厚薄。</p>
+  <h3>第 1 层 · 账户模型：你的家底，一直在</h3>
+  <p>你的 A3 人群、历史成交数据，<b>存在账户里，不是存在某一场直播里</b>。今天沉淀的人群，明天开播时还在，系统继续沿用。老账户越投越顺、新账户冷启动难，差距就在这层家底的厚薄。</p>
 
-  <h3>第 2 层 · 计划模型（学习期只过一次）</h3>
-  <p>一条计划通过学习期后，模型就定格在这条计划上，下场接着用，不用重学。但计划会<b>衰退</b>——衰退不是"模型清零"，而是这条计划的人群被消耗得差不多、或竞争力下滑了。对策：复制提价开新计划（继承模型）或直接换新。新计划要重新过学习期，所以每场要备 30%~60% 的新计划提前跑。</p>
+  <h3>第 2 层 · 计划模型：学一次，用到底</h3>
+  <p>一条计划过了学习期，它的模型就"定格"在这条计划上，下一场接着用，<b>不用重学</b>。但计划会衰退——衰退不是模型清零，而是这条计划能找到的人群被消耗得差不多了。对策：复制一条提价的新计划（能继承一部分老计划的经验），或者直接换新计划顶上。<b>新计划需要重新过学习期</b>，所以每场要提前备好 30%~60% 的新计划。</p>
 
-  <h3>第 3 层 · 直播间实时表现（每场都要热身）</h3>
-  <p>每场开播，直播间的实时转化率、在线人数都是从零开始爬的——系统还不知道"这场直播表现如何"。前 20~30 分钟是热身：主播暖场、憋单、拉互动，就是在给系统喂"这场很能承接"的信号。</p>
+  <h3>第 3 层 · 直播间实时表现：每场都要热身</h3>
+  <p>每场开播，直播间的实时数据（转化率、在线人数）都是从零开始爬的——系统此刻还不知道"这场直播播得怎么样"。前 20~30 分钟就是热身：主播暖场、憋单、拉互动，都是在给系统喂"这场很能承接"的信号，信号越好，系统越敢给你加量。</p>
 
-  <details class="plain" id="p-wait"><summary><span class="badge-icon">大白话</span>那"前 30 分钟忍住不动"到底在等什么？<span class="chev"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <details class="plain" id="p3-wait"><summary><span class="tag">新手注解</span><span class="hint">那"开播前 30 分钟忍住不动"到底在等什么？</span><span class="chev"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
   <div class="body">
-    <p>其实在同时等三件事落地：</p>
-    <p><b>1. 新计划过学习期</b>——只有新计划需要，老计划不用等这个；<br>
-    <b>2. 直播间热身</b>——每场都要，约 20~30 分钟，等系统确认"这场直播能接住人"；<br>
-    <b>3. 调整生效</b>——每次调价后要 15~30 分钟才反映到盘面。</p>
-    <p>所以开头那半小时是"热身"，不是"重建模型"。你的老本（账户人群、跑出来的计划）都还在。</p>
+  <p>其实是在同时等三件事落地：</p>
+  <p><b>1. 新计划过学习期</b> —— 只有新计划需要等这个，跑过学习期的老计划不用；<br>
+  <b>2. 直播间热身</b> —— 每场都需要，约 20~30 分钟，等系统确认"这场直播接得住人"；<br>
+  <b>3. 调整生效</b> —— 每次调价后，要 15~30 分钟才反映到后台数据上。</p>
+  <p>所以开头那半小时是"热身"，不是"重建模型"。你的家底（账户人群、跑通了的老计划）一直都在，不会每场清零。</p>
   </div></details>
 
-  <blockquote class="green">账户的模型是攒出来的（一场场累积），计划的模型是学一次用到底（衰退才换），只有直播间的实时热度是每场重新爬的。断播、断投太久账户会"冷"，重新暖起来又要花时间——这也是录音里"你是不是应该天天来"的另一层含义。</blockquote>
+  <blockquote class="g"><span class="src">本章要点</span>账户的模型是攒出来的（一场一场累积），计划的模型是学一次用到底（衰退才换），只有直播间的实时热度是每场重新爬的。另外：断播、断投太久，账户会"变冷"，重新暖起来又要花时间——这也是录音里那句"你是不是应该天天来"的另一层含义。</blockquote>
 
   <div class="ch-foot">
     <button class="btn-done" data-ch="ch3">标记本章已读</button>
     <a class="btn-next" href="#ch4">下一章：一场直播怎么投</a>
   </div>
-</section>
+</article>
 
-<!-- ================= 第四章 SOP ================= -->
-<section class="chapter" id="ch4">
-  <div class="ch-head"><div class="ch-num">4</div><h2>一场直播怎么投</h2></div>
-  <p class="sub">标准操作流程。总原则：数据没坏不动，动了只小动（5%~10%），坏得厉害直接关。</p>
+<!-- ========== 第 4 章 ========== -->
+<article id="ch4">
+  <div class="ch-tag"><span class="no">第 4 章</span><span class="path">实操 · 20 分钟</span></div>
+  <h2>一场直播怎么投：完整流程</h2>
+  <p class="sub">原理都懂了，现在按时间顺序走一遍完整流程。总原则只有一句：<b>数据没坏不动，动了只小动（5%~10%），坏得厉害直接关。</b></p>
 
   <h3>第 0 步 · 开播前（提前 30 分钟以上）</h3>
   <ul>
-    <li>批量建好/审完计划，检查关联直播间正确</li>
-    <li>出价按"建议价上浮 20~30%"预设（高开低走）</li>
-    <li>预算设为预估消耗的 3~5 倍以上，别卡太死</li>
-    <li>保留 30%~60% 新计划作为衰退替补</li>
-    <li>开播前 5~10 分钟开启计划</li>
+    <li><b>提前批量建计划</b>：千川的计划需要审核，临时建来不及。一般提前建 10~20 条，其中 30%~60% 是没跑过的新计划（给下一场储备）。</li>
+    <li><b>出价预设"高开"</b>：按系统建议价上浮 20%~30% 设好，起跑阶段靠它抢流量。</li>
+    <li><b>预算给足</b>：每条计划至少给预估消耗的 3~5 倍，别小气到限制系统发挥。</li>
+    <li><b>开播前 5~10 分钟开启计划</b>：别开播了才发现计划没开。</li>
   </ul>
 
   <h3>第 1 步 · 开播后 0~30 分钟（起量期）：只观察，少动手</h3>
-  <p>新计划在过学习期，动它容易废。只做两件事：跑得动的让它跑；半小时零消耗的计划提价 5%~10% 或换新计划替补。</p>
+  <p>新计划在过学习期，动它容易废；直播间也在热身。这个阶段只做两件事：跑得动的让它跑；<b>半小时过去还零消耗</b>的计划，提价 5%~10% 或换一条替补。</p>
 
-  <h3>第 2 步 · 直播中：每 15 分钟一轮盯盘，固定看 6 个点</h3>
+  <h3>第 2 步 · 直播中：每 15 分钟一轮"巡检"，看 6 个数</h3>
   <ol>
-    <li><b>主计划消耗</b> —— 花没花得动？</li>
-    <li><b>追投消耗</b> —— 精确到几块几毛的变化</li>
-    <li><b>短视频流量数值</b></li>
-    <li><b>素材消耗排位</b> —— 高投产素材"撬它"（加预算放大）</li>
-    <li><b>ROI</b> —— 只看趋势和排位，不纠结绝对值</li>
-    <li><b>在线人数稳不稳</b></li>
+    <li><b>主计划消耗</b> —— 钱花得动花不动？</li>
+    <li><b>追投消耗</b> —— 辅助计划有没有跟上？变化精确到几块几毛。</li>
+    <li><b>短视频流量</b> —— 引流视频带进来多少人？</li>
+    <li><b>素材消耗排位</b> —— 哪条素材花得最多？效果好的"撬它"加预算。</li>
+    <li><b>ROI</b> —— 看趋势和位置，不纠结小数点。</li>
+    <li><b>在线人数</b> —— 稳不稳？忽高忽低就是有问题的信号。</li>
   </ol>
-  <details class="plain" id="p-six"><summary><span class="badge-icon">大白话</span>为什么是这 6 个点？<span class="chev"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
-  <div class="body"><p>新手盯盘只看一个 ROI 数字，等于开车只盯着时速表，不看油表和路况。这 6 个点合起来才是"整块仪表盘"：主计划和追投告诉你<b>钱花得顺不顺</b>，短视频流量和素材排位告诉你<b>哪条素材在立功</b>，ROI 和在线告诉你<b>整体健不健康</b>。录音里投手说："你空的时候观测的是单一的点，我观测的是好多多维的点。"</p></div></details>
+  <details class="plain" id="p4-six"><summary><span class="tag">新手注解</span><span class="hint">为什么偏偏是这 6 个？</span><span class="chev"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="body"><p>新手盯盘只看一个 ROI，等于开车只盯时速表，不看油表、水温、导航。这 6 个数合起来才是完整仪表盘：主计划和追投告诉你<b>钱花得顺不顺</b>；短视频流量和素材排位告诉你<b>哪条素材在立功</b>；ROI 和在线人数告诉你<b>整体健不健康</b>。录音里投手说："你空的时候观测的是单一的点，我观测的是好多多维的点。"</p></div></details>
 
-  <h3>按"消耗 × ROI"组合决策</h3>
+  <h3>巡检完怎么决策：对照这张表</h3>
   <table>
-    <tr><th>数据表现</th><th>该做的事</th></tr>
-    <tr><td>消耗快 + ROI 达标</td><td>不动，或加预算放量</td></tr>
-    <tr><td>消耗快 + ROI 缓慢下滑、出价正常</td><td>压价 5% 左右减速（可同时放开预算对冲）</td></tr>
-    <tr><td>消耗快 + ROI 大幅崩、成本远超标</td><td>直接关停，不恋战</td></tr>
-    <tr><td>消耗慢 / 花不出去</td><td>提价 5%~10%，或复制提价新计划抢量</td></tr>
-    <tr><td>主计划出价过高导致掉流速</td><td><b>紧急干预</b>：立刻降出价抢救，不能等</td></tr>
-    <tr><td>忽快忽慢、投产不稳</td><td>不动，看整场 ROI 再定去留</td></tr>
+    <tr><th>看到的情况</th><th>该做的事</th></tr>
+    <tr><td>消耗快 + ROI 达标</td><td>最好的状态。不动，或加预算让它跑得更欢。</td></tr>
+    <tr><td>消耗快 + ROI 缓慢下滑，出价正常</td><td>压价 5% 左右踩一脚刹车（可同时放开一点预算对冲）。不用关。</td></tr>
+    <tr><td>消耗快 + ROI 崩了，成本远超标</td><td>直接关停，别舍不得。跑飞的计划救不回来。</td></tr>
+    <tr><td>消耗慢、钱花不出去</td><td>提价 5%~10%，或复制一条提价的新计划去抢量。</td></tr>
+    <tr><td>主计划卡住不消耗、开始掉流速</td><td><b>紧急！</b>立刻降出价抢救。掉流速 = 系统正在削减你的流量，每拖一分钟都在漏钱。</td></tr>
+    <tr><td>数据忽好忽坏</td><td>不动。等系统反馈延迟过去，看整场 ROI 再决定去留。</td></tr>
   </table>
 
-  <h3>操作纪律</h3>
+  <h3>操作纪律（比操作本身更重要）</h3>
   <ul>
-    <li>单次调价不超过 10%，目标 ROI 每次降 0.2~0.3</li>
-    <li>调整间隔至少 15 分钟，调完观察 20~30 分钟</li>
-    <li>设闹钟执行（录音示范：26 分调，闹钟，42 分再调）</li>
-    <li>没触发阈值就"扛住它"，不动</li>
+    <li>单次调价幅度 ≤ 10%；目标 ROI 每次只降 0.2~0.3。</li>
+    <li>两次调整之间至少隔 15 分钟，调完观察 20~30 分钟。</li>
+    <li>用闹钟执行，不靠感觉。录音里投手：26 分调完一次，定闹钟 42 分再动。</li>
+    <li>没触发上表任何情况，就一个字：等。</li>
   </ul>
-  <details class="plain" id="p-hold"><summary><span class="badge-icon">大白话</span>什么时候"忍"、什么时候"抢"？<span class="chev"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
-  <div class="body"><p>90% 的情况是"忍"：数据没坏就不动，因为系统反馈有延迟，手痒只会帮倒忙。只有一种情况要<b>抢时间</b>：<b>掉流速</b>——主计划出价设太高导致卡住不消耗，系统正在降你的流量分配，这时每拖一分钟都在漏流量，要立刻降出价抢救。录音里投手对这两种情况分得清清楚楚："这条 2 块 8 毛 8 不跑，扛住它"是忍；"这种都要紧急干预"是抢。</p></div></details>
+  <details class="plain" id="p4-hold"><summary><span class="tag">新手注解</span><span class="hint">什么时候"忍"，什么时候"抢"？</span><span class="chev"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="body"><p>90% 的时候是"忍"：数据没坏就不动，因为反馈有延迟，手痒只会帮倒忙。只有一种情况要<b>抢时间</b>：<b>掉流速</b>。出价设太高把计划卡住了，系统正在降你的流量分配，这时每拖一分钟都在漏，必须立刻降价。录音里两种态度分得清清楚楚——"这条 2 块 8 毛 8 不跑，扛住它"是忍；"这种都要紧急干预"是抢。<b>忍是常态，抢是例外。</b></p></div></details>
 
-  <h3>收尾与复盘</h3>
+  <h3>收尾：下播前与下播后</h3>
   <ul>
-    <li>直播前半小时：可提前关掉跑不动的计划，减少无效消耗</li>
-    <li>下播后：复盘全场，不及格的计划剔除，接近及格的留着微调</li>
-    <li>每场开播前：衰退计划换新替补，维持计划池健康</li>
+    <li><b>下播前半小时</b>：跑不动的计划提前关掉，省得无效消耗。</li>
+    <li><b>下播后</b>：复盘整场。不及格的计划剔除；接近及格的留着，下次微调出价。</li>
+    <li><b>下一场开播前</b>：衰退的老计划换掉，新计划补位，维持计划池健康。</li>
   </ul>
 
   <div class="ch-foot">
     <button class="btn-done" data-ch="ch4">标记本章已读</button>
     <a class="btn-next" href="#ch5">下一章：高手心法</a>
   </div>
-</section>
+</article>
 
-<!-- ================= 第五章 精髓 ================= -->
-<section class="chapter" id="ch5">
-  <div class="ch-head"><div class="ch-num">5</div><h2>高手心法</h2></div>
-  <p class="sub">一段真实投手盯盘录音的完整提炼。场景：老投手一边盯盘一边向学员讲解——计划早已提前建好，他开盘后做的全部事情，就是每 15 分钟看一轮多维数据，判断哪条计划需要小调，到点执行，其余时间扛住不动。</p>
+<!-- ========== 第 5 章 ========== -->
+<article id="ch5">
+  <div class="ch-tag"><span class="no">第 5 章</span><span class="path">心法 · 15 分钟</span></div>
+  <h2>高手心法：录音里的四条精髓</h2>
+  <p class="sub">录音场景：一位老投手一边盯盘一边向学员讲解。计划早已提前建好，他开盘后做的全部事情就是——每 15 分钟看一轮数据，判断哪条计划需要小调，到点执行，其余时间扛住不动。他的水平体现在四条心法上。</p>
 
-  <h3>心法一 · 他调的不是"数字"，是"模型"</h3>
-  <blockquote>录音原话："你空的时候观测的是单一的点，我观测的是好多多维的点。""前期你在调整你的模型，有效看播从 30~40 调到 50~60 以上，整个盘面就成型了。""那是因为跑出来的人群呀，以前就跑出来的人群呀。"</blockquote>
-  <p>新手盯盘看"现在 ROI 多少"，他盯的是<b>系统学到的人群对不对</b>。素材排位、有效看播率、追投消耗、短视频流量——这些多维的点，都是模型健康度的仪表盘。</p>
-  <blockquote class="green">模型对了，数字自然对；模型歪了，怎么调数字都是救急。冷启动期亏、乱、飞单是正常的——那是在付建模型的学费。</blockquote>
-  <details class="plain" id="p-mind1"><summary><span class="badge-icon">大白话</span>点开看通俗解释<span class="chev"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
-  <div class="body"><p>新手和老手的区别：新手看到 ROI 掉了就慌着调价，像烧水时一看到气泡就关火；老手先看"这壶水整体烧到哪一步了"——人群学没学对、素材立没立功、直播间接不接得住。火候的事交给时间，方向的事才动手。方向对了，数字早晚自己好起来。</p></div></details>
+  <h3>心法一 · 调的是"模型"，不是"数字"</h3>
+  <blockquote><span class="src">录音原话</span>"你空的时候观测的是单一的点，我观测的是好多多维的点。""前期你在调整你的模型，有效看播从 30~40 调到 50~60 以上，整个盘面就成型了。""那是因为跑出来的人群呀，以前就跑出来的人群呀。"</blockquote>
+  <p>新手看盘看的是"现在 ROI 多少"，他看的是<b>系统学到的人群对不对</b>。素材排位、有效看播率、追投消耗、短视频流量——这些多维的数，都是"模型健康度"的仪表盘。</p>
+  <p><b>模型对了，数字自然对；模型歪了，怎么调数字都是救急。</b>冷启动期亏、乱、飞单，都是正常的——那是在付建模型的学费。</p>
+  <details class="plain" id="p5-m1"><summary><span class="tag">新手注解</span><span class="hint">烧水比喻</span><span class="chev"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="body"><p>新手看到 ROI 掉了就慌着调价，像烧水时一冒泡就关火；老手先看"这壶水整体烧到哪一步了"——人群学没学对？素材立没立功？直播间接不接得住？<b>火候的事交给时间，方向的事才动手。</b>方向对了，数字早晚自己好起来。</p></div></details>
 
   <h3>心法二 · 只看"排位"，不看绝对值</h3>
-  <blockquote>录音原话："2.45 还是 3.45 对我没区别，我只看它的排位。""你希望最终短视频打到第二……这个就叫短视频权重。"</blockquote>
-  <p>这是全场最值钱的一句话。绝对值每小时都在波动，各渠道/各素材在盘面里的<b>排名变化</b>才反映真实趋势——排位往上走，等于权重在涨，等于系统在给你加码。</p>
-  <details class="plain" id="p-mind2"><summary><span class="badge-icon">大白话</span>点开看通俗解释<span class="chev"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
-  <div class="body"><p>好比看孩子的成绩：单次考 85 还是 90 意义不大（卷子难度每次不同），但<b>班级排名从 15 名爬到第 5 名</b>，说明真的在进步。盘面数字就是"卷子分数"，排位就是"班级排名"。盯分数你会一惊一乍，盯排名你才知道是进步还是退步。</p></div></details>
+  <blockquote><span class="src">录音原话</span>"2.45 还是 3.45 对我没区别，我只看它的排位。""你希望最终短视频打到第二……这个就叫短视频权重。"</blockquote>
+  <p>这是全场最值钱的一句话。绝对值每小时都在上蹿下跳；而<b>各渠道、各素材在盘面里的排名变化</b>，才反映真实趋势——排位往上走，说明权重在涨，系统在给你加码。</p>
+  <details class="plain" id="p5-m2"><summary><span class="tag">新手注解</span><span class="hint">看孩子成绩的比喻</span><span class="chev"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="body"><p>单次考 85 还是 90，意义不大——每次卷子难度不同。但<b>班级排名从第 15 名爬到第 5 名</b>，说明真的在进步。盘面数字就是"卷子分数"，排位就是"班级排名"。盯分数你会一惊一乍、手痒乱调；盯排名，你才知道自己是在进步还是退步。</p></div></details>
 
   <h3>心法三 · 纪律性：好盘子是"忍"出来的</h3>
-  <blockquote>录音原话："提醒我 42 分啊。"（26 分刚调过，间隔 15~16 分钟）"这条 2 块 8 毛 8 不跑，扛住它。""这种都要紧急干预。"（针对掉流速）</blockquote>
+  <blockquote><span class="src">录音原话</span>"提醒我 42 分啊。"（26 分刚调过，间隔 15~16 分钟）"这条 2 块 8 毛 8 不跑，扛住它。""这种都要紧急干预。"（针对掉流速）</blockquote>
   <table>
     <tr><th>情况</th><th>他的动作</th></tr>
-    <tr><td>数据没坏</td><td>扛住不动</td></tr>
-    <tr><td>到调整间隔</td><td>闹钟提醒才动手，幅度 5~10%</td></tr>
+    <tr><td>数据没坏</td><td>扛住，不动</td></tr>
+    <tr><td>到了调整间隔</td><td>闹钟响了才动手，幅度 5%~10%</td></tr>
     <tr><td>掉流速（危险信号）</td><td>紧急干预，立刻降出价</td></tr>
     <tr><td>计划跑飞</td><td>直接关，不恋战</td></tr>
   </table>
-  <p>新手最大的病是"手痒"：看不得波动，一波动就调，把学习期搅黄。他的"忍"不是懒——他知道系统的反馈有延迟，要给它生效的时间。</p>
+  <p>新手最大的病是"手痒"：看不得波动，一波动就调，把学习期搅黄。他的"忍"不是懒——他知道系统反馈有延迟，必须给它生效的时间。</p>
 
-  <h3>心法四 · 提前布局对抗运气，盘中只做应对</h3>
-  <blockquote>录音原话："直投计划我前面全部都建好的……哪天跑得好，我这个真的没办法。""继续阶梯出价，1.88、2.88 跑都可以，高出价强。"（对高投产素材）"你看我撬它啊。"</blockquote>
-  <p>他坦率承认运气存在（哪条计划跑量无法预测），所以用<b>概率对抗运气</b>：计划池提前铺满、阶梯出价排开、新计划随时替补。盘中不"创造"，只"筛选和应对"——好的撬它，差的关它，不动的等它。</p>
-  <details class="plain" id="p-mind4"><summary><span class="badge-icon">大白话</span>点开看通俗解释<span class="chev"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
-  <div class="body"><p>没有人能预测哪张彩票中奖，但彩票站老板可以把整个奖池都摆上。投手也一样：他不知道哪条计划今天跑量，所以提前铺 10~20 条、出价高高低低排一排，开奖的时候谁的号码亮了（跑起来了），就往谁身上加注。盘中临时建计划，等于开奖了才跑去买彩票，来不及的。</p></div></details>
+  <h3>心法四 · 用提前布局对抗运气，盘中只做应对</h3>
+  <blockquote><span class="src">录音原话</span>"直投计划我前面全部都建好的……哪天跑得好，我这个真的没办法。""继续阶梯出价，1.88、2.88 跑都可以，高出价强。"（对高投产素材）"你看我撬它啊。"</blockquote>
+  <p>他坦率承认运气存在——哪条计划今天跑量，没人能预测。所以他用<b>概率对抗运气</b>：计划池提前铺满、阶梯出价排开、新计划随时替补。盘中不"创造"，只"筛选和应对"：好的撬它，差的关它，不动的等它。</p>
+  <details class="plain" id="p5-m4"><summary><span class="tag">新手注解</span><span class="hint">彩票站老板的比喻</span><span class="chev"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M4 2l5 4-5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="body"><p>没人能预测哪张彩票中奖，但彩票站老板可以把<b>整个奖池都摆上</b>，开奖时谁的号码亮了，就往谁身上加注。投手也一样：他不知道哪条计划今天跑量，所以提前铺 10~20 条、出价高高低低排一排，跑起来的那条立刻加码。而"开奖了才跑去买彩票"——盘中临时建计划——是来不及的，审核都要半小时。</p></div></details>
 
   <h3>补充 · 素材、投手、主播是一条链路</h3>
-  <p>录音里投手盯素材排位的同时，主播口播正按固定节奏走：先讲款号，上链接，报价格，强调保真。高投产素材（那条"一分钱出单、投产 10.1"的）被投手"撬它"加码；引流视频进来的人沉淀为 A3 人群，即使当场不买也有长期价值；直播间承接力强，同样的出价能拿到更便宜的流量。三者不是各干各的工种，是一条链路。</p>
+  <p>录音里投手盯素材排位的同时，主播口播正按固定节奏走：先讲款号、上链接、报价格、强调保真。高投产素材（那条"一分钱出单、投产 10.1"的）被投手"撬它"加码；引流视频进来的人沉淀为 A3；直播间承接力强，同样的出价能拿到更便宜的流量。三者不是各干各的工种，是一条链路。</p>
 
   <div class="ch-foot">
     <button class="btn-done" data-ch="ch5">标记本章已读</button>
     <a class="btn-next" href="#ch6">下一章：一页总结</a>
   </div>
-</section>
+</article>
 
-<!-- ================= 第六章 总结 ================= -->
-<section class="chapter" id="ch6">
-  <div class="ch-head"><div class="ch-num">6</div><h2>一页总结</h2></div>
-  <p class="sub">读完前面五章，这页可以当口诀背。</p>
+<!-- ========== 第 6 章 ========== -->
+<article id="ch6">
+  <div class="ch-tag"><span class="no">第 6 章</span><span class="path">总结 · 3 分钟</span></div>
+  <h2>一页总结</h2>
+  <p class="sub">读完前面所有章节，这一页可以当口诀背。</p>
   <pre><b>千川的思路</b>：你出目标，系统找人，越投越准。
 <b>投手的思路</b>：建好模型靠系统，护住模型靠自己。
 
 平台负责智能匹配，人只负责三件事：
-  1. 冷启动期喂好数据（高开、忍住不动）
-  2. 稳定期克制盯盘（多维观测、只看排位、15 分钟一轮、小步调整）
-  3. 衰退期及时汰换（撬好的、关差的、换新的）
+  1. 冷启动期喂好数据 —— 高开抢量、忍住不动
+  2. 稳定期克制盯盘 —— 多维观测、只看排位、
+     15 分钟一轮、小步调整
+  3. 衰退期及时汰换 —— 撬好的、关差的、换新的
 
 <b>四条心法</b>：
   1. 调的是模型，不是数字
   2. 只看排位，不看绝对值
-  3. 纪律是技术，不是性格 —— 该忍的扛住，该抢的（掉流速）紧急干预
-  4. 布局对抗运气 —— 计划铺满、阶梯排开、盘中只应对不创造
+  3. 纪律是技术，不是性格 —— 该忍的扛住，
+     该抢的（掉流速）紧急干预
+  4. 布局对抗运气 —— 计划铺满、阶梯排开，
+     盘中只应对、不创造
 
-<b>模型分层</b>（不要误会每场重建）：
-  账户人群资产 → 跨场累积不清零
+<b>模型三层</b>（不要误会每场重建）：
+  账户人群资产 → 跨场累积，不清零
   计划模型     → 学习期只过一次，衰退才换
-  直播间热度   → 每场热身 30 分钟，是"热身"不是"重建"
+  直播间热度   → 每场热身 30 分钟，是热身，
+                 不是重建
 
 <b>一句话</b>：
-  冷启动期亏钱是学费，模型养成后，盘面会自己说话。
+  冷启动期亏钱是学费；模型养成后，盘面会自己说话。
   盯盘没有一劳永逸 —— 天天养，模型才天天值钱。</pre>
   <div class="ch-foot">
-    <button class="btn-done" data-ch="ch6">标记本章已读 · 完成全部阅读</button>
-    <a class="btn-next hidden" href="#ch1">占位</a>
+    <button class="btn-done" data-ch="ch6">标记本章已读 · 完成</button>
+    <a class="btn-next" href="#ch0" style="visibility:hidden">占位</a>
   </div>
-</section>
+</article>
 
-</main>
-</div>
+</div><!-- /content -->
+</div><!-- /shell -->
 
-<footer>千川投放经验笔记 · 整理自 2026-12-01 盯盘录音与学习讨论 · 经验持续积累中</footer>
+<footer>千川投放经验笔记 · 零基础版 · 整理自 2026-12-01 盯盘录音与学习讨论 · 经验持续积累</footer>
 
 <div id="resume">
   <span id="resumeText">上次读到一半，继续吗？</span>
-  <button class="go" id="resumeGo">继续阅读</button>
-  <button class="no" id="resumeNo">不用了</button>
+  <button class="go" id="resumeGo">继续</button>
+  <button class="no" id="resumeNo">不用</button>
 </div>
 
 <script>
 (function(){
-  var KEY='qc-progress-v2';
+  var KEY='qc-progress-v3';
   var state={read:{},scroll:0,plain:{}};
   try{var s=localStorage.getItem(KEY);if(s)state=Object.assign(state,JSON.parse(s));}catch(e){}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 
-  var chapters=['ch1','ch2','ch3','ch4','ch5','ch6'];
+  var chapters=['ch0','ch1','ch2','ch3','ch4','ch5','ch6'];
   var sec={};chapters.forEach(function(id){sec[id]=document.getElementById(id);});
 
-  /* ---- 大白话展开状态记忆 ---- */
+  /* 新手注解展开记忆 */
   document.querySelectorAll('details.plain').forEach(function(d){
     if(state.plain[d.id])d.open=true;
     d.addEventListener('toggle',function(){state.plain[d.id]=d.open;save();});
   });
 
-  /* ---- 已读标记 & 进度 ---- */
-  var tocLinks={};document.querySelectorAll('#toc a').forEach(function(a){tocLinks[a.dataset.ch]=a;});
-  var doneBtns={};document.querySelectorAll('.btn-done').forEach(function(b){doneBtns[b.dataset.ch]=b;});
-  function refreshProgress(){
-    var n=0;chapters.forEach(function(id){
-      var on=!!state.read[id];
-      if(on)n++;
+  /* 已读 + 进度 */
+  var tocLinks={},doneBtns={};
+  document.querySelectorAll('#toc a').forEach(function(a){tocLinks[a.dataset.ch]=a;});
+  document.querySelectorAll('.btn-done').forEach(function(b){doneBtns[b.dataset.ch]=b;});
+  function refresh(){
+    var n=0;
+    chapters.forEach(function(id){
+      var on=!!state.read[id];if(on)n++;
       tocLinks[id].classList.toggle('read',on);
-      var b=doneBtns[id];if(b){b.classList.toggle('on',on);b.textContent=on?'已读 · 点击取消':'标记本章已读';}
+      var b=doneBtns[id];
+      if(b){b.classList.toggle('on',on);b.textContent=on?'已读（点此取消）':'标记本章已读';}
     });
     var pct=Math.round(n/chapters.length*100);
     document.getElementById('progText').textContent=pct+'%';
     document.getElementById('progFill').style.width=pct+'%';
   }
-  chapters.forEach(function(id){
-    doneBtns[id].addEventListener('click',function(){state.read[id]=!state.read[id];save();refreshProgress();});
-  });
-  refreshProgress();
+  chapters.forEach(function(id){doneBtns[id].addEventListener('click',function(){state.read[id]=!state.read[id];save();refresh();});});
+  refresh();
 
-  /* ---- 滚动进度条 + 记忆滚动位置 ---- */
-  var bar=document.getElementById('bar');
-  var saveTimer=null;
+  /* 顶栏细进度条 + 滚动位置记忆 */
+  var bar=document.getElementById('bar'),t=null;
   window.addEventListener('scroll',function(){
     var h=document.documentElement;
-    var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
-    bar.style.width=p+'%';
-    clearTimeout(saveTimer);
-    saveTimer=setTimeout(function(){state.scroll=window.scrollY;save();},400);
+    bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+    clearTimeout(t);t=setTimeout(function(){state.scroll=window.scrollY;save();},400);
   },{passive:true});
 
-  /* ---- 侧栏高亮（scrollspy） ---- */
+  /* 侧栏高亮 */
   var spy=new IntersectionObserver(function(es){
     es.forEach(function(e){
       if(e.isIntersecting){
@@ -535,26 +617,37 @@
         tocLinks[e.target.id].classList.add('active');
       }
     });
-  },{rootMargin:'-20% 0px -70% 0px'});
+  },{rootMargin:'-15% 0px -75% 0px'});
   chapters.forEach(function(id){spy.observe(sec[id]);});
 
-  /* ---- 恢复阅读 ---- */
+  /* 手机抽屉 */
+  var body=document.body;
+  document.getElementById('menuBtn').addEventListener('click',function(){body.classList.add('drawer-open');});
+  var ov=document.createElement('div');ov.className='overlay';body.appendChild(ov);
+  ov.addEventListener('click',close);
+  document.querySelectorAll('#toc a').forEach(function(a){a.addEventListener('click',close);});
+  function close(){body.classList.remove('drawer-open');}
+
+  /* 恢复阅读 */
   var resume=document.getElementById('resume');
-  var heroResume=document.getElementById('heroResume');
-  var heroBtn=document.getElementById('heroResumeBtn');
   var target=state.scroll||0;
-  if(target>800){
-    var chName='正文中间';
-    for(var i=chapters.length-1;i>=0;i--){if(target>=sec[chapters[i]].offsetTop-100){chName=tocLinks[chapters[i]].textContent.trim().replace(/^\S\s*·\s*/,'');break;}}
-    document.getElementById('resumeText').textContent='上次读到「'+chName+'」，继续吗？';
+  if(target>700){
+    var name='正文中间';
+    for(var i=chapters.length-1;i>=0;i--){
+      if(target>=sec[chapters[i]].offsetTop-100){
+        name=tocLinks[chapters[i]].textContent.trim().replace(/^[^·]*·\s*/,'');
+        break;
+      }
+    }
+    document.getElementById('resumeText').textContent='上次读到「'+name+'」，继续吗？';
     resume.classList.add('show');
-    heroResume.style.display='block';
-    heroBtn.textContent='继续上次阅读（'+chName+'）';
   }
-  function go(){window.scrollTo({top:target,behavior:'smooth'});resume.classList.remove('show');}
-  document.getElementById('resumeGo').addEventListener('click',go);
-  heroBtn.addEventListener('click',go);
-  document.getElementById('resumeNo').addEventListener('click',function(){resume.classList.remove('show');state.scroll=0;save();});
+  document.getElementById('resumeGo').addEventListener('click',function(){
+    window.scrollTo({top:target,behavior:'smooth'});resume.classList.remove('show');
+  });
+  document.getElementById('resumeNo').addEventListener('click',function(){
+    resume.classList.remove('show');state.scroll=0;save();
+  });
 })();
 </script>
 </body>
