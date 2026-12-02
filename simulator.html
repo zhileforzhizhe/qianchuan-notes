@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>千川盯盘模拟器 · 练习场</title>
+<style>
+:root{
+  --blue:#3370ff; --blue-deep:#2b5cd9; --blue-bg:#eef3ff;
+  --bg:#f5f6f8; --card:#fff; --text:#1f2733; --text2:#5a6472; --muted:#8a93a3;
+  --border:#e7e9ee; --green:#0e9f6e; --green-bg:#e8f7f0;
+  --orange:#e8632c; --orange-bg:#fdf0e7; --red:#e5484d; --red-bg:#fdebec;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+
+/* ===== 顶部栏 ===== */
+.qc-top{height:52px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 18px;gap:16px;position:sticky;top:0;z-index:50}
+.qc-logo{font-weight:800;font-size:16px;display:flex;align-items:center;gap:8px}
+.qc-logo i{width:22px;height:22px;background:var(--blue);border-radius:5px;display:inline-block;position:relative}
+.qc-logo i::after{content:"千";position:absolute;inset:0;color:#fff;font-size:12px;font-style:normal;display:flex;align-items:center;justify-content:center;font-weight:700}
+.qc-acc{color:var(--muted);font-size:12.5px;border-left:1px solid var(--border);padding-left:16px}
+.qc-acc b{color:var(--text)}
+.qc-top .sp{flex:1}
+.qc-clock{font-size:13px;color:var(--text2);background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:4px 12px}
+.qc-clock b{color:var(--blue);font-size:14px}
+.qc-bal{font-size:12.5px;color:var(--muted)}.qc-bal b{color:var(--text);font-size:14px}
+.qc-speed{display:flex;gap:4px}
+.qc-speed button{font:inherit;font-size:12px;border:1px solid var(--border);background:#fff;border-radius:6px;padding:3px 10px;cursor:pointer;color:var(--muted)}
+.qc-speed button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* ===== 侧栏 ===== */
+.qc-shell{display:flex;min-height:calc(100vh - 52px)}
+.qc-side{width:176px;flex-shrink:0;background:#fff;border-right:1px solid var(--border);padding:14px 10px}
+.qc-menu a{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:8px;color:var(--text2);text-decoration:none;font-size:13.5px;margin-bottom:2px}
+.qc-menu a:hover{background:var(--bg)}
+.qc-menu a.on{background:var(--blue-bg);color:var(--blue);font-weight:700}
+.qc-menu a .mi{width:17px;height:17px;border:1.6px solid currentColor;border-radius:4px;opacity:.75;flex-shrink:0}
+.qc-side .note{margin-top:18px;padding:12px;border-top:1px dashed var(--border);font-size:12px;color:var(--muted);line-height:1.8}
+.qc-side .note b{color:var(--orange)}
+
+/* ===== 主区 ===== */
+.qc-main{flex:1;min-width:0;padding:16px 18px 60px}
+.qc-crumb{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.qc-crumb b{color:var(--text)}
+
+/* 统计卡 */
+.qc-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.qc-stat{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 16px}
+.qc-stat .l{font-size:12px;color:var(--muted)}
+.qc-stat .v{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.qc-stat .v small{font-size:12px;font-weight:400;color:var(--muted)}
+.qc-stat .d{font-size:11.5px;margin-top:1px}
+.qc-stat .d.up{color:var(--green)} .qc-stat .d.dn{color:var(--red)}
+.qc-stat.hl .v{color:var(--blue)}
+.qc-stat.warn .v{color:var(--orange)}
+
+/* 工具行 */
+.qc-tools{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.qc-tools .t{font-size:13px;color:var(--text2)}
+.btn{font:inherit;font-size:13px;font-weight:600;border:none;border-radius:8px;padding:7px 16px;cursor:pointer;transition:.15s}
+.btn.pri{background:var(--blue);color:#fff}
+.btn.pri:hover{background:var(--blue-deep)}
+.btn.gh{background:#fff;border:1px solid var(--border);color:var(--text2)}
+.btn.gh:hover{border-color:var(--blue);color:var(--blue)}
+.btn.warn{background:var(--orange);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.qc-live{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--red);font-weight:700}
+.qc-live i{width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* 表格 */
+.qc-tablewrap{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+table.qc{width:100%;border-collapse:collapse;font-size:13px;min-width:880px}
+table.qc th{background:#fafbfc;text-align:left;padding:10px 14px;font-size:12px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border);white-space:nowrap}
+table.qc td{padding:11px 14px;border-bottom:1px solid #f1f2f5;vertical-align:middle;white-space:nowrap}
+table.qc tr:last-child td{border-bottom:none}
+table.qc tr.off td{opacity:.5}
+table.qc tr.stall td{background:var(--red-bg)}
+.pname{font-weight:600}
+.pname small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;border-radius:99px;padding:2px 10px}
+.pill.run{background:var(--green-bg);color:var(--green)}
+.pill.learn{background:var(--blue-bg);color:var(--blue)}
+.pill.decay{background:var(--orange-bg);color:var(--orange)}
+.pill.stall{background:var(--red-bg);color:var(--red)}
+.pill.off{background:#eef0f3;color:var(--muted)}
+.pill.done{background:var(--green-bg);color:var(--green)}
+.num{font-variant-numeric:tabular-nums;font-weight:700}
+.num.good{color:var(--green)} .num.bad{color:var(--red)}
+.bidbox{display:inline-flex;align-items:center;gap:6px}
+.act{font-size:12px;border:1px solid var(--border);background:#fff;border-radius:6px;padding:3px 10px;cursor:pointer;color:var(--text2);font-family:inherit}
+.act:hover{border-color:var(--blue);color:var(--blue)}
+.act.danger:hover{border-color:var(--red);color:var(--red)}
+.sw{position:relative;width:34px;height:19px;background:#d4d8de;border-radius:99px;cursor:pointer;transition:.2s;vertical-align:middle}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.sw.on{background:var(--green)}
+.sw.on::after{left:17px}
+.scrollx{overflow-x:auto}
+
+/* 事件流 */
+.qc-events{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin-top:14px;max-height:180px;overflow-y:auto}
+.qc-events h4{font-size:12.5px;color:var(--muted);margin-bottom:6px;letter-spacing:.08em}
+.ev{font-size:12.5px;padding:4px 0;border-bottom:1px dashed #f1f2f5;color:var(--text2)}
+.ev b{color:var(--text)}
+.ev .t{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:8px}
+.ev.warn{color:var(--orange)} .ev.bad{color:var(--red)} .ev.good{color:var(--green)}
+
+/* toast */
+#toasts{position:fixed;top:62px;right:16px;z-index:90;display:flex;flex-direction:column;gap:8px}
+.toast{background:#1f2733;color:#fff;font-size:13px;border-radius:10px;padding:10px 16px;box-shadow:0 8px 26px rgba(0,0,0,.25);animation:tin .25s;max-width:320px}
+.toast.warn{background:var(--orange)} .toast.bad{background:var(--red)} .toast.good{background:var(--green)}
+@keyframes tin{from{opacity:0;transform:translateX(20px)}}
+
+/* 弹窗 */
+.mask{display:none;position:fixed;inset:0;background:rgba(15,20,30,.45);z-index:95;align-items:center;justify-content:center;padding:20px}
+.mask.show{display:flex}
+.modal{background:#fff;border-radius:14px;width:100%;max-width:460px;padding:24px;box-shadow:0 24px 80px rgba(0,0,0,.3)}
+.modal h3{font-size:16px;margin-bottom:6px}
+.modal .m{color:var(--muted);font-size:12.5px;margin-bottom:16px}
+.modal label{display:block;font-size:13px;color:var(--text2);margin:12px 0 6px}
+.modal input{width:100%;font:inherit;font-size:15px;padding:9px 12px;border:1px solid var(--border);border-radius:8px;outline:none}
+.modal input:focus{border-color:var(--blue)}
+.modal .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.hint{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.8}
+.hint b{color:var(--orange)}
+
+/* 开场/复盘 */
+.big{max-width:560px}
+.big .desc{font-size:13.5px;color:var(--text2);margin:10px 0 4px;line-height:1.9}
+.big .rules{background:var(--bg);border-radius:10px;padding:12px 16px;font-size:12.5px;color:var(--text2);margin-top:12px;line-height:2}
+.score-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0}
+.score{background:var(--bg);border-radius:10px;padding:12px;text-align:center}
+.score .n{font-size:26px;font-weight:800}
+.score .l{font-size:11.5px;color:var(--muted)}
+.sumline{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--border);font-size:13.5px}
+.sumline b{font-variant-numeric:tabular-nums}
+.grade{font-size:15px;background:var(--blue-bg);color:var(--blue);border-radius:8px;padding:10px 14px;font-weight:700;margin-top:12px;line-height:1.8}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:16px}
+.kbd{background:#eef0f3;border-radius:4px;padding:0 6px;font-size:12px}
+@media(max-width:760px){.qc-side{display:none}.qc-acc{display:none}}
+</style>
+</head>
+<body>
+
+<header class="qc-top">
+  <div class="qc-logo"><i></i>巨量千川 <span style="font-weight:400;font-size:12px;color:var(--muted)">模拟练习版</span></div>
+  <div class="qc-acc">账户：<b>练习专用账户</b> · 推广钱包 <span class="qc-bal"><b id="balance">20,000</b> 元</span></div>
+  <div class="sp"></div>
+  <div class="qc-live" id="liveTag" style="display:none"><i></i>直播中</div>
+  <div class="qc-clock">直播时间 <b id="clock">19:00</b></div>
+  <div class="qc-speed" id="speedBox">
+    <button data-s="0">暂停</button><button data-s="1" class="on">1x</button><button data-s="2">2x</button><button data-s="4">4x</button>
+  </div>
+  <button class="btn gh" onclick="location.href='index.html'">返回笔记</button>
+</header>
+
+<div class="qc-shell">
+  <aside class="qc-side">
+    <nav class="qc-menu">
+      <a href="#" onclick="return no()">首页</a>
+      <a href="#" class="on">直播推广</a>
+      <a href="#" onclick="return no()">短视频推广</a>
+      <a href="#" onclick="return no()">数据中心</a>
+      <a href="#" onclick="return no()">财务管理</a>
+      <a href="#" onclick="return no()">工具中心</a>
+    </nav>
+    <div class="note">这是<b>仿真练习场</b>：界面仿千川布局，数据由规则引擎模拟。目标：把纪律练成肌肉记忆。</div>
+  </aside>
+
+  <main class="qc-main">
+    <div class="qc-crumb">直播推广 / <b>直播间计划列表</b> · 「冬季女装清仓专场」</div>
+
+    <div class="qc-stats">
+      <div class="qc-stat"><div class="l">总消耗（元）</div><div class="v" id="sSpend">0</div><div class="d" id="sSpendD">—</div></div>
+      <div class="qc-stat"><div class="l">总 GMV（元）</div><div class="v" id="sGmv">0</div><div class="d" id="sGmvD">—</div></div>
+      <div class="qc-stat hl"><div class="l">整体 ROI</div><div class="v" id="sRoi">0.00</div><div class="d up">盈亏线 2.0</div></div>
+      <div class="qc-stat"><div class="l">直播间在线</div><div class="v" id="sOnline">0 <small>人</small></div><div class="d" id="sOnlineD">—</div></div>
+      <div class="qc-stat" id="stWarn"><div class="l">异常提醒</div><div class="v" id="sWarn" style="font-size:15px">无</div></div>
+    </div>
+
+    <div class="qc-tools">
+      <button class="btn pri" id="btnStart" onclick="startGame()">开始直播</button>
+      <button class="btn warn" id="btnEnd" onclick="endGame()" disabled>下播复盘</button>
+      <span class="t" id="hintBar">点「开始直播」后，时间开始流动；每 1 秒 = 直播 1 分钟。你的任务：让整场 ROI 守住 2.0 以上，并遵守操作纪律。</span>
+    </div>
+
+    <div class="qc-tablewrap scrollx">
+      <table class="qc">
+        <thead><tr>
+          <th>开关</th><th>计划名称</th><th>状态</th><th>出价方式</th><th>当前出价</th><th>日预算</th>
+          <th>消耗</th><th>ROI</th><th>成交单数</th><th>操作</th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="qc-events"><h4>盘面事件流</h4><div id="evList"><div class="ev">等待开播……</div></div></div>
+  </main>
+</div>
+
+<div id="toasts"></div>
+
+<!-- 调价弹窗 -->
+<div class="mask" id="bidMask">
+  <div class="modal">
+    <h3 id="bidTitle">调整出价</h3>
+    <div class="m" id="bidSub"></div>
+    <label>新出价（目标 ROI / 元）</label>
+    <input type="number" id="bidInput" step="0.1">
+    <div class="hint">建议每次调整幅度 ≤ <b>10%</b>，两次操作间隔 <b>≥15 分钟</b>。系统反馈有延迟，调完请耐心观察。</div>
+    <div class="row"><button class="btn gh" onclick="closeBid()">取消</button><button class="btn pri" onclick="applyBid()">确认调整</button></div>
+  </div>
+</div>
+
+<!-- 调预算弹窗 -->
+<div class="mask" id="budMask">
+  <div class="modal">
+    <h3 id="budTitle">调整日预算</h3>
+    <div class="m" id="budSub"></div>
+    <label>新日预算（元）</label>
+    <input type="number" id="budInput" step="100">
+    <div class="hint">放量时加预算要给足空间；预算太小会限制系统发挥。</div>
+    <div class="row"><button class="btn gh" onclick="closeBud()">取消</button><button class="btn pri" onclick="applyBud()">确认调整</button></div>
+  </div>
+</div>
+
+<!-- 开场说明 -->
+<div class="mask show" id="introMask">
+  <div class="modal big">
+    <h3>千川盯盘模拟器</h3>
+    <p class="desc">一场 19:00~23:00 的「冬季女装清仓专场」，你是投手。8 条计划已建好，时间开始流动后，你要：<b>盯盘 → 判断 → 到点小调</b>，把整场 ROI 守在盈亏线 2.0 之上。</p>
+    <div class="rules">
+      · 每 1 秒 = 直播 1 分钟，可调速（1x/2x/4x）<br>
+      · 调价/调预算：点表格里的「调价」「预算」按钮<br>
+      · 两次操作间隔 <b>≥ 15 分钟</b>，否则记一次「手痒」<br>
+      · 出现<b>掉流速</b>（红色行）要 5 分钟内降价抢救<br>
+      · 新计划在学习期，乱调会练废<br>
+      · 下播后给出复盘评分：纪律分 + 抢救分 + 盈利分
+    </div>
+    <div class="row"><button class="btn pri" style="width:100%" onclick="startGame()">进入后台，开始直播</button></div>
+  </div>
+</div>
+
+<!-- 复盘弹窗 -->
+<div class="mask" id="endMask">
+  <div class="modal big">
+    <h3>下播复盘</h3>
+    <div class="m">系统根据你的整场操作给出评分（满分 100）</div>
+    <div id="endBody"></div>
+    <div class="row"><button class="btn gh" onclick="location.reload()">再来一场</button><button class="btn pri" onclick="location.href='index.html'">回看笔记</button></div>
+  </div>
+</div>
+
+<script>
+function no(){toast('练习版仅开放「直播推广」页面','warn');return false}
+function toast(msg,cls){var t=document.createElement('div');t.className='toast '+(cls||'');t.textContent=msg;document.getElementById('toasts').appendChild(t);setTimeout(function(){t.style.opacity=0;t.style.transition='.4s';setTimeout(function(){t.remove()},400)},2800)}
+function fmt(n){return Math.round(n).toLocaleString()}
+function fmt1(n){return n.toFixed(1)}
+function fmt2(n){return n.toFixed(2)}
+
+/* ============ 数据模型 ============ */
+var T;                 // 游戏分钟数，0 = 19:00
+var TIMER=null, SPEED=1;
+var PLANS=[];
+var log=[];
+var stats={spend:0,gmv:0,online:35};
+var balance=20000;
+var events=[];         // 事件记录 {t, txt, cls}
+var stalls=[];         // 掉流速事件 {start, resolved}
+var itchy=0;           // 手痒次数
+var learningBreaks=0;  // 学习期乱调次数
+var over=false;
+
+function mkPlans(){
+  var t0=19*60;
+  PLANS=[
+    {id:'A1',name:'主计划·全域控成本',sub:'目标ROI出价 · 已过学习期',mode:'roi',bid:3.0,bidBase:3.0,roiBase:3.35,budget:8000,spent:0,orders:0,gmv:0,on:true,learning:false,learnNeed:0,state:'run',decayAt:999,lastAdj:-999,adjN:0,born:t0,rate0:26},
+    {id:'B1',name:'追投·补流速',sub:'目标ROI出价 · 辅助计划',mode:'roi',bid:3.2,bidBase:3.2,roiBase:3.0,budget:3000,spent:0,orders:0,gmv:0,on:true,learning:false,learnNeed:0,state:'run',decayAt:999,lastAdj:-999,adjN:0,born:t0,rate0:14},
+    {id:'C1',name:'阶梯组·低出价',sub:'成交出价 30元',mode:'cpc',bid:1.88,bidBase:1.88,roiBase:3.6,budget:2000,spent:0,orders:0,gmv:0,on:true,learning:false,learnNeed:0,state:'run',decayAt:200,lastAdj:-999,adjN:0,born:t0,rate0:4},
+    {id:'C2',name:'阶梯组·中出价',sub:'成交出价 30元',mode:'cpc',bid:2.88,bidBase:2.88,roiBase:3.2,budget:2000,spent:0,orders:0,gmv:0,on:true,learning:false,learnNeed:0,state:'run',decayAt:220,lastAdj:-999,adjN:0,born:t0,rate0:9},
+    {id:'C3',name:'阶梯组·高出价',sub:'成交出价 30元',mode:'cpc',bid:5.0,bidBase:5.0,roiBase:2.6,budget:2000,spent:0,orders:0,gmv:0,on:true,learning:false,learnNeed:0,state:'run',decayAt:240,lastAdj:-999,adjN:0,born:t0,rate0:16},
+    {id:'D1',name:'引流短视频·新款大衣',sub:'新计划 · 学习期中',mode:'roi',bid:3.5,bidBase:3.5,roiBase:4.2,budget:2000,spent:0,orders:0,gmv:0,on:true,learning:true,learnNeed:8,state:'learn',decayAt:999,lastAdj:-999,adjN:0,born:t0,rate0:8},
+    {id:'E1',name:'引流短视频·清仓款',sub:'新计划 · 学习期中',mode:'roi',bid:3.5,bidBase:3.5,roiBase:2.7,budget:1500,spent:0,orders:0,gmv:0,on:true,learning:true,learnNeed:8,state:'learn',decayAt:999,lastAdj:-999,adjN:0,born:t0,rate0:8},
+    {id:'F1',name:'直播间直投·加热',sub:'进入直播间出价',mode:'cpc',bid:0.8,bidBase:0.8,roiBase:2.1,budget:1500,spent:0,orders:0,gmv:0,on:false,learning:true,learnNeed:6,state:'off',decayAt:999,lastAdj:-999,adjN:0,born:t0,rate0:18}
+  ];
+}
+
+/* ============ 引擎 ============ */
+var rng=function(){return Math.random()};
+function tick(){
+  T++;
+  var hour=19+Math.floor(T/60), min=T%60;
+  document.getElementById('clock').textContent=('0'+hour).slice(-2)+':'+('0'+min).slice(-2);
+
+  // 热身：前 25 分钟系统探索，整体流速低
+  var warm=(T<25)?0.45+T/25*0.55:1;
+  var rnd=0.85+rng()*0.3;
+
+  PLANS.forEach(function(p){
+    if(!p.on){return}
+    if(p.budget-p.spent<=0){p.on=false;p.state='done';return}
+    // 衰退
+    if(p.state!=='stall' && T>=p.decayAt && p.state!=='decay'){p.state='decay';ev('「'+p.name+'」进入衰退期，消耗开始下滑','warn')}
+    // 出价竞争力 → 流速
+    var comp;
+    if(p.mode==='roi'){comp=Math.pow(p.bidBase/p.bid,2.2)}       // 目标ROI设得越低跑得越快
+    else{comp=Math.pow(p.bid/p.bidBase,1.6)}                      // 成本出价越高跑得越快
+    comp=Math.max(0.05,Math.min(4,comp));
+    var learn=1;
+    if(p.learning){learn=0.55; if(p.orders>=p.learnNeed){p.learning=false;p.state='run';ev('「'+p.name+'」通过学习期，开始稳定跑量','good');toast('「'+p.name.slice(0,8)+'」过学习期了','good')}}
+    var decay=(p.state==='decay')?Math.max(0.15,1-(T-p.decayAt)/80):1;
+    var stall=(p.state==='stall')?0.04:1;
+    var rate=p.rate0*comp*learn*decay*stall*warm*rnd;             // 元/分钟
+    var spend=Math.min(rate,p.budget-p.spent);
+    p.spent+=spend;
+    var roiNow=p.roiBase*(0.9+rng()*0.2)*learn*(p.state==='decay'?0.96:1);
+    p.gmv+=spend*roiNow;
+    p.orders+=Math.round(spend/55*roiNow);
+    stats.spend+=spend; stats.gmv+=spend*roiNow;
+  });
+
+  // 在线人数：随付费流速 + 噪声
+  var flow=PLANS.reduce(function(s,p){return s+(p.on?p.rate0*(p.state==='stall'?0.05:1):0)},0);
+  var target=30+flow*1.9;
+  stats.online+= (target-stats.online)*0.12 + (rng()-0.5)*4;
+  if(T<25) stats.online=stats.online*0.9+28*0.1;
+
+  // 随机掉流速事件：主计划/追投 20% 场次在 40~130 分钟触发
+  maybeStall();
+
+  // 掉流速超时判定
+  stalls.forEach(function(s){
+    if(!s.resolved && T-s.start>5 && !s.judged){s.judged=true;s.saved=false;ev('「'+s.p.name+'」掉流速超过 5 分钟未抢救，流量份额已被同行抢走','bad')}
+  });
+
+  render();
+  if(T>=240){endGame()}
+}
+
+function maybeStall(){
+  if(stalls.length>0 && !stalls[stalls.length-1].resolved){return}
+  PLANS.forEach(function(p){
+    if(!p.on||p.state==='stall'){return}
+    var trig=(p.id==='A1'&&T>60&&T<140&&rng()<0.012)||(p.id==='B1'&&T>100&&T<200&&rng()<0.008);
+    if(trig){
+      p.state='stall';p.preBid=p.bid;
+      var s={p:p,start:T,resolved:false,saved:false,judged:false};stalls.push(s);
+      ev('警告：「'+p.name+'」掉流速了！消耗停滞（可能是出价过高被卡住），请 5 分钟内降出价抢救','bad');
+      toast('掉流速！快抢救「'+p.name.slice(0,6)+'」','bad');
+    }
+  });
+}
+
+/* ============ 操作 ============ */
+var cur=null;
+function toggle(id,idx){
+  var p=PLANS[idx];p.on=!p.on;
+  p.state=p.on?(p.learning?'learn':(T>=p.decayAt?'decay':'run')):'off';
+  ev('「'+p.name+'」'+(p.on?'开启':'暂停'));
+}
+function openBid(id,idx){
+  cur=PLANS[idx];
+  document.getElementById('bidTitle').textContent='调整出价 · '+cur.name;
+  document.getElementById('bidSub').textContent=cur.mode==='roi'?('目标 ROI 出价 · 当前 '+fmt2(cur.bid)+'（越低跑得越快）'):('成交出价 '+fmt2(cur.bid)+' 元（越高跑得越快）');
+  document.getElementById('bidInput').value=cur.bid;
+  document.getElementById('bidMask').classList.add('show');
+}
+function closeBid(){document.getElementById('bidMask').classList.remove('show')}
+function applyBid(){
+  var v=parseFloat(document.getElementById('bidInput').value);
+  if(isNaN(v)||v<=0){toast('请输入有效数值','warn');return}
+  var p=cur;var old=p.bid;p.bid=v;p.adjN++;
+  var delta=Math.abs(v-old)/old;
+  if(delta>0.12){toast('单次调整 '+Math.round(delta*100)+'%，超过 10% 建议幅度','warn')}
+  if(T-p.lastAdj<15){
+    itchy++;toast('距上次调整仅 '+Math.max(1,T-p.lastAdj)+' 分钟：手痒 -1','warn');
+    ev('「'+p.name+'」'+Math.round(delta*100)+'% 内频繁调价（间隔<15min）','warn');
+    if(p.learning){learningBreaks++;toast('学习期计划被频繁调整，学习进度受阻','bad')}
+  }else{ev('「'+p.name+'」出价 '+fmt2(old)+' → '+fmt2(v)+'（'+Math.round(delta*100)+'%）')}
+  // 掉流速抢救判定
+  if(p.state==='stall'){
+    var s=stalls[stalls.length-1];
+    if(v<p.preBid){ // 降价即抢救
+      p.state=p.learning?'learn':'run';s.resolved=true;s.saved=true;
+      ev('「'+p.name+'」降价抢救成功，流速恢复','good');toast('抢救成功，流速恢复','good');
+    }
+  }
+  p.lastAdj=T;
+  closeBid();render();
+}
+function openBud(id,idx){
+  cur=PLANS[idx];
+  document.getElementById('budTitle').textContent='调整日预算 · '+cur.name;
+  document.getElementById('budSub').textContent='当前预算 '+fmt(cur.budget)+' 元，已消耗 '+fmt(cur.spent)+' 元';
+  document.getElementById('budInput').value=cur.budget;
+  document.getElementById('budMask').classList.add('show');
+}
+function closeBud(){document.getElementById('budMask').classList.remove('show')}
+function applyBud(){
+  var v=parseInt(document.getElementById('budInput').value,10);
+  if(isNaN(v)||v<0){toast('请输入有效数值','warn');return}
+  var p=cur;ev('「'+p.name+'」预算 '+fmt(p.budget)+' → '+fmt(v));p.budget=v;
+  if(T-p.lastAdj<15){itchy++}
+  p.lastAdj=T;
+  closeBud();render();
+}
+
+/* ============ 渲染 ============ */
+function statePill(p){
+  if(!p.on)return '<span class="pill off">已暂停</span>';
+  if(p.state==='stall')return '<span class="pill stall">掉流速</span>';
+  if(p.state==='done')return '<span class="pill done">预算花完</span>';
+  if(p.learning)return '<span class="pill learn">学习期 '+p.orders+'/'+p.learnNeed+'</span>';
+  if(p.state==='decay')return '<span class="pill decay">衰退中</span>';
+  return '<span class="pill run">稳定投放</span>';
+}
+function render(){
+  var tb=document.getElementById('tbody');tb.innerHTML='';
+  PLANS.forEach(function(p,i){
+    var roi=p.spent>1?p.gmv/p.spent:0;
+    var tr=document.createElement('tr');
+    if(!p.on)tr.className='off';
+    if(p.state==='stall')tr.className='stall';
+    tr.innerHTML=
+      '<td><span class="sw '+(p.on?'on':'')+'" onclick="toggle(\''+p.id+'\','+i+')"></span></td>'+
+      '<td class="pname">'+p.name+'<small>'+p.sub+'</small></td>'+
+      '<td>'+statePill(p)+'</td>'+
+      '<td>'+(p.mode==='roi'?'目标ROI':'成交出价')+'</td>'+
+      '<td class="bidbox"><span class="num">'+fmt2(p.bid)+'</span></td>'+
+      '<td class="num">'+fmt(p.budget)+' <span style="color:var(--muted);font-weight:400">/已耗 '+fmt(p.spent)+'</span></td>'+
+      '<td class="num">'+fmt(p.spent)+'</td>'+
+      '<td class="num '+(roi>0?(roi>=2?'good':'bad'):'')+'">'+(roi>0?fmt2(roi):'—')+'</td>'+
+      '<td class="num">'+p.orders+'</td>'+
+      '<td><button class="act" onclick="openBid(\''+p.id+'\','+i+')">调价</button> <button class="act" onclick="openBud(\''+p.id+'\','+i+')">预算</button></td>';
+    tb.appendChild(tr);
+  });
+  var roi=stats.spend>0?stats.gmv/stats.spend:0;
+  document.getElementById('sSpend').textContent=fmt(stats.spend);
+  document.getElementById('sGmv').textContent=fmt(stats.gmv);
+  var rEl=document.getElementById('sRoi');rEl.textContent=fmt2(roi);
+  rEl.className='v '+(stats.spend<50?'':(roi>=2?'':'bad'));
+  rEl.style.color=(stats.spend<50||roi>=2)?'':'var(--red)';
+  document.getElementById('sOnline').innerHTML=Math.round(stats.online)+' <small>人</small>';
+  // 异常提醒
+  var warns=PLANS.filter(function(p){return p.on&&p.state==='stall'});
+  var wEl=document.getElementById('sWarn');
+  if(warns.length){wEl.textContent='掉流速 ×'+warns.length;wEl.style.color='var(--red)';document.getElementById('stWarn').classList.add('warn')}
+  else if(PLANS.some(function(p){return p.on&&p.learning})){wEl.textContent='学习期进行中';wEl.style.color='var(--blue)';document.getElementById('stWarn').classList.remove('warn')}
+  else{wEl.textContent='无';wEl.style.color='';document.getElementById('stWarn').classList.remove('warn')}
+}
+function ev(txt,cls){
+  var h=Math.floor((T+19*60)/60),m=(T+19*60)%60;
+  events.unshift({t:('0'+h).slice(-2)+':'+('0'+m).slice(-2),txt:txt,cls:cls||''});
+  var el=document.getElementById('evList');
+  el.innerHTML=events.map(function(e){return '<div class="ev '+e.cls+'"><span class="t">'+e.t+'</span>'+e.txt+'</div>'}).join('');
+}
+
+/* ============ 开始/结束 ============ */
+function startGame(){
+  document.getElementById('introMask').classList.remove('show');
+  if(TIMER)return;
+  T=0;mkPlans();stats={spend:0,gmv:0,online:30};
+  ev('直播开始。主播已开播，8 条计划就绪（2 条关闭中）');
+  ev('提示：先让系统跑 25 分钟热身，别急着动计划');
+  document.getElementById('btnStart').disabled=true;
+  document.getElementById('btnEnd').disabled=false;
+  document.getElementById('liveTag').style.display='inline-flex';
+  document.getElementById('hintBar').textContent='热身中……观察「状态」列：学习期进度、掉流速警告都在那里。';
+  render();
+  TIMER=setInterval(function(){for(var i=0;i<SPEED;i++){if(!over)tick()}},1000);
+}
+function endGame(){
+  if(over)return;over=true;
+  clearInterval(TIMER);TIMER=null;
+  document.getElementById('liveTag').style.display='none';
+  var roi=stats.spend>0?stats.gmv/stats.spend:0;
+  // 评分
+  var disc=Math.max(0,40-itchy*10-learningBreaks*8);
+  var saves=stalls.filter(function(s){return s.saved}).length;
+  var miss=stalls.filter(function(s){return !s.saved}).length;
+  var rescue=stalls.length?Math.round(30*Math.max(0,saves-miss)/stalls.length):30;
+  var profit=roi>=3?30:roi>=2.4?24:roi>=2?16:roi>=1.6?6:0;
+  var total=disc+rescue+profit;
+  var grade;
+  if(total>=85)grade='职业投手水准：纪律稳、抢救快、盘面健康。可以上真账户了——先用小额预算。';
+  else if(total>=70)grade='基本合格：大盘守住了，纪律偶尔松懈。记住：数据没坏就不动，忍住。';
+  else if(total>=50)grade='还需要练：手痒和抢救不及时是主要失分点。重玩一场，试试「15 分钟只动一次」。';
+  else grade='盘面失控了：频繁操作把计划搅乱了。重玩前先回看笔记第 4 章「操作纪律」。';
+  var html=
+    '<div class="sumline"><span>直播时长</span><b>'+Math.floor(T/60*10)/10+' 小时（游戏时间）</b></div>'+
+    '<div class="sumline"><span>总消耗</span><b>'+fmt(stats.spend)+' 元</b></div>'+
+    '<div class="sumline"><span>总 GMV</span><b>'+fmt(stats.gmv)+' 元</b></div>'+
+    '<div class="sumline"><span>整体 ROI</span><b style="color:'+(roi>=2?'var(--green)':'var(--red)')+'">'+fmt2(roi)+'（盈亏线 2.0）</b></div>'+
+    '<div class="sumline"><span>手痒次数（间隔<15分钟）</span><b>'+itchy+' 次</b></div>'+
+    '<div class="sumline"><span>掉流速抢救</span><b>成功 '+saves+' / 失败 '+miss+'</b></div>'+
+    '<div class="score-grid">'+
+      '<div class="score"><div class="n">'+disc+'</div><div class="l">纪律分</div></div>'+
+      '<div class="score"><div class="n">'+rescue+'</div><div class="l">抢救分</div></div>'+
+      '<div class="score"><div class="n">'+profit+'</div><div class="l">盈利分</div></div>'+
+    '</div>'+
+    '<div class="grade">总分 '+total+' / 100 —— '+grade+'</div>';
+  document.getElementById('endBody').innerHTML=html;
+  document.getElementById('endMask').classList.add('show');
+}
+
+/* 调速 */
+document.querySelectorAll('#speedBox button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('#speedBox button').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');SPEED=parseInt(b.dataset.s,10);
+  });
+});
+T=0;mkPlans();render();
+</script>
+</body>
+</html>
