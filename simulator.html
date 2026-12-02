@@ -237,7 +237,67 @@ canvas{width:100%;display:block}
 #coachDrawer .cd-head b{font-size:13.5px}
 #coachDrawer .cd-head .x{margin-left:auto;cursor:pointer;color:var(--muted);font-size:16px;padding:0 4px}
 #coachDrawer .cd-body{flex:1;overflow-y:auto;padding:10px 12px}
-@media(max-width:900px){.side{display:none}.mkt{display:none}.topnav a{padding:4px 8px}#coachDrawer{top:auto}}
+/* ===== 手机底部导航 ===== */
+.mnav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:85;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:4px 2px calc(4px + env(safe-area-inset-bottom));justify-content:space-around}
+.mnav a{flex:1;text-align:center;text-decoration:none;color:var(--muted);font-size:10.5px;padding:4px 0 2px;border-radius:8px}
+.mnav a .mi{display:block;width:22px;height:22px;margin:0 auto 1px;border:1.7px solid currentColor;border-radius:6px;opacity:.85}
+.mnav a.on{color:var(--blue);font-weight:700}
+.mnav a.on .mi{border-color:var(--blue);background:var(--blue-bg)}
+
+@media(max-width:760px){
+  .top1{gap:8px;padding:0 10px}
+  .top1 .brand em{display:none}
+  .acct{padding:3px 6px;font-size:11px}
+  .top1 .right{gap:8px}
+  .bal{font-size:11px}
+  .top2{height:auto;min-height:42px;flex-wrap:wrap;padding:6px 10px;gap:6px;top:44px}
+  .room-tag{font-size:11.5px;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .clock{font-size:11px;padding:2px 8px}
+  .top2 .btn.gh{padding:4px 9px;font-size:11px}
+  .gbtn{display:none}
+  .mnav{display:flex}
+  .main{padding:10px 10px calc(74px + env(safe-area-inset-bottom))}
+  .crumb{font-size:11px;margin-bottom:8px}
+  .tabs{margin-bottom:10px}
+  .tabs a{padding:6px 12px;font-size:12.5px}
+  .stats{grid-template-columns:repeat(2,1fr);gap:7px}
+  .stat{padding:8px 11px;border-radius:9px}
+  .stat .v{font-size:16px}
+  .stat .l{font-size:10.5px}
+  table.qc{font-size:11px}
+  table.qc th{padding:7px 8px;font-size:10px}
+  table.qc td{padding:7px 8px}
+  .twrap{border-radius:10px}
+  .filter{gap:6px}
+  .fpill{padding:3px 10px;font-size:11px}
+  .fsearch input{width:90px;font-size:11px}
+  .scen-grid{grid-template-columns:1fr}
+  .scen{padding:8px 10px;font-size:11.5px}
+  .modal{padding:16px;border-radius:12px;margin:0 8px}
+  .modal h3{font-size:15px}
+  .opt{min-width:84px;font-size:11.5px}
+  #coachDrawer{width:100%;max-width:100%;top:auto;bottom:0;max-height:72vh;border-left:none;border-top:1px solid var(--border);border-radius:16px 16px 0 0}
+  #coachFab{right:12px;bottom:calc(70px + env(safe-area-inset-bottom));width:46px;height:46px}
+  #focusLabel{font-size:11px;top:-26px;max-width:78vw;overflow:hidden;text-overflow:ellipsis}
+  #focusRing{border-width:2.5px;border-radius:9px}
+  .ccard .why{font-size:11.5px;padding:6px 9px}
+  .ccard details .nbody{font-size:11.5px}
+  .events{max-height:130px}
+  .coach-page-note{font-size:11.5px;padding:8px 11px}
+  .page-s{font-size:11.5px}
+  .crowdbar .cl{width:86px;font-size:11px}
+  .crowdbar .cl b{font-size:11.5px}
+  .chart-card{padding:9px 10px}
+  .chart-card h4{font-size:11.5px}
+  .funnel .fs{min-width:80px;padding:7px 8px}
+  .funnel .fs .fv{font-size:14px}
+  .sumline{font-size:12px}
+  .grade{font-size:12.5px;padding:8px 11px}
+  #toasts{top:auto;bottom:calc(120px + env(safe-area-inset-bottom));right:10px;left:10px;align-items:flex-end}
+  .toast{font-size:11.5px;max-width:88vw}
+  .speed button{font-size:10.5px;padding:2px 7px}
+}
+@media(max-width:900px){.side{display:none}}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:13px}
 @media(max-width:900px){.side{display:none}.mkt{display:none}.topnav a{padding:4px 8px}}
 </style>
@@ -421,6 +481,15 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:13px}
 
 <!-- 教学聚焦环 -->
 <div id="focusRing" style="display:none"><div id="focusLabel"></div></div>
+
+<!-- 手机底部导航 -->
+<nav class="mnav">
+  <a data-page="home" onclick="switchPage('home')"><span class="mi"></span>首页</a>
+  <a data-page="plan" onclick="switchPage('plan')"><span class="mi"></span>计划</a>
+  <a data-page="screen" onclick="switchPage('screen')"><span class="mi"></span>大屏</a>
+  <a data-page="diag" onclick="switchPage('diag')"><span class="mi"></span>诊断</a>
+  <a onclick="openCoachDrawer()"><span class="mi" style="border-radius:50%"></span>教练</a>
+</nav>
 
 <!-- 新建计划 -->
 <div class="mask" id="newMask">
