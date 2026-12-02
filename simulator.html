@@ -198,6 +198,46 @@ canvas{width:100%;display:block}
 .ptable th{text-align:left;color:var(--muted);font-weight:600;padding:5px 6px;border-bottom:1px solid var(--border)}
 .ptable td{padding:5px 6px;border-bottom:1px dashed #f1f2f5;font-variant-numeric:tabular-nums}
 .grade{font-size:13.5px;background:var(--blue-bg);color:var(--blue);border-radius:8px;padding:10px 14px;font-weight:700;margin-top:12px;line-height:1.8}
+.coach-page-note{background:#f7f9ff;border:1px solid #dce6fb;border-radius:10px;padding:10px 14px;font-size:12.5px;color:var(--text2);line-height:1.9}
+.coach-page-note b{color:var(--blue)}
+.page-h{font-size:15px;font-weight:800;margin-bottom:4px}
+.page-s{font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.8}
+.ptab{width:100%;border-collapse:collapse;font-size:12px}
+.ptab th{background:#fafbfc;text-align:left;padding:8px 12px;font-size:11px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border)}
+.ptab td{padding:8px 12px;border-bottom:1px solid #f1f2f5;vertical-align:top}
+.diag-card{border:1px solid var(--border);border-radius:10px;padding:11px 14px;margin-bottom:9px;background:#fff}
+.diag-card.warn{border-color:#f3c9a8;background:#fffaf5}
+.diag-card.bad{border-color:#f3b3b5;background:#fff8f8}
+.diag-card.good{border-color:#bfe5d2;background:#f6fcf9}
+.diag-card b{font-size:13px}
+.diag-card .dd{font-size:12px;color:var(--text2);margin-top:3px;line-height:1.8}
+.diag-card .da{margin-top:7px}
+.crowdbar{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.crowdbar .cl{width:110px;font-size:12px;color:var(--text2);flex-shrink:0}
+.crowdbar .cl b{display:block;font-size:12.5px;color:var(--text)}
+.crowdbar .ct{flex:1;height:22px;background:#eef0f3;border-radius:99px;overflow:hidden}
+.crowdbar .cf{height:100%;border-radius:99px;transition:width .5s}
+.scen-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.scen{border:1.5px solid var(--border);border-radius:10px;padding:9px 12px;cursor:pointer;text-align:left;background:#fff;font-size:12px;color:var(--text2);font-family:inherit}
+.scen b{display:block;font-size:12.5px;color:var(--text);margin-bottom:2px}
+.scen.sel{border-color:var(--blue);background:var(--blue-bg)}
+.scen.sel b{color:var(--blue)}
+/* 教练悬浮抽屉 */
+/* 教学聚焦环 + 涟漪 */
+#focusRing{position:fixed;z-index:96;border:3px solid #3370ff;border-radius:12px;box-shadow:0 0 0 6px rgba(51,112,255,.15),0 0 24px rgba(51,112,255,.35);pointer-events:none;animation:focusPulse 1.6s ease-in-out infinite}
+@keyframes focusPulse{0%,100%{box-shadow:0 0 0 4px rgba(51,112,255,.18),0 0 20px rgba(51,112,255,.3)}50%{box-shadow:0 0 0 10px rgba(51,112,255,.08),0 0 34px rgba(51,112,255,.5)}}
+#focusLabel{position:absolute;left:50%;top:-34px;transform:translateX(-50%);background:#3370ff;color:#fff;font-size:12px;font-weight:700;padding:4px 13px;border-radius:99px;white-space:nowrap;box-shadow:0 6px 18px rgba(51,112,255,.4)}
+@keyframes qcRip{0%{width:14px;height:14px;opacity:1}100%{width:110px;height:110px;opacity:0}}
+#coachFab{position:fixed;right:18px;bottom:18px;z-index:88;width:52px;height:52px;border-radius:50%;border:none;cursor:pointer;background:linear-gradient(135deg,#3370ff,#5f8bff);color:#fff;font-size:12px;font-weight:800;box-shadow:0 10px 30px rgba(51,112,255,.45);display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.3}
+#coachFab .badge{position:absolute;top:-3px;right:-3px;background:var(--red);color:#fff;font-size:10px;border-radius:99px;min-width:17px;height:17px;display:none;align-items:center;justify-content:center;border:2px solid #fff}
+#coachDrawer{position:fixed;right:0;top:86px;bottom:0;width:352px;max-width:92vw;background:#fff;border-left:1px solid var(--border);box-shadow:-12px 0 40px rgba(0,0,0,.12);z-index:87;transform:translateX(105%);transition:transform .3s cubic-bezier(.32,.72,.24,1);display:flex;flex-direction:column}
+#coachDrawer.open{transform:translateX(0)}
+#coachDrawer .cd-head{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:9px;background:linear-gradient(90deg,#fff,#f7f9ff)}
+#coachDrawer .cd-head .ci{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#3370ff,#5f8bff);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+#coachDrawer .cd-head b{font-size:13.5px}
+#coachDrawer .cd-head .x{margin-left:auto;cursor:pointer;color:var(--muted);font-size:16px;padding:0 4px}
+#coachDrawer .cd-body{flex:1;overflow-y:auto;padding:10px 12px}
+@media(max-width:900px){.side{display:none}.mkt{display:none}.topnav a{padding:4px 8px}#coachDrawer{top:auto}}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:13px}
 @media(max-width:900px){.side{display:none}.mkt{display:none}.topnav a{padding:4px 8px}}
 </style>
@@ -208,7 +248,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:13px}
   <div class="brand"><i>千</i>巨量千川<em>仿真练习版</em></div>
   <div class="acct"><span class="c">当前账户</span><b>练习专用 · 女装清仓专场</b><span class="c">▾</span></div>
   <nav class="topnav">
-    <a class="on">首页</a><a>推广</a><a>数据中心</a><a>财务管理</a><a>工具中心</a><a>优化中心</a>
+    <a data-page="home" class="on" onclick="switchPage('home')">首页</a><a data-page="plan" onclick="switchPage('plan')">推广</a><a data-page="screen" onclick="switchPage('screen')">数据中心</a><a data-page="finance" onclick="switchPage('finance')">财务管理</a><a data-page="sv" onclick="switchPage('sv')">工具中心</a><a data-page="diag" onclick="switchPage('diag')">优化中心</a><a data-page="crowd" onclick="switchPage('crowd')">人群资产</a>
   </nav>
   <div class="right">
     <span class="bal">推广钱包 <b id="balance">¥20,000.00</b></span>
@@ -230,24 +270,36 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:13px}
 <div class="wrap">
   <aside class="side">
     <nav class="smenu">
+      <div class="grp">总览</div>
+      <a data-page="home" onclick="switchPage('home')">首页 · 数据概览</a>
       <div class="grp">推广</div>
-      <a class="on" data-tab="plan" onclick="switchTab('plan')">直播间计划</a>
-      <a data-tab="screen" onclick="switchTab('screen')">直播大屏</a>
-      <a onclick="no()">短视频计划</a>
+      <a data-page="plan" onclick="switchPage('plan')">直播间计划</a>
+      <a data-page="sv" onclick="switchPage('sv')">短视频计划 · 素材库</a>
+      <a data-page="screen" onclick="switchPage('screen')">直播大屏</a>
       <div class="grp">分析</div>
-      <a onclick="no()">计划诊断</a>
-      <a onclick="no()">素材分析</a>
+      <a data-page="diag" onclick="switchPage('diag')">计划诊断</a>
+      <a data-page="opt" onclick="switchPage('opt')">优化建议</a>
       <div class="grp">资产</div>
-      <a onclick="no()">人群资产</a>
-      <a onclick="no()">财务流水</a>
+      <a data-page="crowd" onclick="switchPage('crowd')">人群资产</a>
+      <a data-page="finance" onclick="switchPage('finance')">财务流水</a>
     </nav>
   </aside>
 
   <main class="main">
-    <div class="crumb">推广 / 直播间计划 / <b>计划列表</b></div>
-    <div class="tabs">
+    <div class="crumb" id="crumb">推广 / 直播间计划 / <b>计划列表</b></div>
+    <div class="tabs" id="mainTabs">
       <a class="on" data-tab="plan" onclick="switchTab('plan')">推广管理</a>
       <a data-tab="screen" onclick="switchTab('screen')">直播大屏</a>
+    </div>
+
+    <!-- ===== 首页 · 数据概览 ===== -->
+    <div id="page-home" style="display:none">
+      <div class="stats" id="homeStats"></div>
+      <div class="twrap" style="margin-bottom:12px">
+        <div style="padding:12px 14px;border-bottom:1px solid var(--border);font-weight:700">消耗 Top 计划</div>
+        <div class="scrollx"><table class="qc" style="min-width:600px"><thead><tr><th>计划</th><th>消耗</th><th>GMV</th><th>ROI</th></tr></thead><tbody id="homeTop"></tbody></table></div>
+      </div>
+      <div class="coach-page-note">首页用法：开播后先来这里看「整场赚不赚」（ROI 卡），再进「直播间计划」逐条处理异常；细看趋势去「直播大屏」，找问题去「计划诊断」。</div>
     </div>
 
     <!-- ===== 推广管理 ===== -->
@@ -261,19 +313,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:13px}
         <div class="stat"><div class="l">学习期计划</div><div class="v" id="sLearn" style="font-size:15px">—</div><div class="d">过学习期前少动</div></div>
       </div>
 
-      <!-- 教练面板 -->
-      <div class="coach open" id="coachPanel">
-        <div class="coach-head" onclick="toggleCoach()">
-          <div class="ci">教</div>
-          <div><b>盯盘教练</b> <span class="sub">实时盘面诊断 · 告诉你该做什么、为什么</span></div>
-          <span class="cnt" id="coachCnt" style="display:none">0</span>
-          <span class="chev">▾</span>
-        </div>
-        <div class="coach-body" id="coachBody">
-          <div class="ccard sev-info"><div class="ch"><span class="sev">教练</span><b>准备就绪</b></div>
-          <div class="cd">点「开始直播」后，我会持续盯盘：出现学习期、掉流速、起量、预算不足等情况时，在这里给出<b>操作建议 + 为什么这样做 + 新手注解</b>。</div></div>
-        </div>
-      </div>
+      <!-- 教练入口（面板本体在右下抽屉，随时点开） -->
+      <div class="coach-page-note" id="coachEntry" style="margin-bottom:12px">「盯盘教练」在屏幕右下角，盘面出情况会主动弹建议：做什么、为什么、新手注解。<b id="coachEntryHint">点右下角蓝色按钮打开教练。</b></div>
 
       <div class="tools">
         <button class="btn pri" id="btnStart" onclick="startGame()">开始直播</button>
@@ -317,10 +358,69 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:13px}
       <div class="chart-card"><h4>直播间在线人数</h4><canvas id="chart2" height="110"></canvas></div>
       <div class="chart-card"><h4>整场转化漏斗</h4><div class="funnel" id="funnel"></div></div>
     </div>
+
+    <!-- ===== 短视频计划 · 素材库 ===== -->
+    <div id="page-sv" style="display:none">
+      <div class="page-h">短视频计划 · 素材库</div>
+      <div class="page-s">本场直播投放用到的全部素材。素材是消耗品：点击率会随曝光量衰减（疲劳），投手要持续看哪个还能跑、哪个该换。</div>
+      <div class="twrap">
+        <table class="ptab"><thead><tr><th>素材</th><th>状态</th><th>累计曝光</th><th>累计点击</th><th>点击率</th><th>被几条计划使用</th><th>建议</th></tr></thead><tbody id="svBody"></tbody></table>
+      </div>
+      <div class="coach-page-note" style="margin-top:12px">用法：点「点击率」明显下滑的素材所在的计划，去「直播间计划」里新建一条换用未疲劳素材的计划；或点计划「复制」换素材提价跑。</div>
+    </div>
+
+    <!-- ===== 计划诊断 ===== -->
+    <div id="page-diag" style="display:none">
+      <div class="page-h">计划诊断</div>
+      <div class="page-s">系统逐条扫描所有计划，列出当前问题与处理建议。教练的实时建议也会同步到这里。诊断每分钟刷新。</div>
+      <div id="diagBody"></div>
+    </div>
+
+    <!-- ===== 优化建议 ===== -->
+    <div id="page-opt" style="display:none">
+      <div class="page-h">优化中心 · 建议归档</div>
+      <div class="page-s">整场教练给过的全部建议按时间归档，复盘时可逐条回看：当时的盘面、建议的动作、背后的道理。</div>
+      <div id="optBody"></div>
+    </div>
+
+    <!-- ===== 人群资产 ===== -->
+    <div id="page-crowd" style="display:none">
+      <div class="page-h">人群资产（A1~A5）</div>
+      <div class="page-s">投出去的每一分钱都在沉淀人群资产：看过你广告的人（A1/A2）→ 进过直播间的（A3）→ 买过/复购的（A4/A5）。这是跨场不清零的「家底」，下次投放系统会优先找相似的人。</div>
+      <div id="crowdBody" style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:12px"></div>
+      <div class="coach-page-note">用法：A3 越厚，下一场冷启动越快、成本越低。本场结束时把 A3/A4 数字记下来，这就是你今晚真正攒下的东西——不止是 GMV。</div>
+    </div>
+
+    <!-- ===== 财务流水 ===== -->
+    <div id="page-finance" style="display:none">
+      <div class="page-h">财务流水</div>
+      <div class="page-s">钱包余额与逐分钟消耗流水。二价计费：赢得的曝光按大盘竞价价格扣费，这里就是每一笔的账。</div>
+      <div class="stats" style="margin-bottom:12px">
+        <div class="stat hl"><div class="l">钱包余额</div><div class="v" id="finBal">¥20,000.00</div></div>
+        <div class="stat"><div class="l">本场已消耗</div><div class="v" id="finSpent">¥0</div></div>
+        <div class="stat"><div class="l">折算毛利</div><div class="v" id="finGross">¥0</div><div class="d">GMV × 32%</div></div>
+      </div>
+      <div class="twrap">
+        <table class="ptab"><thead><tr><th>时间</th><th>类型</th><th>金额</th><th>说明</th></tr></thead><tbody id="finBody"></tbody></table>
+      </div>
+    </div>
   </main>
 </div>
 
 <div id="toasts"></div>
+
+<!-- 教练悬浮球 + 抽屉 -->
+<button id="coachFab" onclick="openCoachDrawer()">教练<span class="badge" id="fabBadge">0</span></button>
+<div id="coachDrawer">
+  <div class="cd-head"><div class="ci">教</div><b>盯盘教练</b><span class="x" onclick="closeCoachDrawer()">×</span></div>
+  <div class="cd-body" id="coachBody">
+    <div class="ccard sev-info"><div class="ch"><span class="sev">教练</span><b>准备就绪</b></div>
+    <div class="cd">选择剧本并开始直播后，我会全程盯盘：告诉你<b>当前这一步该做什么、点哪里、为什么</b>，并可演示给你看。</div></div>
+  </div>
+</div>
+
+<!-- 教学聚焦环 -->
+<div id="focusRing" style="display:none"><div id="focusLabel"></div></div>
 
 <!-- 新建计划 -->
 <div class="mask" id="newMask">
@@ -380,17 +480,16 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:13px}
 
 <!-- 开场 -->
 <div class="mask show" id="introMask">
-  <div class="modal">
-    <h3>千川盯盘模拟器 · 高仿真版</h3>
-    <div class="hint" style="margin-top:4px">一场 19:00~23:00 的「冬季女装清仓专场」，引擎按真实交易逻辑运行，并配有<b>盯盘教练</b>全程指导：</div>
-    <div class="hint">
-      · <b>竞价拿量</b>：出价 × 预估点击率 × 预估转化率 = ECPM，与大盘竞价，高者多得曝光<br>
-      · <b>二价计费</b>：赢得的曝光按大盘价扣费，钱包实时扣减<br>
-      · <b>完整链路</b>：曝光→点击→进房→成交；素材会疲劳、计划会起量/衰退、晚间竞争变贵<br>
-      · <b>盯盘教练</b>：盘面出现情况时给出建议——做什么、为什么、新手注解，跟着练一轮就懂<br>
-      · 学习期乱调会回退；两 15 分钟内反复操作记「手痒」；下播出资金流水复盘
+  <div class="modal" style="max-width:580px">
+    <h3>选择本场行情剧本</h3>
+    <div class="m">每种剧本是不同的市场情况，教练会按剧本手把手教学：在<b>哪一步、点哪里、为什么</b>，并能看教练的点击演示轨迹。</div>
+    <div class="scen-grid" id="scenGrid"></div>
+    <div class="hint" style="margin-top:12px" id="scenDesc"></div>
+    <div class="optrow" style="margin-top:12px">
+      <div class="opt sel" id="tm-teach" onclick="pickTeach(true)">教学模式（推荐）<small>教练全程指引+点击演示</small></div>
+      <div class="opt" id="tm-free" onclick="pickTeach(false)">自由模式<small>自己盯盘，教练只提醒</small></div>
     </div>
-    <div class="row"><button class="btn pri" style="width:100%" onclick="startGame()">进入后台，开始直播</button></div>
+    <div class="row"><button class="btn pri" style="width:100%" id="btnEnter" onclick="startGame()">进入后台，开始直播</button></div>
   </div>
 </div>
 
@@ -418,7 +517,7 @@ function switchTab(t){
   $('tab-screen').style.display=t==='screen'?'':'none';
   if(t==='screen')drawCharts();
 }
-function toggleCoach(force){var c=$('coachPanel');if(force===true)c.classList.add('open');else c.classList.toggle('open');if(c.classList.contains('open')){$('coachCnt').style.display='none'}}
+
 var RNG=Math.random;
 
 /* ================= 常量 ================= */
@@ -443,6 +542,10 @@ var online=25, itchy=0, learnBreaks=0, pid=100;
 var mktArr=[26.0];
 var FILTER='all';
 var stats={spend:0,gmv:0,enters:0,orders:0};
+var SCEN='std', TEACH=true, SCEN_OBJ=null;
+var txs=[];               // 财务流水
+var coachHistory=[];      // 教练建议归档
+var unreadCoach=0;
 
 /* ================= 计划 ================= */
 function mkPlan(o){
@@ -473,19 +576,43 @@ function initPlans(){
   plans[6].on=false;
 }
 
-/* ================= 市场环境 ================= */
+/* ================= 市场环境（含剧本参数） ================= */
 function marketTick(){
   var trend=0;
   if(T>60&&T<210)trend=0.05; if(T>=210)trend=-0.09;
+  var base=0;
+  if(SCEN_OBJ){
+    if(SCEN_OBJ.id==='war'){base=6;trend+=0.05;if(RNG()<0.03)mkt+=2+RNG()*2}
+    if(SCEN_OBJ.id==='peak'&&T>90&&T<180){trend+=0.06}
+    if(SCEN_OBJ.id==='shrink'){base=2;if(T>120)trend+=0.03}
+  }
   mkt+=(RNG()-0.5)*0.7+trend;
   if(RNG()<0.012)mkt+=2.5+RNG()*2;   // 突发竞价峰值（大主播开播抢量）
-  mkt=Math.max(22,Math.min(44,mkt));
+  mkt=Math.max(22+base,Math.min(44+base,mkt));
   mktArr.push(mkt);
 }
 function supply(t){
   var bell=Math.exp(-Math.pow((t-140)/110,2));
   var wave=1+0.14*Math.sin(t/17)+0.08*Math.sin(t/7.3);   // 流量波动
-  return (34+52*bell)*wave;
+  var s=(34+52*bell)*wave;
+  if(SCEN_OBJ){
+    if(SCEN_OBJ.id==='peak'&&t>90&&t<180)s*=1.38;
+    if(SCEN_OBJ.id==='shrink'&&t>120)s*=Math.max(0.5,1-(t-120)/240);
+  }
+  return s;
+}
+/* 剧情事件调度（剧本驱动） */
+function scenarioEvents(){
+  if(!SCEN_OBJ)return;
+  if(SCEN_OBJ.id==='stall'&&T===75){
+    var p=plans[0];
+    p.estC*=0.5;  // 系统预估点击率骤降（真实原因：素材被同款挤压），ECPM 崩塌
+    ev('异常：主计划消耗突然停滞——掉流速了！','bad');
+  }
+  if(SCEN_OBJ.id==='darkhorse'&&T===50){
+    MATS[4].ctr*=1.7;MATS[4].cvrM*=1.25;
+    ev('「面料细节E」素材数据异常走强，点击率持续爬升','good');
+  }
 }
 
 /* ================= 交易引擎 ================= */
@@ -499,6 +626,7 @@ function planPhysics(p){
 function tick(){
   T++;
   marketTick();
+  scenarioEvents();
   var mSpend=0,mGmv=0,mEnters=0;
   plans.forEach(function(p){
     if(!p.on||p.dead)return;
@@ -543,11 +671,13 @@ function tick(){
   });
   balance-=mSpend;
   stats.spend+=mSpend;stats.gmv+=mGmv;stats.enters+=mEnters;
+  if(mSpend>0.5)txs.unshift({t:T,type:'广告消耗',amt:-mSpend,txt:'全场计划二价计费扣款（分钟汇总）'});
   var target=20+mEnters*0.8;
   online+=(target-online)*0.15+(RNG()-0.5)*3;
   if(T<20)online=online*0.85+26*0.15;
   hist.push({t:T,spend:mSpend,gmv:mGmv,online:Math.max(5,online)});
   coachTick();
+  lessonTick();
   render();
   if(T>=END_T)endGame();
 }
@@ -583,10 +713,11 @@ function coachCard(rule,sev,ttl,body,why,note){
   var body$=$('coachBody');
   var ph=document.createElement('div');ph.innerHTML=html;
   body$.insertBefore(ph.firstChild,body$.firstChild);
-  while(body$.children.length>14)body$.removeChild(body$.lastChild);
-  $('coachCnt').style.display='inline-block';
-  $('coachCnt').textContent=+$('coachCnt').textContent+1||1;
-  if(!$('coachPanel').classList.contains('open'))toast('教练有新建议：'+ttl,'warn');
+  while(body$.children.length>16)body$.removeChild(body$.lastChild);
+  coachHistory.unshift({t:ts,ttl:ttl,sev:sev});
+  unreadCoach++;
+  var fb=$('fabBadge');fb.style.display='flex';fb.textContent=unreadCoach;
+  if(!$('coachDrawer').classList.contains('open'))toast('教练有新建议：'+ttl,'warn');
 }
 function fireCoach(rule,arg){
   var R=COACH_RULES[rule];
@@ -843,6 +974,7 @@ function render(){
     '<div class="fs"><div class="fv">'+fmt(totO)+'</div><div class="fl">成交订单</div></div><div class="fa">→</div>'+
     '<div class="fs"><div class="fv">¥'+fmt(stats.gmv)+'</div><div class="fl">GMV</div></div>';
   applyTips();
+  renderPages(CURPAGE);
 }
 function ev(txt,cls){
   var m=(T+19*60),h=Math.floor(m/60),mm=m%60;
@@ -871,6 +1003,409 @@ function drawCharts(){
   drawLine($('chart1'),hist.map(function(h){return h.spend}),{color:'#3370ff',fill:'rgba(51,112,255,.08)'});
   drawLine($('chart1'),hist.map(function(h){return h.gmv/Math.max(0.01,h.spend)}),{color:'#e8632c',max:6},true);
   drawLine($('chart2'),hist.map(function(h){return h.online}),{color:'#0e9f6e',fill:'rgba(14,159,110,.08)'});
+}
+
+/* ================= 剧本定义 ================= */
+var SCENARIOS=[
+  {id:'std',   name:'标准场',       diff:'入门', desc:'正常的市场波动，完整走一遍流程：热身→巡检→调价→等反馈→复盘。最适合第一次玩。', teach:'教学重点：15分钟节奏、认识每个指标、第一次调价'},
+  {id:'peak',  name:'晚间高峰场',   diff:'入门', desc:'20:30 起平台流量大涨，机会与成本同时放大——高峰该给谁加预算、加多少。', teach:'教学重点：识别放量窗口，高ROI计划及时加预算'},
+  {id:'stall', name:'掉流速危机场', diff:'进阶', desc:'20:15 主计划突然掉流速（消耗停滞）。5 分钟内识别、按流程降价抢救。', teach:'教学重点：掉流速识别→降价→等反馈的完整抢救链'},
+  {id:'war',   name:'恶性竞争场',   diff:'进阶', desc:'同行大促整晚抬价抢量，大盘价格持续走高，全场 ROI 被压。', teach:'教学重点：竞争恶化时的取舍——关差计划保利润'},
+  {id:'dark',  name:'素材黑马场',   diff:'进阶', desc:'一条未测素材中途数据异常走强（黑马出现），要在窗口期吃到量。', teach:'教学重点：识别黑马素材，果断加预算吃窗口'},
+  {id:'shrink',name:'流量收紧场',   diff:'困难', desc:'21:00 后平台流量持续收紧，所有人抢变少的量，消耗越来越难。', teach:'教学重点：收缩战线——关停、收缩、保优'},
+  {id:'poor',  name:'预算告急场',   diff:'困难', desc:'钱包只有一万元，撑不满全场——每一分钱都要花在刀刃上。', teach:'教学重点：资源分配——钱永远留给ROI最高的计划'}
+];
+function initScenarioGrid(){
+  $('scenGrid').innerHTML=SCENARIOS.map(function(s,i){
+    return '<button class="scen'+(s.id===SCEN?' sel':'')+'" data-id="'+s.id+'" onclick="pickScen(\''+s.id+'\')"><b>'+String(i+1)+'. '+s.name+' <span style="font-weight:400;color:var(--muted);font-size:10.5px">['+s.diff+']</span></b>'+s.desc+'</button>';
+  }).join('');
+  $('scenDesc').innerHTML='<b>'+SCEN_NAME()+'：</b>'+SCEN_OBJ_BY().teach;
+}
+function SCEN_OBJ_BY(){return SCENARIOS.filter(function(s){return s.id===SCEN})[0]}
+function SCEN_NAME(){return SCEN_OBJ_BY().name}
+function pickScen(id){SCEN=id;initScenarioGrid()}
+function pickTeach(b){TEACH=b;$('tm-teach').classList.toggle('sel',b);$('tm-free').classList.toggle('sel',!b)}
+function toggleCoach(force){if(force===true)openCoachDrawer();else openCoachDrawer()}
+function openCoachDrawer(){$('coachDrawer').classList.add('open');unreadCoach=0;var fb=$('fabBadge');fb.style.display='none'}
+function closeCoachDrawer(){$('coachDrawer').classList.remove('open')}
+
+/* ================= 页面切换 ================= */
+var PAGES={home:'首页 · 数据概览',plan:'推广 / 直播间计划 / 计划列表',screen:'数据中心 / 直播大屏',sv:'工具中心 / 短视频计划 · 素材库',diag:'优化中心 / 计划诊断',opt:'优化中心 / 建议归档',crowd:'人群资产 / A1~A5',finance:'财务管理 / 财务流水'};
+var CURPAGE='plan';
+function switchPage(p){
+  CURPAGE=p;
+  ['home','plan','screen','sv','diag','opt','crowd','finance'].forEach(function(k){
+    var el=$('page-'+k)||$('tab-'+k);
+    if(el)el.style.display=(k===p)?'':'none';
+  });
+  $('mainTabs').style.display=(p==='plan'||p==='screen')?'flex':'none';
+  $('crumb').textContent=PAGES[p].split('/').pop().trim();
+  document.querySelectorAll('[data-page]').forEach(function(a){a.classList.toggle('on',a.dataset.page===p)});
+  document.querySelectorAll('[data-tab]').forEach(function(a){a.classList.toggle('on',a.dataset.tab===p)});
+  if(p==='screen')drawCharts();
+  renderPages(p);
+}
+function findWorstPlan(minSpend,notLearning){
+  var cand=plans.filter(function(p,i){return p.on&&p.spent>minSpend&&(!notLearning||!p.learning)&&p.gmv/p.spent<1.9});
+  cand.sort(function(a,b){return a.gmv/a.spent-b.gmv/b.spent});
+  return cand[0];
+}
+function planIndex(p){return plans.indexOf(p)}
+function rowBtn(p,btn){
+  var i=planIndex(p);var tr=$('tbody').children[i];if(!tr)return null;
+  var btns=tr.querySelectorAll('.act');
+  return btn==='bid'?btns[0]:btn==='bud'?btns[1]:btns[2];
+}
+
+/* ================= 教学引擎 ================= */
+var lesson={steps:[],i:0,auto:true,activeStep:null};
+var _focusSel=null,_focusEl=null;
+function focusOn(el,text){
+  _focusEl=el;
+  var ring=$('focusRing');
+  if(!el){ring.style.display='none';return}
+  ring.style.display='block';
+  $('focusLabel').textContent=text||'';
+  repositionFocus();
+}
+function repositionFocus(){
+  var ring=$('focusRing');
+  if(!_focusEl||ring.style.display==='none')return;
+  if(!document.contains(_focusEl)){ring.style.display='none';return}
+  var r=_focusEl.getBoundingClientRect();
+  ring.style.left=(r.left-5)+'px';ring.style.top=(r.top-5)+'px';
+  ring.style.width=(r.width+10)+'px';ring.style.height=(r.height+10)+'px';
+}
+window.addEventListener('resize',repositionFocus);
+window.addEventListener('scroll',repositionFocus,true);
+function clearFocus(){_focusEl=null;$('focusRing').style.display='none'}
+function ripple(el){
+  if(!el)return;
+  var r=el.getBoundingClientRect();
+  var d=document.createElement('div');
+  d.style.cssText='position:fixed;left:'+(r.left+r.width/2)+'px;top:'+(r.top+r.height/2)+'px;width:14px;height:14px;border-radius:50%;border:3px solid #3370ff;background:rgba(51,112,255,.25);z-index:99;pointer-events:none;transform:translate(-50%,-50%);animation:qcRip .7s ease-out forwards';
+  document.body.appendChild(d);
+  setTimeout(function(){d.remove()},750);
+}
+function stepCard(s){
+  var n=lesson.i+1,total=lesson.steps.length;
+  var tipTxt=typeof s.tip==='function'?s.tip():(s.tip||'');
+  var html='<div class="ccard sev-info" style="border-color:#3370ff;background:#f5f8ff">'
+    +'<div class="ch"><span class="sev" style="background:var(--blue-bg);color:var(--blue)">教学 '+n+'/'+total+'</span><b>'+(s.label||'当前步骤')+'</b><span class="ct"></span></div>'
+    +'<div class="cd">'+tipTxt+'</div>'
+    +(s.why?'<div class="why">'+s.why+'</div>':'')
+    +(s.note?'<details><summary><span class="ntag">新手注解</span>'+s.note.q+'<span style="margin-left:auto">▾</span></summary><div class="nbody">'+s.note.a+'</div></details>':'')
+    +'<div style="display:flex;gap:8px;margin-top:9px">'
+    +(s.demo?'<button class="btn pri" style="font-size:12px;padding:5px 12px" onclick="demoStep(lesson.steps['+lesson.i+'])">看教练演示这一步</button>':'')
+    +'<button class="btn gh" style="font-size:12px;padding:5px 12px" onclick="skipStep()">知道了，下一步</button>'
+    +'</div></div>';
+  var body$=$('coachBody');
+  var ph=document.createElement('div');ph.innerHTML=html;
+  body$.insertBefore(ph.firstChild,body$.firstChild);
+  while(body$.children.length>16)body$.removeChild(body$.lastChild);
+  openCoachDrawer();
+}
+function demoStep(s){
+  if(!s||s._done)return;
+  if(s.page)switchPage(s.page);
+  var el=s.focus?s.focus():null;
+  if(el){focusOn(el,s.focusLabel);setTimeout(function(){ripple(el)},350)}
+  setTimeout(function(){
+    if(s.demo)s.demo(s);
+    if(!s.check)finishStep(s);
+  },1000);
+}
+function skipStep(){var s=lesson.steps[lesson.i];if(s)finishStep(s)}
+function finishStep(s){
+  if(s&&s._timer){clearTimeout(s._timer)}
+  if(s)s._done=true;
+  clearFocus();
+  lesson.i++;
+}
+function initLesson(){
+  lesson={steps:buildSteps(),i:0,auto:TEACH};
+}
+function lessonTick(){
+  repositionFocus();
+  if(!TEACH)return;
+  var s=lesson.steps[lesson.i];
+  if(!s||s._done){return}
+  if(!s._on){
+    if(s.when()){s._on=true;stepCard(s);if(s.page)switchPage(s.page);if(s.focus)focusOn(s.focus(),s.focusLabel);
+      if(s.autodemo!==false&&s.demo){s._timer=setTimeout(function(){demoStep(s)},2400)}
+    }
+    return;
+  }
+  if(s.check&&s.check(s)){finishStep(s)}
+}
+/* 教学步骤按剧本生成 */
+function buildSteps(){
+  var S=[];
+  function th(){return T}
+  // 通用第1-3步（所有剧本）
+  S.push({when:function(){return T>=1},page:'plan',label:'认识计划列表',focusLabel:'这里就是你的计划列表',
+    focus:function(){var tb=$('tbody');return tb&&tb.children[0]},
+    tip:'这是本场全部投放计划，每行一条。<b>先认识三个最重要的列</b>：状态（异常先出现在这）、消耗（花了多少钱）、ROI（绿=赚，红=亏）。',
+    why:'盯盘的本质就是反复回答三个问题：量够不够（消耗）、赚不赚（ROI）、有没有异常（状态）。其他列都是为这三个问题服务的。',
+    note:{q:'一条计划是什么？',a:'一条计划=一个"派活的指令"：系统按它的出价和素材，去帮你找人进直播间。通常一场直播同时跑 5~10 条，谁表现好就给谁资源。'}});
+  S.push({when:function(){return T>=4},page:'plan',label:'认识「状态」列',focusLabel:'状态列：学习期/稳定/预警都在这',
+    focus:function(){var ths=document.querySelectorAll('#tab-plan table.qc th');return ths[2]},
+    tip:'「状态」列是巡检第一站：<b>学习期</b>=系统还在摸索（别动它）；<b>稳定投放</b>=正常跑量；<b>竞争力不足</b>=抢不到量的预警；<b>起量中</b>=消耗放大窗口。',
+    why:'90%的问题会先在状态列冒头。养成习惯：每轮巡检先扫一遍状态列，再去逐条看数字。',
+    note:{q:'学习期为什么别动？',a:'系统在"实习"：试投、看谁下单、校准人群。你这时候调价，等于实习生刚上手就被换岗，白学了。'}});
+  S.push({when:function(){return T>=8},page:'plan',label:'认识「ROI」列',focusLabel:'ROI列：绿=赚钱，红=亏损',
+    focus:function(){var ths=document.querySelectorAll('#tab-plan table.qc th');return ths[14]},
+    tip:'ROI = 成交金额 ÷ 消耗，本店<b>盈亏线 2.00</b>：≥2 绿色赚钱，<2 红色亏损。客单价 ¥129，意味着单笔成交成本不能超过 ¥64。',
+    why:'ROI 是投手的生命线。所有操作（调价/加预算/关停）最终都是为了把整场 ROI 守在盈亏线之上。',
+    note:{q:'为什么盈亏线是2.0？',a:'卖 129 元的货，毛利大约 41 元（32%）。广告费花 64 元成交一单，毛利刚好覆盖——所以单均成本高于 64 元就是亏，换算成 ROI 就是低于 2.0。'}});
+  // 剧本差异化步骤
+  if(SCEN==='std'){
+    S.push({when:function(){return T>=22},page:'plan',label:'热身结束，第一轮巡检',focusLabel:'扫一遍：有没有红色ROI？',
+      focus:function(){var ths=document.querySelectorAll('#tab-plan table.qc th');return ths[14]},
+      tip:'热身期结束。现在做第一轮巡检：从上往下扫 ROI 列——<b>绿色的放过，红色的记下来</b>。这一轮只记不动，15 分钟后再动手。',
+      why:'巡检和操作要分开：先完整看清盘面再动手，避免"头痛医头"。而且距上次调整要留 15 分钟，正好用来巡检。',
+      note:{q:'为什么只记不动？',a:'因为你刚看完整个盘面，信息还不完整。先记下来，看完所有计划再统一决定——先动哪条、动多少，这就是"排优先级"。'}});
+    S.push({when:function(){return T>=32},page:'plan',label:'第一次调价：处理亏损计划',focusLabel:'点这行的「调价」按钮',
+      focus:function(){var w=findWorstPlan(150,true);return w?rowBtn(w,'bid'):null},
+      tip:function(){var w=findWorstPlan(150,true);return w?('「'+w.name+'」ROI 只有 '+fmt2(w.gmv/w.spent)+'，是当前最拖后腿的。点它这一行的<b>「调价」</b>按钮——我们要把出价降 5% 左右。'):'当前没有明显亏损的计划，这一步先跳过。'},
+      demo:function(s){var w=findWorstPlan(150,true);if(w)openBid(planIndex(w))},
+      check:function(){var w=null;return $('bidMask').classList.contains('show')||!findWorstPlan(150,true)},
+      why:'亏损计划的第一反应不是关停，是降价：降 5% 让系统找更便宜的人。如果降完 15 分钟还是亏，才考虑关停。',
+      note:{q:'降价会掉量吗？',a:'会，出价低了抢的量就少。但我们要的是"少花钱买对的人"，不是"多花钱买贵的人"。亏钱的量，越快停掉越好。'}});
+    S.push({when:function(){return $('bidMask').classList.contains('show')},label:'在弹窗里填新出价',focusLabel:'在输入框填入降 5% 后的出价',
+      focus:function(){return $('bidInput')},
+      tip:'弹窗已打开。<b>在输入框填一个降 5% 左右的新出价</b>（比如当前 58 就填 55），然后准备点「确认」。注意弹窗里的提示：你的 ECPM 和大盘的对比。',
+      demo:function(s){var p=cur;$('bidInput').value=(Math.round(p.bid*0.95*100)/100).toFixed(2)},
+      check:function(){return parseFloat($('bidInput').value)<cur.bid*0.99||false},
+      why:'一次降 5% 是安全幅度：单次调整不超过 10%，既能让系统感知到变化，又不会让流量断崖。',
+      note:{q:'为什么不一次降到位？',a:'降太狠系统会认为你不想投了，直接断流；而且反馈有延迟，一次降太多想回调都来不及。小步慢调是铁律。'}});
+    S.push({when:function(){return parseFloat($('bidInput').value)>0&&$('bidInput').value<cur.bid*0.99},label:'点「确认」完成调价',focusLabel:'点「确认」，调价生效',
+      focus:function(){var btns=document.querySelectorAll('#bidMask .btn');return btns[btns.length-1]},
+      tip:'新出价已填好。点<b>「确认」</b>。调价后约 2 分钟生效，完整反馈要 <b>10~15 分钟</b>——这段时间忍住别动第二次。',
+      demo:function(s){applyBid()},
+      check:function(){return !$('bidMask').classList.contains('show')},
+      why:'调价不是即时生效的：系统要重新分配流量、积累数据、纠偏，整个链路 10~15 分钟才在报表反映完。没等反馈就动第二次，等于白调。',
+      note:{q:'「手痒」会怎样？',a:'15分钟内连续调价，系统反复重启探索，消耗忽高忽低，计划可能直接跑废。真实盘面里，新手亏钱一半亏在手痒上。'}});
+    S.push({when:function(){return T>=50},page:'plan',label:'等反馈：去看事件流',focusLabel:'你的每次操作都记录在这',
+      focus:function(){return $('evList')},
+      tip:'刚才的调价已记录在系统事件流里。现在就是<b>等</b>：让子弹飞 15 分钟，下一轮巡检（约 45 分钟时）再看那条计划的 ROI 有没有变绿。',
+      why:'事件流是你的"操作日志"：复盘时对着它回放每个决策。等反馈期间看这里，能确认操作都生效了。',
+      note:{q:'等多久算够？',a:'至少 15 分钟，稳妥 30 分钟。判断标准：数据的"方向"稳定了（比如 ROI 连续 3 次读数都在涨），而不是看一眼就下结论。'}});
+  }
+  if(SCEN==='peak'){
+    S.push({when:function(){return T>=90},page:'screen',label:'高峰来了！切到直播大屏',focusLabel:'大盘流量上涨，机会窗口',
+      focus:function(){return $('bMkt')},
+      tip:'20:30 平台流量高峰来了：大盘供给变大、竞价变贵。<b>这是全场最重要的放量窗口</b>——现在要找出 ROI 最高的计划，给它加预算。',
+      why:'高峰期流量便宜又精准，高 ROI 计划此时加预算的每一块钱都更值钱。错过这个窗口，同样的预算 23:00 买不到这个量。',
+      note:{q:'高峰为什么流量便宜？',a:'看的人多（供给大），虽然竞价也贵，但"能成交的人"也在变多——对高 ROI 计划来说，单位成交成本实际是下降的。'}});
+    S.push({when:function(){return T>=95},page:'plan',label:'给最佳计划加预算',focusLabel:'点最佳计划的「预算」按钮',
+      focus:function(){var b=bestPlan();return b?rowBtn(b,'bud'):null},
+      tip:(function(){var b=bestPlan();return b?('「'+b.name+'」当前 ROI '+fmt2(b.gmv/b.spent)+'，是全场最佳。点它的<b>「预算」</b>，准备上调 30%~50%。'):'稍后有机会再加预算。'})(),
+      demo:function(s){var b=bestPlan();if(b)openBud(planIndex(b))},
+      check:function(){return $('budMask').classList.contains('show')},
+      why:'加预算是投放里少数"闭眼做也对"的操作——前提是 ROI 确实高。预算不够会限制系统放量，等于把送上门的流量拒掉。',
+      note:{q:'加多少合适？',a:'一次加 20%~50%。加太多系统会激进探索，ROI 反而抖；加太少要反复加，打扰学习。'}});
+    S.push({when:function(){return $('budMask').classList.contains('show')},label:'填新预算并确认',focusLabel:'上调 30%~50% 后点「确认」',
+      focus:function(){return $('budInput')},
+      tip:'在输入框把预算上调 30%~50%（比如 2000 填 2800），然后点「确认」。',
+      demo:function(s){var p=cur;$('budInput').value=Math.round(p.budget*1.4);applyBud()},
+      check:function(){return !$('budMask').classList.contains('show')},
+      why:'40% 的加幅能在下个高峰段（21:30~22:30）持续供血，又留有余地——预算就是你的安全带。',
+      note:{q:'预算和出价的区别？',a:'出价是"每单肯花多少钱"（决定买人的价格），预算是"这条计划今天最多花多少"（决定总弹药量）。先出价对，再预算足。'}});
+  }
+  if(SCEN==='stall'){
+    S.push({when:function(){return T>=76},page:'plan',label:'掉流速了！先识别',focusLabel:'这行：消耗停滞=掉流速',
+      focus:function(){var p=plans[0];var tr=$('tbody').children[planIndex(p)];return tr},
+      tip:'<b>主计划掉流速了</b>：消耗几乎停滞（ECPM 被同行压过，曝光抢不到）。识别特征：状态列出现预警、消耗不动、在线人数下滑。<b>5 分钟内要动手。</b>',
+      why:'掉流速是竞价失败的物理结果：别人的综合分超过你，你的曝光份额被拿走。拖得越久，系统对你的计划评分越低，越难救回来。',
+      note:{q:'和「计划衰退」的区别？',a:'衰退是慢性的（素材看腻了），掉流速是急性的（被抢了）。急症用猛药：马上降价抢回份额；慢性病才换素材、换计划。'}});
+    S.push({when:function(){return T>=77},page:'plan',label:'抢救第一步：降价抢份额',focusLabel:'点「调价」，我们要降价',
+      focus:function(){return rowBtn(plans[0],'bid')},
+      tip:'点主计划的<b>「调价」</b>。注意：掉流速时是<b>降</b>目标出价——因为此时是"预估点击率"塌了，降价让综合分快速回血，重新抢到曝光。',
+      demo:function(s){openBid(0)},
+      check:function(){return $('bidMask').classList.contains('show')},
+      why:'ECPM=出价×点击率×转化率。点击率塌了，只有动出价这一项能快速把乘积拉回来。降 5%~8% 通常就够重新入场。',
+      note:{q:'为什么降价反而能救？',a:'千川的目标ROI出价：你出的"目标ROI"越低，系统敢买的流量越多、越快。掉流速时把目标 ROI 降一档，等于告诉系统"便宜点也买"，流量马上回来。'}});
+    S.push({when:function(){return $('bidMask').classList.contains('show')},label:'填降价后的出价并确认',focusLabel:'降 5%~8% 后点「确认」',
+      focus:function(){return $('bidInput')},
+      tip:'把出价下调 5%~8%（比如 3.0 填 2.8），点「确认」。然后<b>耐心等 10~15 分钟</b>，消耗会逐步回来。',
+      demo:function(s){var p=cur;$('bidInput').value=(Math.round(p.bid*0.94*100)/100).toFixed(2);applyBid()},
+      check:function(){return !$('bidMask').classList.contains('show')},
+      why:'降价后系统重新竞价、爬坡恢复需要时间。马上二次操作只会把节奏搅乱——一次到位，然后等。',
+      note:{q:'抢救的标准动作是？',a:'① 识别（消耗停滞）→ ② 降价 5~8% → ③ 等 15 分钟 → ④ 恢复了就稳住，没恢复再降或复制提价。就这四步，别加戏。'}});
+    S.push({when:function(){return T>=95},page:'plan',label:'验证：消耗回来了吗',focusLabel:'看这行的消耗是否恢复爬升',
+      focus:function(){var tr=$('tbody').children[0];return tr},
+      tip:'降价已过 15 分钟：看主计划消耗是否恢复爬升。恢复了——稳住别再动；还停滞——再降一档，或用「复制」提价 10% 跑一条新的。',
+      why:'验证是抢救的收尾：确认有效就锁定动作，无效才升级手段。最忌讳的是"不知道有没有效就再动一次"。',
+      note:{q:'救不回来怎么办？',a:'果断放弃。复制一条新计划（继承人群数据）提价跑，比在死计划上反复折腾划算。投手要拿得起放得下。'}});
+  }
+  if(SCEN==='war'){
+    S.push({when:function(){return T>=30},page:'plan',label:'竞争恶化：先认清形势',focusLabel:'大盘价格，整晚在涨',
+      focus:function(){return $('mktEcpm')},
+      tip:'同行大促整晚抬价：<b>大盘竞价持续走高</b>，你的 ECPM 相对变弱，全场消耗会慢慢萎缩、ROI 被压。这种行情，拼价格是拼不过的。',
+      why:'大盘价是所有广告主一起竞价的结果。别人战略性亏本抢量时，你跟价等于陪亏；正确姿势是收缩战线，让对手去买贵的流量。',
+      note:{q:'什么是大盘价？',a:'今晚流量市场的"物价"。你的每条计划的 ECPM 都在和它比高低，它涨你不动，你就相对变弱。'}});
+    S.push({when:function(){return T>=45},page:'plan',label:'关停拖后腿的计划',focusLabel:'点开关，关掉亏损计划',
+      focus:function(){var w=findWorstPlan(200,true);if(!w)return null;var tr=$('tbody').children[planIndex(w)];return tr?tr.querySelector('.sw'):null},
+      tip:function(){var w=findWorstPlan(200,true);return w?('「'+w.name+'」ROI '+fmt2(w.gmv/w.spent)+'，在恶性竞争里它是纯放血。点它的<b>开关</b>直接关停，把钱省下来。'):'当前没有要关的，跳过。'},
+      demo:function(s){var w=findWorstPlan(200,true);if(w)toggle(planIndex(w))},
+      check:function(){var w=findWorstPlan(200,true);return !w||!w.on},
+      why:'竞争恶化时预算效率全面下降，此时每条计划的"存在成本"都变高。亏损计划不仅自己亏，还挤占好计划的预算和心理带宽。',
+      note:{q:'关停和暂停的区别？',a:'这里按的是"暂停"：学习进度还在，行情好转可以再开。真关停（下播后剔除）是复盘时才做的决定。'}});
+    S.push({when:function(){return T>=60},page:'plan',label:'好计划降价保利',focusLabel:'给还活着的计划微降出价',
+      focus:function(){var b=bestPlan();return b?rowBtn(b,'bid'):null},
+      tip:'剩下的计划做<b>防守</b>：把最佳计划的出价微降 5%——买不起的贵流量不要，只买便宜的精准量，把 ROI 守住。',
+      demo:function(s){var b=bestPlan();if(b){openBid(planIndex(b));setTimeout(function(){$('bidInput').value=(Math.round(b.bid*0.95*100)/100).toFixed(2);applyBid()},600)}},
+      why:'恶性竞争期"量是毒药"：跟价买来的量全是高位接盘。降价缩量保 ROI，等对手烧完预算，后半夜流量又会便宜回来。',
+      note:{q:'这不就输了吗？',a:'恰恰相反。对手在亏本抢量，你在保本运营——等他们预算烧完退出，市场回落，你的计划模型还在、人群资产还在，下一场就是你的收割期。'}});
+  }
+  if(SCEN==='dark'){
+    S.push({when:function(){return T>=52},page:'plan',label:'黑马出现了！',focusLabel:'这条计划数据异常走强',
+      focus:function(){var tr=$('tbody').children[planIndex(plans[4])];return tr},
+      tip:'「引流·新款大衣」用的素材 E 数据<b>异常走强</b>——点击率持续爬升，这就是"素材黑马"：系统突然发现这素材特别吸引会买的人。',
+      why:'黑马素材是投放里最值钱的意外：同样的出价能抢到更多曝光（点击率高= ECPM 高）。窗口期往往只有 20~40 分钟，识别要快。',
+      note:{q:'黑马是怎么产生的？',a:'某种素材风格恰好戳中了当下人群的审美/需求，点击率和转化率同时走高。没人能预测，只能靠盯盘第一时间发现。'}});
+    S.push({when:function(){return T>=56},page:'plan',label:'果断加预算吃窗口',focusLabel:'点「预算」马上加',
+      focus:function(){return rowBtn(plans[4],'bud')},
+      tip:'趁黑马还在跑，点它的<b>「预算」</b>，上调 40%~50%——让它趁热多吃量。这是全场期望值最高的操作。',
+      demo:function(s){openBud(planIndex(plans[4]))},
+      check:function(){return $('budMask').classList.contains('show')},
+      why:'黑马窗口期内，加的每一块钱预算效率都高于平时。预算太小会限制系统放量，等于亲手把黑马按住。',
+      note:{q:'会不会加太猛把它压垮？',a:'黑马计划本身数据健康（点击率转化率双高），加预算只是给它"放开跑"的空间。真正的风险是不加：窗口过去，素材疲劳，就再也吃不到这个价了。'}});
+    S.push({when:function(){return $('budMask').classList.contains('show')},label:'填新预算并确认',focusLabel:'上调 40%~50% 点「确认」',
+      focus:function(){return $('budInput')},
+      tip:'把预算上调 40%~50%，点「确认」。然后观察 15 分钟：ROI 保持 2 以上，就再考虑二次加预算。',
+      demo:function(s){var p=cur;$('budInput').value=Math.round(p.budget*1.5);applyBud()},
+      check:function(){return !$('budMask').classList.contains('show')},
+      why:'二次加预算的判断标准是 ROI 稳定，而不是"感觉还能跑"。黑马也会昙花一现，每次加码都要有数据支撑。'});
+  }
+  if(SCEN==='shrink'){
+    S.push({when:function(){return T>=125},page:'plan',label:'流量开始收紧',focusLabel:'供给在缩，大盘在涨',
+      focus:function(){return $('mktEcpm')},
+      tip:'21:00 后平台流量持续收紧：<b>量在变少、价在变贵</b>。接下来所有计划的消耗都会越来越难看——这不是你的问题，是行情。',
+      why:'流量收紧时，曝光份额向出价最高的头部集中。中小计划会陆续断供。此时拼的不是抢量，是及时收缩、把弹药集中到还打得动的计划上。',
+      note:{q:'收紧行情什么感觉？',a:'昨晚 100 元能买 3000 曝光，今晚只买得到 1800，而且越晚越贵。所有投手都在抢变少的一锅饭。'}});
+    S.push({when:function(){return T>=130},page:'plan',label:'关停跑不动的计划',focusLabel:'关掉竞争力不足的计划',
+      focus:function(){var lows=plans.filter(function(p){return p.on&&p.lowT>=5});if(!lows.length)return null;var tr=$('tbody').children[planIndex(lows[0])];return tr?tr.querySelector('.sw'):null},
+      tip:'找出状态「竞争力不足」的计划，<b>点开关关掉</b>：它们在收紧行情里抢不到量，还占着系统的探索资源。',
+      demo:function(s){var lows=plans.filter(function(p){return p.on&&p.lowT>=5});if(lows.length)toggle(planIndex(lows[0]))},
+      check:function(){return !plans.some(function(p){return p.on&&p.lowT>=5})},
+      why:'收紧行情里"广撒网"是最差策略：每条计划都吃不饱、都过不了学习期。集中火力保 2~3 条主力，才是活法。',
+      note:{q:'关了会可惜吗？',a:'不可惜。抢不到量的计划留着只是心理安慰。等行情回暖，用「复制」功能重建一条，人群数据还在。'}});
+    S.push({when:function(){return T>=160},page:'plan',label:'主力计划收缩防守',focusLabel:'给主力微降出价',
+      focus:function(){var b=bestPlan();return b?rowBtn(b,'bid'):null},
+      tip:'给 ROI 最高的主力计划<b>降价 5%</b>做防守：只买便宜精准的量，把利润率守到下播。',
+      demo:function(s){var b=bestPlan();if(b){openBid(planIndex(b));setTimeout(function(){$('bidInput').value=(Math.round(b.bid*0.95*100)/100).toFixed(2);applyBid()},600)}},
+      why:'收紧末期流量质量也在下降（看的人少了），高价买的量转化率低。降价防守=放弃幻想，锁定已到手的利润。',
+      note:{q:'收官阶段的目标是什么？',a:'不再是放量，是"别把赚到的吐回去"。职业投手下播前一小时就开始做减法。'}});
+  }
+  if(SCEN==='poor'){
+    S.push({when:function(){return T>=2},page:'plan',label:'预算有限：先认清现实',focusLabel:'钱包只有一半，撑不满全场',
+      focus:function(){return $('balance')},
+      tip:'本场钱包只有 <b>¥10,000</b>（正常的一半）。全开计划只够烧 2 小时。<b>策略：前 40 分钟只开主力测盘，确认谁最能打，再把钱集中给它。</b>',
+      why:'钱不够时最忌"雨露均沾"：每条都给一点，每条都过不了学习期。正确做法是快速淘汰赛——用小钱测出最能打的，然后集中弹药。',
+      note:{q:'学习期要花多少钱？',a:'一条计划过学习期通常要消耗预算的 20%~30%。钱少时同时养 5 条在学习期，光学费就交不起。'}});
+    S.push({when:function(){return T>=40},page:'plan',label:'第一轮淘汰：关亏损计划',focusLabel:'关掉 ROI 最低的计划',
+      focus:function(){var w=findWorstPlan(120,true);if(!w)return null;var tr=$('tbody').children[planIndex(w)];return tr?tr.querySelector('.sw'):null},
+      tip:function(){var w=findWorstPlan(120,true);return w?('40 分钟数据出来了：「'+w.name+'」ROI '+fmt2(w.gmv/w.spent)+' 垫底。<b>点开关关掉它</b>，它每多跑一分钟都在偷别人的弹药。'):'暂无明显亏损计划。'},
+      demo:function(s){var w=findWorstPlan(120,true);if(w)toggle(planIndex(w))},
+      check:function(){var w=findWorstPlan(120,true);return !w||!w.on},
+      why:'预算告急时，关停决策要比平时更果断：数据不撒谎，ROI 垫底+学习无进展的计划，没有"再看看"的价值。',
+      note:{q:'什么时候该关？',a:'给一条计划的"审判预算"是它日预算的 20%：花掉两成还没起色（ROI<1.5 且消耗爬不动），就关。钱多可以宽容，钱少必须冷酷。'}});
+    S.push({when:function(){return T>=90},page:'plan',label:'集中火力：钱给最能打的',focusLabel:'给最佳计划加预算',
+      focus:function(){var b=bestPlan();return b?rowBtn(b,'bud'):null},
+      tip:'淘汰完毕。<b>把省下的钱集中给 ROI 最高的计划</b>：点它的「预算」，把预算翻倍——让赚钱的机器全速运转。',
+      demo:function(s){var b=bestPlan();if(b)openBud(planIndex(b))},
+      check:function(){return $('budMask').classList.contains('show')},
+      why:'这是"帕累托打法"：通常 20% 的计划贡献 80% 的 GMV。资源不足时，把钱从 80% 挪到 20% 头上，整体 ROI 反而上升。',
+      note:{q:'不怕把好计划压垮吗？',a:'给"已验证赚钱"的计划加钱风险最小——它的模型和学习期都是现成的。真正危险的是把钱撒给没验证过的新计划。'}});
+    S.push({when:function(){return $('budMask').classList.contains('show')},label:'填翻倍后的预算并确认',focusLabel:'预算翻倍，点「确认」',
+      focus:function(){return $('budInput')},
+      tip:'把预算直接翻倍（×2），点「确认」。',
+      demo:function(s){var p=cur;$('budInput').value=p.budget*2;applyBud()},
+      check:function(){return !$('budMask').classList.contains('show')},
+      why:'集中弹药要一次到位：小步加预算在钱少的局面下没有意义——每次 20% 的加幅，几个回合下来窗口期就过了。'});
+  }
+  // 通用收尾
+  S.push({when:function(){return T>=225},page:'plan',label:'收尾：准备下播复盘',focusLabel:'最后一步：下播复盘',
+    focus:function(){return $('btnEnd')},
+    tip:'临近下播：<b>跑不动的计划关掉省预算，高 ROI 的保持到下播</b>。然后点「下播复盘」，系统会结算整场资金流水并给你的操作打分。',
+    why:'复盘是投手成长最快的一环：每场对照"事件流+复盘表"回放自己的决策，三次以后手感完全不同。',
+    note:{q:'复盘看什么？',a:'三样：① 净盈亏（毛利−消耗）——赚了还是亏了；② 最佳/最差计划——什么值得复制、什么要剔除；③ 手痒次数——纪律有没有守住。'}});
+  return S;
+}
+function bestPlan(){
+  var cand=plans.filter(function(p){return p.on&&p.spent>100&&p.gmv/p.spent>1.8});
+  if(!cand.length)cand=plans.filter(function(p){return p.on&&p.spent>100});
+  cand.sort(function(a,b){return b.gmv/b.spent-a.gmv/a.spent});
+  return cand[0];
+}
+
+/* ================= 全页面渲染 ================= */
+function renderPages(p){
+  p=p||'home';
+  if(p==='home'){
+    var roi=stats.spend>1?stats.gmv/stats.spend:0;
+    $('homeStats').innerHTML=
+      '<div class="stat hl"><div class="l">整体 ROI</div><div class="v">'+(stats.spend>10?fmt2(roi):'—')+'</div><div class="d">盈亏线 2.00</div></div>'+
+      '<div class="stat"><div class="l">总消耗</div><div class="v">¥'+fmt(stats.spend)+'</div></div>'+
+      '<div class="stat"><div class="l">总 GMV</div><div class="v">¥'+fmt(stats.gmv)+'</div></div>'+
+      '<div class="stat"><div class="l">成交订单</div><div class="v">'+fmt(plans.reduce(function(s,x){return s+x.orders},0))+'</div></div>'+
+      '<div class="stat"><div class="l">直播进度</div><div class="v">'+fmt(T)+'<small> / 240 分钟</small></div></div>'+
+      '<div class="stat"><div class="l">当前剧本</div><div class="v" style="font-size:14px">'+SCEN_NAME()+'</div><div class="d">'+(TEACH?'教学模式':'自由模式')+'</div></div>';
+    var top=plans.slice().sort(function(a,b){return b.spent-a.spent}).slice(0,5);
+    $('homeTop').innerHTML=top.map(function(pl){
+      var r=pl.spent>1?pl.gmv/pl.spent:0;
+      return '<tr><td class="pname">'+pl.name.slice(0,16)+'</td><td class="num">¥'+fmt2(pl.spent)+'</td><td class="num">¥'+fmt(pl.gmv)+'</td><td class="num '+(r>=BREAKEVEN?'good':'bad')+'">'+(r>0?fmt2(r):'—')+'</td></tr>';
+    }).join('')||'<tr><td colspan="4" style="color:var(--muted);padding:20px;text-align:center">开播后显示消耗 Top 计划</td></tr>';
+  }
+  if(p==='sv'){
+    $('svBody').innerHTML=MATS.map(function(m,i){
+      var users=plans.filter(function(x){return x.mat===m}).length;
+      var fat=m.imps>m.fatigue*0.6;
+      var st=m.imps<2000?'<span style="color:var(--muted)">未充分测试</span>':fat?'<span style="color:var(--red)">已疲劳</span>':'<span style="color:var(--green)">正常</span>';
+      var ctr=m.imps>100?((m.ctr*Math.max(0.42,1-m.imps/m.fatigue))*100).toFixed(2)+'%':'—';
+      var adv=fat?'换素材：新建计划选用未疲劳素材':m.imps<2000?'可小预算测试':'主力可用';
+      return '<tr><td class="pname">'+m.name+'<small>素材ID '+m.id+'</small></td><td>'+st+'</td><td class="num">'+fmt(m.imps)+'</td><td class="num">'+fmt(m.clicks||0)+'</td><td class="num">'+ctr+'</td><td class="num">'+users+' 条</td><td style="color:var(--text2)">'+adv+'</td></tr>';
+    }).join('');
+  }
+  if(p==='diag'){
+    var html='',n=0;
+    plans.forEach(function(pl,i){
+      if(pl.on&&pl.learning){n++;html+='<div class="diag-card"><b>「'+pl.name+'」学习期 '+Math.min(99,Math.round(pl.learnN/pl.learnNeed*100))+'%</b><div class="dd">系统正在探索人群，<b>学习期内不要调价</b>，等它自己出师。</div></div>'}
+      if(pl.on&&pl.lowT>=5){n++;html+='<div class="diag-card warn"><b>「'+pl.name+'」竞争力不足</b><div class="dd">ECPM（'+fmt2(pl.myE||0)+'）低于大盘（'+fmt2(mkt)+'），消耗趋近停滞。处理：出价上调 ≤10%；10 分钟无起色则「复制」提价 10% 新开一条。</div><div class="da"><button class="btn pri" style="font-size:12px;padding:4px 12px" onclick="openBid('+i+')">调价</button> <button class="btn gh" style="font-size:12px;padding:4px 12px" onclick="dupPlan('+i+')">复制提价</button></div></div>'}
+      if(pl.on&&!pl.learning&&pl.spent>300&&pl.gmv/pl.spent<1.45){n++;html+='<div class="diag-card bad"><b>「'+pl.name+'」持续亏损（ROI '+fmt2(pl.gmv/pl.spent)+'）</b><div class="dd">已消耗 ¥'+fmt(pl.spent)+'，ROI 低于 1.45。处理：先降出价 5%~10% 观察 15 分钟；仍无改善直接关停。</div><div class="da"><button class="btn pri" style="font-size:12px;padding:4px 12px" onclick="openBid('+i+')">降价</button> <button class="btn gh" style="font-size:12px;padding:4px 12px" onclick="toggle('+i+')">关停</button></div></div>'}
+      if(pl.on&&!pl.learning&&pl.gmv/pl.spent>2.1&&pl.spent>200&&(pl.budget-pl.spent)<pl.budget*0.2){n++;html+='<div class="diag-card good"><b>「'+pl.name+'」高ROI但预算告急（ROI '+fmt2(pl.gmv/pl.spent)+'）</b><div class="dd">预算只剩 ¥'+fmt(pl.budget-pl.spent)+'。马上上调日预算 20%~50%，别让它中途断粮。</div><div class="da"><button class="btn pri" style="font-size:12px;padding:4px 12px" onclick="openBud('+i+')">加预算</button></div></div>'}
+    });
+    if(balance<3000){n++;html+='<div class="diag-card bad"><b>钱包余额不足（¥'+fmt(balance)+'）</b><div class="dd">把钱留给 ROI 最高的 1~2 条计划，其余关停。</div></div>'}
+    $('diagBody').innerHTML=html||'<div class="diag-card good"><b>盘面健康，暂无需要处理的异常</b><div class="dd">按 15 分钟节奏继续巡检即可。巡检三看：状态列、ROI 列、预算余量。</div></div>';
+  }
+  if(p==='opt'){
+    $('optBody').innerHTML=coachHistory.length?coachHistory.map(function(c){
+      return '<div class="diag-card '+(c.sev==='warn'?'warn':c.sev==='bad'?'bad':c.sev==='good'?'good':'')+'"><b>'+c.ttl+'</b><div class="dd" style="color:var(--muted)">'+c.t+' · '+(c.sev==='good'?'好消息':c.sev==='warn'?'注意事项':c.sev==='bad'?'紧急处理':'教学/提示')+'</div></div>';
+    }).join(''):'<div class="diag-card"><b>暂无建议记录</b><div class="dd">开播后教练的所有建议会归档在这里，复盘时可逐条回看。</div></div>';
+  }
+  if(p==='crowd'){
+    var A1=plans.reduce(function(s,p){return s+p.imps},0)*0.9;
+    var A2=plans.reduce(function(s,p){return s+p.clicks},0)*3;
+    var A3=plans.reduce(function(s,p){return s+p.enters},0)*6;
+    var A4=plans.reduce(function(s,p){return s+p.orders},0)*22;
+    var A5=plans.reduce(function(s,p){return s+p.orders},0)*8;
+    var rows=[['A1 触达',A1,'看过你广告的人','#3370ff'],['A2 浅互动',A2,'刷到过、略感兴趣','#5f8bff'],['A3 深互动',A3,'进过直播间、对货有印象','#8fb0ff'],['A4 转化',A4,'下过单的人','#0e9f6e'],['A5 复购',A5,'多次购买的老客','#0e9f6e']];
+    var mx=Math.max(A1,1);
+    $('crowdBody').innerHTML=rows.map(function(r){
+      return '<div class="crowdbar"><div class="cl"><b>'+r[0]+'</b>'+r[2]+'</div><div class="ct"><div class="cf" style="width:'+Math.max(2,r[1]/mx*100)+'%;background:'+r[3]+'"></div></div><div style="width:80px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums">'+fmt(r[1])+'</div></div>';
+    }).join('');
+  }
+  if(p==='finance'){
+    $('finBal').textContent='¥'+fmt2(Math.max(0,balance));
+    $('finSpent').textContent='¥'+fmt2(stats.spend);
+    $('finGross').textContent='¥'+fmt2(stats.gmv*GROSS);
+    $('finBody').innerHTML=txs.slice(0,60).map(function(x){
+      var m=(x.t+19*60),h=Math.floor(m/60),mm=m%60;
+      return '<tr><td>'+('0'+h).slice(-2)+':'+('0'+mm).slice(-2)+'</td><td>'+x.type+'</td><td class="num" style="color:var(--red)">-'+fmt2(-x.amt)+'</td><td style="color:var(--muted)">'+x.txt+'</td></tr>';
+    }).join('')||'<tr><td colspan="4" style="color:var(--muted);padding:20px;text-align:center">暂无流水记录</td></tr>';
+  }
 }
 
 /* ================= 全元素说明（?悬停） ================= */
@@ -920,7 +1455,7 @@ var GUIDE_HTML=
 '<div class="gsec"><b>① 顶部深蓝栏</b>：仿千川后台框架——账户信息、钱包余额（<b>推广钱包</b>=你还能花的钱，实时扣减，低于3000变红）。练习版只开放直播推广。</div>'+
 '<div class="gsec"><b>② 状态条</b>：直播间名称、<b>直播时间</b>（1秒=1分钟，可调速1x/2x/4x，暂停可以停下来慢慢想）、<b>大盘竞价</b>（今晚流量市场的「物价」，你的所有计划都在和它比价）。</div>'+
 '<div class="gsec"><b>③ 六张数据卡</b>：总消耗、总GMV、整体ROI（盈亏线2.0）、成交订单、在线人数、学习期计划数。鼠标放上去有「?」说明。看盘顺序：先ROI（赚不赚）→再消耗（量够不够）→再状态卡（哪里有问题）。</div>'+
-'<div class="gsec"><b>④ 盯盘教练</b>：全场最重要的面板。盘面出现学习期通过、竞争力不足、起量、亏损、素材疲劳、预算告急等情况时，这里会弹出卡片：<b>建议怎么做 + 为什么这样做 + 新手注解</b>。点标题可折叠，有新建议时右上角有数字提醒。</div>'+
+'<div class="gsec"><b>④ 盯盘教练</b>（屏幕右下角蓝色按钮，常驻）：盘面出现学习期通过、竞争力不足、起量、亏损、素材疲劳、预算告急等情况时，教练会弹出卡片：<b>建议怎么做 + 为什么这样做 + 新手注解</b>，教学模式下还会高亮指示该点的位置并演示点击轨迹。有新建议时按钮上有红色数字。</div>'+
 '<div class="gsec"><b>⑤ 筛选行</b>：「投放中/学习期/有预警/已关闭」快速过滤计划；右侧搜索框按名称找计划。计划多了以后靠它快速定位。</div>'+
 '<div class="gsec"><b>⑥ 计划表格</b>：核心工作区。每一列的表头鼠标放上去都有说明。重点盯三列：<b>状态</b>（异常都先出现在这里）、<b>ROI</b>（绿=赚红=亏）、<b>预算(已耗)</b>（快耗尽的高ROI计划要加预算）。</div>'+
 '<div class="gsec"><b>⑦ 操作按钮</b>：<b>调价</b>=改出价（单次≤10%，间隔≥15分钟）；<b>预算</b>=改日预算（高ROI加20%~50%）；<b>复制</b>=原样复制并提价10%（救衰退/竞争力不足计划的标准动作）。</div>'+
@@ -933,11 +1468,18 @@ var GUIDE_HTML=
 function startGame(){
   $('introMask').classList.remove('show');
   if(TIMER)return;
-  initPlans();stats={spend:0,gmv:0,enters:0,orders:0};T=0;
-  $('coachBody').innerHTML='';
-  $('roomName').textContent='「冬季女装清仓专场」直播中';
+  SCEN_OBJ=SCEN_OBJ_BY();
+  balance=(SCEN==='poor')?10000:20000;
+  initPlans();stats={spend:0,gmv:0,enters:0,orders:0};T=0;txs=[];
+  $('coachBody').innerHTML='';coachHistory=[];unreadCoach=0;
+  $('roomName').textContent='「冬季女装清仓专场」直播中 · '+SCEN_NAME()+(TEACH?' · 教学模式':' · 自由模式');
   $('liveDot').style.display='inline-block';$('lvTag').style.display='inline-block';
-  ev('直播开始。7 条初始计划就绪（含 1 条关闭的备用）');
+  ev('直播开始。剧本：'+SCEN_NAME()+'。7 条初始计划就绪（含 1 条关闭的备用）');
+  coachCard('scen','info','本场剧本：'+SCEN_NAME(),'<b>'+SCEN_OBJ.teach+'</b>'+(SCEN==='poor'?'。注意：本场钱包只有 ¥10,000（一半），策略必须取舍。':'')+(SCEN==='war'?'。注意：整晚大盘价格持续走高，别跟价。':'')+(SCEN==='shrink'?'。注意：21:00 后流量持续收紧，提前做好收缩准备。':''),
+    '不同行情下的最优动作完全不同：高峰要加码、恶化要收缩、危机要抢救。投手的水平就体现在"看天吃饭"——先判断行情，再选动作。',
+    {q:'什么是行情？',a:'大盘流量多少、竞争贵不贵、观众买不买——这些你控制不了的外部条件就是行情。新手看什么行情都一套动作，老手看什么行情换什么打法。'});
+  initLesson();
+  switchPage('plan');
   $('btnStart').disabled=true;$('btnNew').disabled=false;$('btnEnd').disabled=false;
   render();
   started=true;
@@ -998,6 +1540,8 @@ var gs=document.createElement('style');
 gs.textContent='.qm{display:inline-flex;width:13px;height:13px;border-radius:50%;background:#c9d2e0;color:#fff;font-size:9px;align-items:center;justify-content:center;font-weight:800;cursor:help;vertical-align:middle}.gsec{font-size:12.5px;color:var(--text2);padding:8px 0;border-bottom:1px dashed var(--border);line-height:1.9}.gsec b{color:var(--text)}';
 document.head.appendChild(gs);
 function openGuide(){$('guideInner').innerHTML=GUIDE_HTML;$('guideMask').classList.add('show')}
+initScenarioGrid();
+switchPage('home');
 renderMatList();
 </script>
 </body>
