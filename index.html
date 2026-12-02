@@ -45,12 +45,55 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans 
 .prog-fill{height:100%;width:0;border-radius:99px;background:var(--accent);transition:width .35s}
 .side-tip{font-size:12px;color:var(--muted);padding:0 10px;line-height:1.8}
 
+/* ===== 章节横条导航（窄屏常驻，始终可见）===== */
+.chipnav{position:fixed;top:56px;left:0;right:0;z-index:55;display:none;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:9px 14px calc(9px - 3px)}
+.chipnav .track{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:6px;scroll-behavior:smooth}
+.chipnav .track::-webkit-scrollbar{display:none}
+.chipnav a{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13px;font-weight:500;color:var(--text2);background:var(--code-bg);border:1px solid var(--border);border-radius:99px;padding:5px 13px;transition:all .25s cubic-bezier(.4,0,.2,1);white-space:nowrap}
+.chipnav a .cdot{width:6px;height:6px;border-radius:50%;background:#d4d4d8;transition:background .25s}
+.chipnav a.read .cdot{background:var(--green)}
+.chipnav a.active{background:var(--accent);border-color:var(--accent);color:#fff;transform:translateY(-1px);box-shadow:0 3px 10px rgba(79,70,229,.3)}
+.chipnav a.active .cdot{background:#fff}
+.chipnav a:active{transform:scale(.96)}
+@media(max-width:960px){
+  .chipnav{display:block}
+  .shell{padding-top:calc(56px + 52px)}
+  .content{padding-top:20px}
+}
+
+/* ===== 正文入场动画 ===== */
+.js article{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s cubic-bezier(.22,.61,.36,1)}
+.js article.inview{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  .js article{opacity:1;transform:none;transition:none}
+  *{animation:none!important;transition:none!important}
+}
+
+/* ===== 大白话展开动画 ===== */
+details.plain summary{transition:background .2s}
+details.plain summary:hover{background:rgba(194,65,12,.05)}
+details.plain[open] .body{animation:plainIn .3s cubic-bezier(.22,.61,.36,1)}
+@keyframes plainIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+details.plain .chev{transition:transform .25s cubic-bezier(.4,0,.2,1)}
+
+/* ===== 通用顺滑过渡 ===== */
+.ch-foot{transition:opacity .3s}
+.btn-done,.btn-next{transition:all .22s cubic-bezier(.4,0,.2,1)}
+.btn-done:hover,.btn-next:hover{transform:translateY(-1px)}
+.btn-done:active,.btn-next:active{transform:scale(.97)}
+.toc a{transition:background .18s,color .18s}
+.toc a.read .dot{transition:background .3s,border-color .3s}
+.prog-fill{transition:width .5s cubic-bezier(.22,.61,.36,1)}
+#bar{transition:width .12s linear}
+#resume{transition:transform .3s cubic-bezier(.22,.61,.36,1),opacity .3s;transform:translateY(16px);opacity:0;pointer-events:none}
+#resume.show{transform:none;opacity:1;pointer-events:auto}
+
 /* 移动端抽屉 */
-.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:70}
-.drawer-open .overlay{display:block}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:70;opacity:0;transition:opacity .25s}
+.drawer-open .overlay{display:block;opacity:1}
 @media(max-width:960px){
   .menu-btn{display:flex}
-  .sidebar{position:fixed;left:0;top:56px;bottom:0;z-index:80;transform:translateX(-105%);transition:transform .22s ease;box-shadow:0 0 40px rgba(0,0,0,.12);width:280px;background:#fff}
+  .sidebar{position:fixed;left:0;top:56px;bottom:0;z-index:80;transform:translateX(-105%);transition:transform .28s cubic-bezier(.32,.72,.24,1);box-shadow:0 0 40px rgba(0,0,0,.12);width:280px;background:#fff}
   .drawer-open .sidebar{transform:translateX(0)}
   .content{padding:32px 22px 100px}
 }
@@ -134,6 +177,19 @@ footer{border-top:1px solid var(--border2);color:var(--muted);font-size:12.5px;p
   <div class="reading-pct">已读 <b id="progText">0%</b></div>
 </header>
 <div id="bar"></div>
+
+<!-- 窄屏常驻章节导航条（始终可见） -->
+<nav class="chipnav" id="chipnav">
+  <div class="track" id="chipTrack">
+    <a href="#ch0" data-ch="ch0"><span class="cdot"></span>0 前导</a>
+    <a href="#ch1" data-ch="ch1"><span class="cdot"></span>1 名词</a>
+    <a href="#ch2" data-ch="ch2"><span class="cdot"></span>2 原理</a>
+    <a href="#ch3" data-ch="ch3"><span class="cdot"></span>3 模型三层</a>
+    <a href="#ch4" data-ch="ch4"><span class="cdot"></span>4 实操</a>
+    <a href="#ch5" data-ch="ch5"><span class="cdot"></span>5 心法</a>
+    <a href="#ch6" data-ch="ch6"><span class="cdot"></span>6 总结</a>
+  </div>
+</nav>
 
 <div class="shell">
 
@@ -622,11 +678,36 @@ footer{border-top:1px solid var(--border2);color:var(--muted);font-size:12.5px;p
 
   /* 手机抽屉 */
   var body=document.body;
+  document.body.classList.add('js');
   document.getElementById('menuBtn').addEventListener('click',function(){body.classList.add('drawer-open');});
   var ov=document.createElement('div');ov.className='overlay';body.appendChild(ov);
   ov.addEventListener('click',close);
   document.querySelectorAll('#toc a').forEach(function(a){a.addEventListener('click',close);});
   function close(){body.classList.remove('drawer-open');}
+
+  /* 窄屏章节导航条：与侧栏同步高亮/已读/自动滚动到可视 */
+  var chips={};document.querySelectorAll('#chipnav a').forEach(function(a){chips[a.dataset.ch]=a;});
+  var chipTrack=document.getElementById('chipTrack');
+  function refreshChips(){
+    chapters.forEach(function(id){
+      chips[id].classList.toggle('read',!!state.read[id]);
+      chips[id].classList.toggle('active',tocLinks[id].classList.contains('active'));
+    });
+    var act=chipTrack.querySelector('a.active');
+    if(act){
+      var l=act.offsetLeft-chipTrack.clientWidth/2+act.offsetWidth/2;
+      chipTrack.scrollTo({left:Math.max(0,l),behavior:'smooth'});
+    }
+  }
+  var spyChips=new MutationObserver(function(){refreshChips();});
+  Object.keys(tocLinks).forEach(function(k){spyChips.observe(tocLinks[k],{attributes:true,attributeFilter:['class']});});
+  refreshChips();
+
+  /* 章节入场动画（滚动到即淡入） */
+  var reveal=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('inview');reveal.unobserve(e.target);}});
+  },{rootMargin:'0px 0px -8% 0px',threshold:0.04});
+  chapters.forEach(function(id){reveal.observe(sec[id]);});
 
   /* 恢复阅读 */
   var resume=document.getElementById('resume');
